@@ -1,0 +1,60 @@
+{
+  "skip": false,
+  "input": "cos(pi)",
+  "tokens": [
+    {
+      "type": "Identifier",
+      "value": "cos",
+      "range": [0, 3]
+    },
+    {
+      "type": "Punctuator",
+      "value": "(",
+      "range": [3, 4]
+    },
+    {
+      "type": "Identifier",
+      "value": "pi",
+      "range": [4, 6]
+    },
+    {
+      "type": "Punctuator",
+      "value": ")",
+      "range": [6, 7]
+    }
+  ],
+  "ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "CallExpression",
+      "callee": {
+        "type": "Identifier",
+        "name": "cos"
+      },
+      "args": [
+        {
+          "type": "Identifier",
+          "name": "pi"
+        }
+      ]
+    }
+  },
+  "output": "cos(pi)",
+  "simplified_ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "CallExpression",
+      "callee": {
+        "type": "Identifier",
+        "name": "cos"
+      },
+      "args": [
+        {
+          "type": "Identifier",
+          "name": "pi"
+        }
+      ]
+    }
+  },
+  "simplified_output": "cos(pi)"
+}

@@ -1,0 +1,63 @@
+{
+  "skip": false,
+  "input": "5 / 4",
+  "tokens": [
+    {
+      "type": "Numeric",
+      "value": "5",
+      "range": [0, 1]
+    },
+    {
+      "type": "Punctuator",
+      "value": "/",
+      "range": [2, 3]
+    },
+    {
+      "type": "Numeric",
+      "value": "4",
+      "range": [4, 5]
+    }
+  ],
+  "ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "Product",
+      "factors": [
+        {
+          "type": "Value",
+          "value": {
+            "value": 5
+          }
+        },
+        {
+          "type": "Power",
+          "terms": [
+            {
+              "type": "Value",
+              "value": {
+                "value": 4
+              }
+            },
+            {
+              "type": "Value",
+              "value": {
+                "value": -1
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "output": "5 / 4",
+  "simplified_ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "Value",
+      "value": {
+        "value": 1.25
+      }
+    }
+  },
+  "simplified_output": "1.25"
+}

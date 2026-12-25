@@ -1,0 +1,77 @@
+{
+  "skip": false,
+  "input": "- + - - + - -8",
+  "tokens": [
+    {
+      "type": "Punctuator",
+      "value": "-",
+      "range": [0, 1]
+    },
+    {
+      "type": "Punctuator",
+      "value": "+",
+      "range": [2, 3]
+    },
+    {
+      "type": "Punctuator",
+      "value": "-",
+      "range": [4, 5]
+    },
+    {
+      "type": "Punctuator",
+      "value": "-",
+      "range": [6, 7]
+    },
+    {
+      "type": "Punctuator",
+      "value": "+",
+      "range": [8, 9]
+    },
+    {
+      "type": "Punctuator",
+      "value": "-",
+      "range": [10, 11]
+    },
+    {
+      "type": "Punctuator",
+      "value": "-",
+      "range": [12, 13]
+    },
+    {
+      "type": "Numeric",
+      "value": "8",
+      "range": [13, 14]
+    }
+  ],
+  "ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "Product",
+      "factors": [
+        {
+          "type": "Value",
+          "value": {
+            "value": -1
+          }
+        },
+        {
+          "type": "Value",
+          "value": {
+            "value": 8
+          }
+        }
+      ]
+    }
+  },
+  "output": "-8",
+  "simplified_ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "Value",
+      "value": {
+        "value": -8
+      }
+    }
+  },
+  "simplified_output": "-8"
+}

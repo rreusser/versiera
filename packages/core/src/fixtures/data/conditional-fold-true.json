@@ -1,0 +1,81 @@
+{
+  "skip": false,
+  "input": "if(true, x, y)",
+  "tokens": [
+    {
+      "type": "Identifier",
+      "value": "if",
+      "range": [0, 2]
+    },
+    {
+      "type": "Punctuator",
+      "value": "(",
+      "range": [2, 3]
+    },
+    {
+      "type": "Boolean",
+      "value": "true",
+      "range": [3, 7]
+    },
+    {
+      "type": "Punctuator",
+      "value": ",",
+      "range": [7, 8]
+    },
+    {
+      "type": "Identifier",
+      "value": "x",
+      "range": [9, 10]
+    },
+    {
+      "type": "Punctuator",
+      "value": ",",
+      "range": [10, 11]
+    },
+    {
+      "type": "Identifier",
+      "value": "y",
+      "range": [12, 13]
+    },
+    {
+      "type": "Punctuator",
+      "value": ")",
+      "range": [13, 14]
+    }
+  ],
+  "ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "CallExpression",
+      "callee": {
+        "type": "Identifier",
+        "name": "if"
+      },
+      "args": [
+        {
+          "type": "Value",
+          "value": {
+            "value": true
+          }
+        },
+        {
+          "type": "Identifier",
+          "name": "x"
+        },
+        {
+          "type": "Identifier",
+          "name": "y"
+        }
+      ]
+    }
+  },
+  "output": "if(true, x, y)",
+  "simplified_ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "Identifier",
+      "name": "x"
+    }
+  },
+  "simplified_output": "x"
+}

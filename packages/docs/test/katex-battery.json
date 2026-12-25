@@ -1,0 +1,16 @@
+{
+  "katex": "0.19.1",
+  "errors": {
+    "\\imageof": "`\\imageof` is not supported by the canvas typesetter (KaTeX's fonts have no glyph for it)",
+    "\\origof": "`\\origof` is not supported by the canvas typesetter (KaTeX's fonts have no glyph for it)"
+  },
+  "below": {
+    "\\digamma": 0.903,
+    "\\sout{abc}\\,\\angl{n}": 0.964,
+    "\\begin{array}{c:c|c} a & b & c \\\\ \\hdashline d & e & f \\\\ \\hline g & h & i \\end{array}": 0.944,
+    "\\llap": 0.989,
+    "\\rlap": 0.989,
+    "x + \\fbox{text} + y": 0.968,
+    "\\fcolorbox{red}{yellow}{x} + \\fcolorbox{blue}{white}{text}": 0.969
+  }
+}

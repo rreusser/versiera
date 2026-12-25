@@ -1,0 +1,265 @@
+{
+  "title": "Live values and selection",
+  "about": "What a host or a drag changes after the first paint: sliders read by values and by display properties, stepped sliders that change a sum's length, a slider that empties and refills drawings, editable points and lists, points computed from sliders, a checkbox, and the selection that display expressions read. Every tile makes its change after the first paint and must build no shader module or pipeline doing it (T4).",
+  "covers": [
+    "packages/plot/src/declarative/plot.ts",
+    "packages/plot/src/declarative/point-drag.ts",
+    "packages/plot/src/declarative/values.ts",
+    "packages/plot/src/plot-types/selection.ts",
+    "packages/core/src/evaluator/evaluator.ts"
+  ],
+  "theme": "dark",
+  "columns": 3,
+  "tiles": [
+    {
+      "caption": "Editable list and points; L[3], P written",
+      "pins": "Each member of an editable list, two editable points and the midpoint (P + Q) / 2 are drag handles; writing L and P, as a drag does, moves the polygon, the segment and the midpoint with them.",
+      "moves": {
+        "L": [[-3, -2], [-2, 1], [-1, -1], [0.5, -1.5], [1, 0], [2, -2]],
+        "P": [-1, 2]
+      },
+      "definition": {
+        "view": { "x-range": [-4, 4], "y-range": [-3, 3] },
+        "style": {
+          "grid-major-visible": false,
+          "tick-visible": false,
+          "label-visible": false
+        },
+        "cells": [
+          { "value": "L := [(-3, -2), (-2, 1), (-1, -1), (0, 2), (1, 0), (2, -2)]", "editable": true },
+          { "value": "P := (-2, 2.5)", "editable": true },
+          { "value": "Q := (3, 1)", "editable": true },
+          { "value": "polygon(L)", "display": { "polygon-fill-opacity": 0 } },
+          { "value": "L" },
+          { "value": "segment(P, Q)" },
+          { "value": "P" },
+          { "value": "Q" },
+          { "value": "(P + Q) / 2" },
+          {
+            "value": "{ text('L[3] moved', (0.5, -2.5)), text('P moved', (-1, 2.4)), text('Q', (3, 1.4)), text('(P + Q) / 2', (1, 2)) }",
+            "display": { "text-size": 12 }
+          }
+        ]
+      }
+    },
+    {
+      "caption": "Points computed from sliders; r, t, a, b, s moved",
+      "pins": "A point computed from sliders is drawn as a handle: on a circle from r and t, at (2a, b), on the x-only rail (2a, −2.5), and on a parabola with point-drags [s]. Moving the sliders moves each point and its curve, building nothing.",
+      "moves": { "r": 2, "t": 2.2, "a": 0.5, "b": 0.5, "s": 2.2 },
+      "definition": {
+        "view": { "x-range": [-4, 4], "y-range": [-3, 3], "aspect": 1 },
+        "style": {
+          "grid-major-visible": false,
+          "tick-visible": false,
+          "label-visible": false
+        },
+        "cells": [
+          { "value": "r := 1.5", "slider": { "min": 0, "max": 2.5 } },
+          { "value": "t := 0.8", "slider": { "min": -3.2, "max": 3.2 } },
+          { "value": "a := -0.75", "slider": { "min": -1.5, "max": 1.5 } },
+          { "value": "b := -1", "slider": { "min": -2.5, "max": 2.5, "step": 0.25 } },
+          { "value": "s := 1.5", "slider": { "min": -2.5, "max": 2.5 } },
+          { "value": "(r*cos(t), r*sin(t))", "display": { "point-size": 14, "point-color": "#dddddd" } },
+          { "value": "(2*a, b)", "display": { "point-size": 12, "point-color": "#c0392b" } },
+          { "value": "(2*a, -2.5)", "display": { "point-size": 10, "point-color": "#c0392b" } },
+          { "value": "(s, 2 - 0.4 * s^2)", "display": { "point-size": 12, "point-color": "#2a9d8f", "point-drags": ["s"] } },
+          { "value": "x^2 + y^2 = r^2", "display": { "line-color": "#888888", "line-dash": "dashed" } },
+          { "value": "y = (x - 2*a)^2 / 2 + b", "display": { "line-color": "#c0392b" } },
+          { "value": "y = 2 - 0.4 * x^2", "display": { "line-color": "#2a9d8f" } },
+          {
+            "value": "{ text('(r cos t, r sin t)', (r*cos(t), r*sin(t) + 0.45)), text('(2a, b)', (2*a - 0.9, b)), text('point-drags s', (s, 2.4 - 0.4 * s^2)) }",
+            "display": { "text-size": 12 }
+          }
+        ]
+      }
+    },
+    {
+      "caption": "A checkbox: rectify → true",
+      "pins": "A checkbox is a boolean value: if(rectify, |sin x|, sin x) switches the curve, and display.visible \"rectify\" shows the dot, with no rebuild.",
+      "moves": { "rectify": true },
+      "steps": 1,
+      "definition": {
+        "view": { "x-range": [-7, 7], "y-range": [-1.6, 1.6] },
+        "style": {
+          "grid-major-visible": false,
+          "tick-visible": false,
+          "label-visible": false
+        },
+        "cells": [
+          { "value": "rectify := false", "checkbox": true },
+          { "value": "y = if(rectify, abs(sin(x)), sin(x))", "display": { "line-width": 3 } },
+          { "value": "(-pi / 2, 1)", "display": { "point-size": 9, "visible": "rectify" } },
+          { "value": "text('visible when rectify', (-pi / 2, 1.35))", "display": { "visible": "rectify" } },
+          { "value": "text('if(rectify, 1, 0) = ${if(rectify, 1, 0)}', (4.2, -1.3))" }
+        ]
+      }
+    },
+    {
+      "caption": "Emptied and refilled by a slider; a: −0.5 → 3",
+      "pins": "At a = −0.5, √a is not real so y = √a + x/4 draws nothing (a warning, not an error) while √(−a) draws; at a = 3 the first draws and the second empties. visible \"a > 1\" shows the dashed line; the label reads a. A text placed at √a comes before the line, so ℂ and ℝ read the same √a and the line still refills; a draggable point at √a, undefined at first, appears with its halo and builds nothing.",
+      "moves": { "a": 3 },
+      "steps": 4,
+      "definition": {
+        "view": { "x-range": [-4, 4], "y-range": [-1, 4], "aspect": 1 },
+        "style": {
+          "grid-major-visible": false,
+          "tick-visible": false,
+          "label-visible": false
+        },
+        "cells": [
+          { "value": "a := -0.5", "slider": { "min": -1, "max": 4 } },
+          {
+            "value": "text('√a + x/4', (-2, sqrt(a) - 0.2))",
+            "display": { "text-size": 12 }
+          },
+          { "value": "(-3, sqrt(a))", "display": { "point-size": 10, "point-color": "#ffb703" } },
+          { "id": "line", "value": "y = sqrt(a) + x / 4", "display": { "line-color": "#3a86ff", "line-width": 3 } },
+          { "value": "y = sqrt(-a) - x / 4", "display": { "line-color": "#e76f51", "line-width": 3 } },
+          { "value": "y = 3.4", "display": { "line-color": "#2a9d8f", "line-dash": "dashed", "visible": "a > 1" } },
+          {
+            "value": "{ text('√(−a) − x/4 (red)', (2, 0.2)), text('a = ${a}', (0, -0.6)), text('visible a > 1', (0, 3.7)) }",
+            "display": { "text-size": 12 }
+          }
+        ]
+      }
+    },
+    {
+      "caption": "Display properties read a slider; h: 0.2 → 0.8",
+      "pins": "A slider read by line-color, line-width, line-opacity, line-dash-scale, point-size, polygon fill opacity and text-size is a uniform or a re-upload: every property follows h, building nothing.",
+      "moves": { "h": 0.8 },
+      "definition": {
+        "view": { "x-range": [-4, 4], "y-range": [-3, 3] },
+        "style": {
+          "grid-major-visible": false,
+          "tick-visible": false,
+          "label-visible": false
+        },
+        "cells": [
+          { "value": "h := 0.2", "slider": { "min": 0, "max": 1 } },
+          {
+            "value": "y = 2.2 + 0.3 * sin(2 * x)",
+            "display": { "line-color": "oklch(0.7, 0.15, 360 * h)", "line-width": 3 }
+          },
+          { "value": "y = 1.2 + 0.3 * sin(2 * x)", "display": { "line-width": "1 + 8 * h" } },
+          { "value": "y = 0.2 + 0.3 * sin(2 * x)", "display": { "line-width": 4, "line-opacity": "h" } },
+          {
+            "value": "y = -0.8 + 0.3 * sin(2 * x)",
+            "display": { "line-width": 3, "line-dash": "dashed", "line-dash-scale": "0.5 + 2 * h" }
+          },
+          { "value": "{ (k, -1.9) : k in -3..3 }", "display": { "point-size": "4 + 14 * h" } },
+          { "value": "text('text-size 8 + 12h', (0, -2.6))", "display": { "text-size": "8 + 12 * h" } },
+          {
+            "value": "polygon([(-3.5, -2.8), (3.5, -2.8), (3.5, -2.4), (-3.5, -2.4)])",
+            "display": { "polygon-fill-opacity": "h", "polygon-fill-color": "#e76f51" }
+          }
+        ]
+      }
+    },
+    {
+      "caption": "A stepped slider sets a sum's length; N: 1 → 7",
+      "pins": "A slider with step 1 read as the upper end of sum(…, k in 1..N): the partial Fourier sum gains terms as N moves, the dots on it are one per term (k in 1..N), and nothing is rebuilt.",
+      "moves": { "N": 7 },
+      "steps": 3,
+      "definition": {
+        "view": { "x-range": [-3.5, 3.5], "y-range": [-1.6, 1.8] },
+        "style": {
+          "grid-major-visible": false,
+          "tick-visible": false,
+          "label-visible": false
+        },
+        "cells": [
+          { "value": "N := 1", "slider": { "min": 1, "max": 12, "step": 1 } },
+          { "value": "S(t) := 4 / pi * sum(sin((2 * k - 1) * t) / (2 * k - 1), k in 1..N)" },
+          { "value": "y = S(x)", "display": { "line-color": "#3a86ff", "line-width": 2 } },
+          { "value": "y = sign(x)", "display": { "line-color": "#888888", "line-dash": "dashed" } },
+          { "value": "{ (-3.2 + 0.4 * k, 1.5) : k in 1..N }", "display": { "point-size": 8, "point-color": "#e76f51" } },
+          { "value": "text('N = ${N}', (0, 1.5))", "display": { "text-anchor": "left" } }
+        ]
+      }
+    },
+    {
+      "caption": "Selected: the curve \"wave\"",
+      "pins": "plot.select names a cell; the plot-level display reads selected, so the wave is 4 px and the others 1.5 px, the dots 8 px; nothing else marks it, and nothing is rebuilt.",
+      "select": { "cell": "wave" },
+      "maxCreates": 0,
+      "definition": {
+        "view": { "x-range": [-4, 4], "y-range": [-3, 3] },
+        "display": {
+          "line-width": "if(selected, 4, 1.5)",
+          "point-size": "if(selected, 16, 8)"
+        },
+        "cells": [
+          { "id": "wave", "value": "y = sin(x)" },
+          { "id": "ripple", "value": "y = 0.5 * cos(2 * x) - 1.2" },
+          { "id": "dots", "value": "[(-2, 1.8), (0, 2.2), (2, 1.8)]" },
+          { "id": "ring", "value": "circle((2.5, -2.2), 0.5)", "display": { "circle-line-width": "if(selected, 4, 1.5)" } }
+        ]
+      }
+    },
+    {
+      "caption": "Selected: member 1 of \"dots\"",
+      "pins": "plot.select with a member: only the middle dot of the list is selected (16 px, orange: a plot-level color read per member), its neighbours stay 8 px and blue, and the curves are 1.5 px. The right dot reads a slider, so it is the list's only handle: its ring is gold where the others would be white, a border color that reads draggable per point.",
+      "select": { "cell": "dots", "member": 1 },
+      "maxCreates": 0,
+      "definition": {
+        "view": { "x-range": [-4, 4], "y-range": [-3, 3] },
+        "display": {
+          "line-width": "if(selected, 4, 1.5)",
+          "point-size": "if(selected, 16, 8)",
+          "point-color": "interpolateSRGB(color('#8ecae6'), color('#e76f51'), if(selected, 1, 0))"
+        },
+        "cells": [
+          { "id": "wave", "value": "y = sin(x)" },
+          { "id": "ripple", "value": "y = 0.5 * cos(2 * x) - 1.2" },
+          { "value": "a := 2", "slider": { "min": -3, "max": 3 } },
+          {
+            "id": "dots",
+            "value": "[(-2, 1.8), (0, 2.2), (a, 1.8)]",
+            "display": { "point-line-color": "interpolateSRGB(color('#ffffff'), color('#ffd166'), if(draggable, 1, 0))" }
+          },
+          { "id": "ring", "value": "circle((2.5, -2.2), 0.5)", "display": { "circle-line-width": "if(selected, 4, 1.5)" } }
+        ]
+      }
+    },
+    {
+      "caption": "Selected, with the editor's halo",
+      "pins": "The selection's halo goes round each dash and leaves the gaps clear, on a line and on the outlines of a polygon and a circle (ticket 2790). A list of several kinds of drawing is selected as a whole.",
+      "select": { "cell": "drawings" },
+      "halo": true,
+      "maxCreates": 0,
+      "definition": {
+        "view": { "x-range": [-4, 4], "y-range": [-3, 3], "aspect": 1 },
+        "cells": [
+          {
+            "id": "drawings",
+            "value": "[line((-3, 1), (-1, 2.4), (1, 1), (3, 2.4)), polygon((-3, -2), (-0.5, -2), (-1.5, 0.2)), circle((1.8, -1), 1.1)]",
+            "display": {
+              "line-dash": "dashed", "line-dash-scale": 2,
+              "polygon-line-dash": "dashed", "polygon-line-dash-scale": 2, "polygon-fill-opacity": 0.2,
+              "circle-line-dash": "dashed", "circle-line-dash-scale": 2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "caption": "Selected, with its readout: member 2",
+      "pins": "A family of curves takes its width and color per member: selecting member 2 draws only k = 2, y = sin(x), gold and thicker, its width a value per sample that grows away from x = 0 (2.5 px there, 5 px at the edges), in one draw, with no rebuild. The plot-level readout \"selected\" shows the curve's point under the mouse, with a dot, and index 2, and, the cell being selected, a dashed crosshair through that point across the plot area (ticket 2729).",
+      "select": { "cell": "family", "member": 2 },
+      "pointer": [-1.5708, -1],
+      "maxCreates": 0,
+      "definition": {
+        "view": { "x-range": [-4, 4], "y-range": [-3, 3] },
+        "display": {
+          "readout": "selected",
+          "line-width": "if(selected, 2.5, 1.5) * (1 + x^2 / 16)",
+          "line-color": "interpolateSRGB(color('#8ecae6'), color('#ffb703'), if(selected, 1, 0))"
+        },
+        "cells": [
+          { "id": "family", "value": "{ y = k * sin(x) / 2 : k in 0..4 }" },
+          { "value": "{ text('k = ${k}', (pi / 2 + 0.3, k / 2 + 0.2)) : k in 0..4 }", "display": { "text-size": 11, "text-anchor": "left" } }
+        ]
+      }
+    }
+  ]
+}

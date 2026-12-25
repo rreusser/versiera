@@ -1,0 +1,105 @@
+{
+  "skip": false,
+  "input": "5*x - 2*x",
+  "tokens": [
+    {
+      "type": "Numeric",
+      "value": "5",
+      "range": [0, 1]
+    },
+    {
+      "type": "Punctuator",
+      "value": "*",
+      "range": [1, 2]
+    },
+    {
+      "type": "Identifier",
+      "value": "x",
+      "range": [2, 3]
+    },
+    {
+      "type": "Punctuator",
+      "value": "-",
+      "range": [4, 5]
+    },
+    {
+      "type": "Numeric",
+      "value": "2",
+      "range": [6, 7]
+    },
+    {
+      "type": "Punctuator",
+      "value": "*",
+      "range": [7, 8]
+    },
+    {
+      "type": "Identifier",
+      "value": "x",
+      "range": [8, 9]
+    }
+  ],
+  "ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "Sum",
+      "terms": [
+        {
+          "type": "Product",
+          "factors": [
+            {
+              "type": "Value",
+              "value": {
+                "value": 5
+              }
+            },
+            {
+              "type": "Identifier",
+              "name": "x"
+            }
+          ]
+        },
+        {
+          "type": "Product",
+          "factors": [
+            {
+              "type": "Value",
+              "value": {
+                "value": -1
+              }
+            },
+            {
+              "type": "Value",
+              "value": {
+                "value": 2
+              }
+            },
+            {
+              "type": "Identifier",
+              "name": "x"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "output": "5 * x - 2 * x",
+  "simplified_ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "Product",
+      "factors": [
+        {
+          "type": "Value",
+          "value": {
+            "value": 3
+          }
+        },
+        {
+          "type": "Identifier",
+          "name": "x"
+        }
+      ]
+    }
+  },
+  "simplified_output": "3 * x"
+}

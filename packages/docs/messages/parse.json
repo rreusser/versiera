@@ -1,0 +1,2139 @@
+[
+  {
+    "code": "unknown-character",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = $x$"
+        }
+      ]
+    },
+    "message": "`$` has no meaning in an expression; delete it",
+    "marks": "$",
+    "fixes": [
+      {
+        "title": "Write `y = x`",
+        "after": {
+          "cells": [
+            {
+              "value": "y = x"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "unknown-character",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = “a”"
+        }
+      ]
+    },
+    "message": "`“` is a curly quote; a string is written with straight ones, such as `'peak'`",
+    "marks": "“",
+    "fixes": [
+      {
+        "title": "Write straight quotes",
+        "after": {
+          "cells": [
+            {
+              "value": "y = \"a\""
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "unknown-character",
+    "definition": {
+      "cells": [
+        {
+          "value": "text(`a`, (0, 0))"
+        }
+      ]
+    },
+    "message": "a string is written in straight quotes, such as `'peak'`",
+    "marks": "`",
+    "fixes": [
+      {
+        "title": "Write straight quotes",
+        "after": {
+          "cells": [
+            {
+              "value": "text('a', (0, 0))"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "unknown-character",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = x​ + 1"
+        }
+      ]
+    },
+    "message": "there is an invisible character here (U+200B), perhaps from a copied text; delete it",
+    "marks": "​",
+    "fixes": [
+      {
+        "title": "Delete the invisible character",
+        "after": {
+          "cells": [
+            {
+              "value": "y = x + 1"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "unknown-character",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = 3 × x"
+        }
+      ]
+    },
+    "message": "`×` is written `*`",
+    "marks": "×",
+    "fixes": [
+      {
+        "title": "Write `*`",
+        "after": {
+          "cells": [
+            {
+              "value": "y = 3 * x"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "unknown-character",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = \\sin(x)"
+        }
+      ]
+    },
+    "message": "write `sin` without the `\\`, which belongs only in the text of `tex`",
+    "marks": "\\",
+    "fixes": [
+      {
+        "title": "Write `sin`",
+        "after": {
+          "cells": [
+            {
+              "value": "y = sin(x)"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "unknown-character",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = x \\ 2"
+        }
+      ]
+    },
+    "message": "`\\` belongs only in a string, such as the text of `tex`; to divide write `/`",
+    "marks": "\\",
+    "fixes": [
+      {
+        "title": "Write `/`",
+        "after": {
+          "cells": [
+            {
+              "value": "y = x / 2"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "unknown-character",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = 2. + x"
+        }
+      ]
+    },
+    "message": "`2.` needs a digit after the point: write `2.0`, or `2`",
+    "marks": ".",
+    "fixes": [
+      {
+        "title": "Write `2`",
+        "after": {
+          "cells": [
+            {
+              "value": "y = 2 + x"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "unknown-character",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = . + 1"
+        }
+      ]
+    },
+    "message": "`.` stands only inside a number, such as `0.5`, or twice in a range, such as `0..10`",
+    "marks": "."
+  },
+  {
+    "code": "unknown-character",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = x + @"
+        }
+      ]
+    },
+    "message": "`@` begins the name of a system value, such as `@time`; write the name after it",
+    "marks": "@"
+  },
+  {
+    "code": "unknown-character",
+    "definition": {
+      "cells": [
+        {
+          "value": "size日 := 2"
+        }
+      ]
+    },
+    "message": "`日` is not used in names; write letters from a to z, digits and `_`, as in `size_1`",
+    "marks": "日"
+  },
+  {
+    "code": "unknown-character",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = x ~ 2"
+        }
+      ]
+    },
+    "message": "`~` has no meaning in an expression; put an operator such as `+` or `*` in its place, or delete it",
+    "marks": "~"
+  },
+  {
+    "code": "greek-letter",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = 2 * π"
+        }
+      ]
+    },
+    "message": "a Greek letter is spelled out; write `pi` for `π`",
+    "marks": "π",
+    "fixes": [
+      {
+        "title": "Write `pi`",
+        "after": {
+          "cells": [
+            {
+              "value": "y = 2 * pi"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "part-with-dot",
+    "definition": {
+      "cells": [
+        {
+          "value": "p := (1, 2)"
+        },
+        {
+          "value": "y = p.x"
+        }
+      ]
+    },
+    "message": "a part of a point is read by number: `p[0]` is the first and `p[1]` the second",
+    "marks": ".",
+    "fixes": [
+      {
+        "title": "Write `p[0]`",
+        "after": {
+          "cells": [
+            {
+              "value": "p := (1, 2)"
+            },
+            {
+              "value": "y = p[0]"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "part-with-dot",
+    "definition": {
+      "cells": [
+        {
+          "value": "p := (1, 2)"
+        },
+        {
+          "value": "y = p.size"
+        }
+      ]
+    },
+    "message": "a point has no part named `size`; its parts are read by number: `p[0]` is the first and `p[1]` the second",
+    "marks": "."
+  },
+  {
+    "code": "part-with-dot",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = Math.sin(x)"
+        }
+      ]
+    },
+    "message": "functions are written without `Math.`: `sin`",
+    "marks": ".",
+    "fixes": [
+      {
+        "title": "Write `sin`",
+        "after": {
+          "cells": [
+            {
+              "value": "y = sin(x)"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "unquoted-color",
+    "definition": {
+      "cells": [
+        {
+          "value": "c := #ff8800"
+        }
+      ]
+    },
+    "message": "a color is written in quotes: `'#ff8800'`",
+    "marks": "#",
+    "fixes": [
+      {
+        "title": "Write `'#ff8800'`",
+        "after": {
+          "cells": [
+            {
+              "value": "c := '#ff8800'"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "unquoted-color",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = # 3"
+        }
+      ]
+    },
+    "message": "`#` has no meaning here; delete it, or for a color write it in quotes, as in `'#f80'`",
+    "marks": "#"
+  },
+  {
+    "code": "choice-form",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = x > 0 ? 1 : 2"
+        }
+      ]
+    },
+    "message": "a choice is written `if(condition, value, otherwise)`, as in `if(x > 0, 1, 2)`",
+    "marks": "?"
+  },
+  {
+    "code": "choice-form",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = if x > 0 then 1 else 2"
+        }
+      ]
+    },
+    "message": "a choice is written `if(condition, value, otherwise)`, as in `if(x > 0, 1, 2)`",
+    "marks": "if"
+  },
+  {
+    "code": "string-line-break",
+    "definition": {
+      "cells": [
+        {
+          "value": "text('the first\n  peak', (0, 1))"
+        }
+      ]
+    },
+    "message": "a string cannot have a line break in it; close it on the line it starts on",
+    "marks": "'the first",
+    "fixes": [
+      {
+        "title": "Put it on one line",
+        "after": {
+          "cells": [
+            {
+              "value": "text('the first peak', (0, 1))"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "empty-placeholder",
+    "definition": {
+      "cells": [
+        {
+          "value": "text('a = ${}', (0, 0))"
+        }
+      ]
+    },
+    "message": "this placeholder is empty; write an expression between its braces, as in `${a}`",
+    "marks": "${}"
+  },
+  {
+    "code": "unclosed-placeholder",
+    "definition": {
+      "cells": [
+        {
+          "value": "text('cost ${', (0, 0))"
+        }
+      ]
+    },
+    "message": "this `${` has no closing `}`; to show the characters themselves write `\\${`",
+    "marks": "${",
+    "fixes": [
+      {
+        "title": "Write `\\${`",
+        "after": {
+          "cells": [
+            {
+              "value": "text('cost \\${', (0, 0))"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "missing-value",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = 1 + * 2"
+        }
+      ]
+    },
+    "message": "there is no value between `+` and `*`; write one, or delete one of the two",
+    "marks": "*"
+  },
+  {
+    "code": "missing-value",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = ()"
+        }
+      ]
+    },
+    "message": "`()` has nothing in it; a point is written `(1, 2)`",
+    "marks": "()"
+  },
+  {
+    "code": "missing-value",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = (, 2)"
+        }
+      ]
+    },
+    "message": "there is no value between `(` and `,`; write one, or delete the `,`",
+    "marks": ","
+  },
+  {
+    "code": "missing-value",
+    "definition": {
+      "cells": [
+        {
+          "value": "{ (t, t) : t in }"
+        }
+      ]
+    },
+    "message": "nothing follows `in`; write what the name runs over, as in `t in 1..5`",
+    "marks": "}"
+  },
+  {
+    "code": "missing-value",
+    "definition": {
+      "cells": [
+        {
+          "value": "* 2"
+        }
+      ]
+    },
+    "message": "there is no value before `*`; write one, or delete the `*`",
+    "marks": "*"
+  },
+  {
+    "code": "ends-early",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = sin("
+        }
+      ]
+    },
+    "message": "the expression ends after `(`; write a value there",
+    "marks": ""
+  },
+  {
+    "code": "ends-early",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = x - 2 <"
+        }
+      ]
+    },
+    "message": "the expression ends after `<`; write a value there",
+    "marks": ""
+  },
+  {
+    "code": "missing-operator",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = 2x"
+        }
+      ]
+    },
+    "message": "there is no operator between `2` and `x`; to multiply them write `2 * x`",
+    "marks": "x",
+    "fixes": [
+      {
+        "title": "Write `2 * x`",
+        "after": {
+          "cells": [
+            {
+              "value": "y = 2 * x"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "missing-operator",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = 2x + 3x^2"
+        }
+      ]
+    },
+    "message": "there is no operator between `2` and `x`; to multiply them write `2 * x`",
+    "marks": "x",
+    "fixes": [
+      {
+        "title": "Write `y = 2 * x + 3 * x^2`",
+        "after": {
+          "cells": [
+            {
+              "value": "y = 2 * x + 3 * x^2"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "missing-operator",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = (x + 1)(x - 1)"
+        }
+      ]
+    },
+    "message": "two values stand side by side with no operator between them; to multiply them put `*` there",
+    "marks": "(",
+    "fixes": [
+      {
+        "title": "Put `*` between them",
+        "after": {
+          "cells": [
+            {
+              "value": "y = (x + 1) * (x - 1)"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "missing-operator",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = x sin(x)"
+        }
+      ]
+    },
+    "message": "two values stand side by side with no operator between them; to multiply them put `*` there",
+    "marks": "sin",
+    "fixes": [
+      {
+        "title": "Put `*` between them",
+        "after": {
+          "cells": [
+            {
+              "value": "y = x * sin(x)"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "missing-operator",
+    "definition": {
+      "cells": [
+        {
+          "value": "L := [1 2 3]"
+        }
+      ]
+    },
+    "message": "there is nothing between `1` and `2`; write `1 * 2` to multiply them, or `1, 2` for two values",
+    "marks": "2",
+    "fixes": [
+      {
+        "title": "Write `L := [1, 2, 3]`",
+        "after": {
+          "cells": [
+            {
+              "value": "L := [1, 2, 3]"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "missing-operator",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = sin(2x)"
+        }
+      ]
+    },
+    "message": "there is nothing between `2` and `x`; write `2 * x` to multiply them, or `2, x` for two values",
+    "marks": "x",
+    "fixes": [
+      {
+        "title": "Write `2 * x`",
+        "after": {
+          "cells": [
+            {
+              "value": "y = sin(2 * x)"
+            }
+          ]
+        }
+      },
+      {
+        "title": "Write `2, x`",
+        "after": {
+          "cells": [
+            {
+              "value": "y = sin(2, x)"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "missing-operator",
+    "definition": {
+      "cells": [
+        {
+          "value": "a := max(1 2)"
+        }
+      ]
+    },
+    "message": "there is nothing between `1` and `2`; write `1 * 2` to multiply them, or `1, 2` for two values",
+    "marks": "2",
+    "fixes": [
+      {
+        "title": "Write `1, 2`",
+        "after": {
+          "cells": [
+            {
+              "value": "a := max(1, 2)"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "missing-operator",
+    "definition": {
+      "cells": [
+        {
+          "value": "f(u v) := u * v"
+        }
+      ]
+    },
+    "message": "a comma goes between two names; write `u, v`",
+    "marks": "v",
+    "fixes": [
+      {
+        "title": "Put `,` between them",
+        "after": {
+          "cells": [
+            {
+              "value": "f(u, v) := u * v"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "missing-operator",
+    "definition": {
+      "cells": [
+        {
+          "value": "a := sum(k k in 1..3)"
+        }
+      ]
+    },
+    "message": "a comma goes before `k in …`",
+    "marks": "k",
+    "fixes": [
+      {
+        "title": "Put `,` before it",
+        "after": {
+          "cells": [
+            {
+              "value": "a := sum(k, k in 1..3)"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "missing-operator",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = max(2 sin(x), 0)"
+        }
+      ]
+    },
+    "message": "two values stand side by side with nothing between them; put `*` there to multiply them, or `,` for two values",
+    "marks": "sin",
+    "fixes": [
+      {
+        "title": "Put `*` between them",
+        "after": {
+          "cells": [
+            {
+              "value": "y = max(2 * sin(x), 0)"
+            }
+          ]
+        }
+      },
+      {
+        "title": "Put `,` between them",
+        "after": {
+          "cells": [
+            {
+              "value": "y = max(2, sin(x), 0)"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "missing-operator",
+    "definition": {
+      "cells": [
+        {
+          "value": "a := 2"
+        },
+        {
+          "value": "b := 3"
+        },
+        {
+          "value": "L := [a b]"
+        }
+      ]
+    },
+    "message": "there is nothing between `a` and `b`; write `a * b` to multiply them, or `a, b` for two values",
+    "marks": "b",
+    "fixes": [
+      {
+        "title": "Write `a * b`",
+        "after": {
+          "cells": [
+            {
+              "value": "a := 2"
+            },
+            {
+              "value": "b := 3"
+            },
+            {
+              "value": "L := [a * b]"
+            }
+          ]
+        }
+      },
+      {
+        "title": "Write `a, b`",
+        "after": {
+          "cells": [
+            {
+              "value": "a := 2"
+            },
+            {
+              "value": "b := 3"
+            },
+            {
+              "value": "L := [a, b]"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "missing-operator",
+    "definition": {
+      "cells": [
+        {
+          "value": "s := 'a' 'b'"
+        }
+      ]
+    },
+    "message": "two strings stand side by side; write `'a' + 'b'` to join them, or `['a', 'b']` for a list",
+    "marks": "'b'",
+    "fixes": [
+      {
+        "title": "Write `'a' + 'b'`",
+        "after": {
+          "cells": [
+            {
+              "value": "s := 'a' + 'b'"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "call-without-parentheses",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = sin x"
+        }
+      ]
+    },
+    "message": "`sin` is a function, and its argument goes in parentheses: `sin(x)`",
+    "marks": "x",
+    "fixes": [
+      {
+        "title": "Write `sin(x)`",
+        "after": {
+          "cells": [
+            {
+              "value": "y = sin(x)"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "call-without-parentheses",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = sin 2x + cos x"
+        }
+      ]
+    },
+    "message": "`sin` is a function, and its argument goes in parentheses: `sin(2 * x)`",
+    "marks": "2",
+    "fixes": [
+      {
+        "title": "Write `y = sin(2 * x) + cos(x)`",
+        "after": {
+          "cells": [
+            {
+              "value": "y = sin(2 * x) + cos(x)"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "call-without-parentheses",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = sin x^2"
+        }
+      ]
+    },
+    "message": "the argument of `sin` goes in parentheses: `sin(x^2)` takes the power first, and `sin(x)^2` takes `sin` first",
+    "marks": "x",
+    "fixes": [
+      {
+        "title": "Write `sin(x^2)`",
+        "after": {
+          "cells": [
+            {
+              "value": "y = sin(x^2)"
+            }
+          ]
+        }
+      },
+      {
+        "title": "Write `sin(x)^2`",
+        "after": {
+          "cells": [
+            {
+              "value": "y = sin(x)^2"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "foreign-sign",
+    "definition": {
+      "cells": [
+        {
+          "value": "a := 1 > 0 and 2 > 1"
+        }
+      ]
+    },
+    "message": "`and` is written `&&`",
+    "marks": "and",
+    "fixes": [
+      {
+        "title": "Write `&&`",
+        "after": {
+          "cells": [
+            {
+              "value": "a := 1 > 0 && 2 > 1"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "foreign-sign",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = if(x === 0, 1, 2)"
+        }
+      ]
+    },
+    "message": "`===` is written `==`",
+    "marks": "===",
+    "fixes": [
+      {
+        "title": "Write `==`",
+        "after": {
+          "cells": [
+            {
+              "value": "y = if(x == 0, 1, 2)"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "foreign-sign",
+    "definition": {
+      "cells": [
+        {
+          "value": "L := [k^2 for k in 1..5]"
+        }
+      ]
+    },
+    "message": "`for` is written `:`",
+    "marks": "for",
+    "fixes": [
+      {
+        "title": "Write `:`",
+        "after": {
+          "cells": [
+            {
+              "value": "L := [k^2 : k in 1..5]"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "foreign-sign",
+    "definition": {
+      "cells": [
+        {
+          "value": "f := x -> x^2"
+        }
+      ]
+    },
+    "message": "a function is written with its name and `:=`, as in `f(x) := x^2`",
+    "marks": "->"
+  },
+  {
+    "code": "mixed-comparison",
+    "definition": {
+      "cells": [
+        {
+          "value": "0 < x > -2"
+        }
+      ]
+    },
+    "message": "`<` and `>` point different ways; write the two comparisons apart: `0 < x && x > -2`",
+    "marks": ">",
+    "fixes": [
+      {
+        "title": "Write `0 < x && x > -2`",
+        "after": {
+          "cells": [
+            {
+              "value": "0 < x && x > -2"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "misplaced-not",
+    "definition": {
+      "cells": [
+        {
+          "value": "a := 5!"
+        }
+      ]
+    },
+    "message": "a factorial is written `factorial(n)`; `!` means \"not\" and goes before a condition, as in `!(x > 0)`",
+    "marks": "!"
+  },
+  {
+    "code": "unclosed-bracket",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = max(k^2, k in 1..5"
+        }
+      ]
+    },
+    "message": "this `(` is never closed; add the missing `)`",
+    "marks": "("
+  },
+  {
+    "code": "unopened-bracket",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = (x + 1))"
+        }
+      ]
+    },
+    "message": "this `)` closes nothing: no `(` is open before it; delete it, or open one",
+    "marks": ")",
+    "fixes": [
+      {
+        "title": "Delete `)`",
+        "after": {
+          "cells": [
+            {
+              "value": "y = (x + 1)"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "unopened-bracket",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = x|"
+        }
+      ]
+    },
+    "message": "this `|` has no partner; an absolute value has one on each side, as in `|x|`; add the other, or delete this one",
+    "marks": "|",
+    "fixes": [
+      {
+        "title": "Delete `|`",
+        "after": {
+          "cells": [
+            {
+              "value": "y = x"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "wrong-closer",
+    "definition": {
+      "cells": [
+        {
+          "value": "p := (1, 2]"
+        }
+      ]
+    },
+    "message": "the `(` before this is closed by `)`, not by `]`",
+    "marks": "]",
+    "fixes": [
+      {
+        "title": "Write `)`",
+        "after": {
+          "cells": [
+            {
+              "value": "p := (1, 2)"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "wrong-closer",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = sin(x]"
+        }
+      ]
+    },
+    "message": "the `(` before this is closed by `)`, not by `]`",
+    "marks": "]",
+    "fixes": [
+      {
+        "title": "Write `)`",
+        "after": {
+          "cells": [
+            {
+              "value": "y = sin(x)"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "loose-comma",
+    "definition": {
+      "cells": [
+        {
+          "value": "p := 1, 2"
+        }
+      ]
+    },
+    "message": "several values go in brackets: `(1, 2)` is a point and `[1, 2]` a list",
+    "marks": ",",
+    "fixes": [
+      {
+        "title": "Make it a point",
+        "after": {
+          "cells": [
+            {
+              "value": "p := (1, 2)"
+            }
+          ]
+        }
+      },
+      {
+        "title": "Make it a list",
+        "after": {
+          "cells": [
+            {
+              "value": "p := [1, 2]"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "loose-comma",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = 1,5 * x"
+        }
+      ]
+    },
+    "message": "a decimal is written with a point, `1.5`; two values go in brackets, `(1, 5)`",
+    "marks": ",",
+    "fixes": [
+      {
+        "title": "Write `1.5`",
+        "after": {
+          "cells": [
+            {
+              "value": "y = 1.5 * x"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "loose-comma",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = |x, 2|"
+        }
+      ]
+    },
+    "message": "an absolute value holds one value, as in `|x|`; delete the `,` and one of the two values",
+    "marks": ","
+  },
+  {
+    "code": "misplaced-colon",
+    "definition": {
+      "cells": [
+        {
+          "value": "a : 2"
+        }
+      ]
+    },
+    "message": "a definition is written with `:=`, as in `a := 2`",
+    "marks": ":",
+    "fixes": [
+      {
+        "title": "Write `:=`",
+        "after": {
+          "cells": [
+            {
+              "value": "a := 2"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "misplaced-colon",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = x : 2"
+        }
+      ]
+    },
+    "message": "`:` does not divide; a ratio is written `x / 2`, and `:` belongs in a list or a set, as in `[k^2 : k in 1..5]`",
+    "marks": ":"
+  },
+  {
+    "code": "misplaced-colon",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = sin(k * x) : k in 1..10"
+        }
+      ]
+    },
+    "message": "`: k in …` goes in braces with what is before it, as in `{ … : k in … }`, or inside `[ ]` for a list",
+    "marks": ":",
+    "fixes": [
+      {
+        "title": "Put it in braces",
+        "after": {
+          "cells": [
+            {
+              "value": "{ y = sin(k * x) : k in 1..10 }"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "misplaced-semicolon",
+    "definition": {
+      "cells": [
+        {
+          "value": "a := 1;"
+        }
+      ]
+    },
+    "message": "a cell does not end with `;`; delete it",
+    "marks": ";",
+    "fixes": [
+      {
+        "title": "Delete `;`",
+        "after": {
+          "cells": [
+            {
+              "value": "a := 1"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "misplaced-semicolon",
+    "definition": {
+      "cells": [
+        {
+          "value": "a := 1; b := 2"
+        }
+      ]
+    },
+    "message": "a cell holds one expression; put what follows the `;` in a cell of its own",
+    "marks": ";"
+  },
+  {
+    "code": "misplaced-semicolon",
+    "definition": {
+      "cells": [
+        {
+          "value": "(1; 2)"
+        }
+      ]
+    },
+    "message": "values are separated by `,`, not by `;`",
+    "marks": ";",
+    "fixes": [
+      {
+        "title": "Write `,`",
+        "after": {
+          "cells": [
+            {
+              "value": "(1, 2)"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "one-index",
+    "definition": {
+      "cells": [
+        {
+          "value": "L := [(1, 2), (3, 4)]"
+        },
+        {
+          "value": "a := L[0, 1]"
+        }
+      ]
+    },
+    "message": "each index goes in brackets of its own, as in `p[0][1]`",
+    "marks": ",",
+    "fixes": [
+      {
+        "title": "Write two indexes",
+        "after": {
+          "cells": [
+            {
+              "value": "L := [(1, 2), (3, 4)]"
+            },
+            {
+              "value": "a := L[0][1]"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "definition-left-side",
+    "definition": {
+      "cells": [
+        {
+          "value": "2 * a := 3"
+        }
+      ]
+    },
+    "message": "only a name goes on the left of `:=`, as in `a := 3` or `f(x) := x^2`; an equation is written with `=`",
+    "marks": ":="
+  },
+  {
+    "code": "definition-inside",
+    "definition": {
+      "cells": [
+        {
+          "value": "(a := 3)"
+        }
+      ]
+    },
+    "message": "parentheses cannot hold a definition; put it in a cell of its own and write its name here",
+    "marks": ":="
+  },
+  {
+    "code": "definition-inside",
+    "definition": {
+      "cells": [
+        {
+          "value": "[a := 3, 2]"
+        }
+      ]
+    },
+    "message": "a list cannot hold a definition; put it in a cell of its own and write its name here",
+    "marks": ":="
+  },
+  {
+    "code": "definition-inside",
+    "definition": {
+      "cells": [
+        {
+          "value": "{ a := 1; a * x }"
+        }
+      ]
+    },
+    "message": "braces make a set, which cannot hold a definition; put it in a cell of its own, and leave the rest here",
+    "marks": "a := 1"
+  },
+  {
+    "code": "definition-inside",
+    "definition": {
+      "cells": [
+        {
+          "value": "text('${a := 2}', (0, 0))"
+        }
+      ]
+    },
+    "message": "a placeholder cannot hold a definition; put it in a cell of its own and write its name here",
+    "marks": "a := 2"
+  },
+  {
+    "code": "return-keyword",
+    "definition": {
+      "cells": [
+        {
+          "value": "return x^2"
+        }
+      ]
+    },
+    "message": "a cell's value is its expression, written alone; delete `return`",
+    "marks": "return",
+    "fixes": [
+      {
+        "title": "Delete `return`",
+        "after": {
+          "cells": [
+            {
+              "value": "x^2"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "i-taken",
+    "definition": {
+      "cells": [
+        {
+          "value": "i := 3"
+        }
+      ]
+    },
+    "message": "`i` is the imaginary unit; use another name here, such as `m`",
+    "marks": "i"
+  },
+  {
+    "code": "i-taken",
+    "definition": {
+      "cells": [
+        {
+          "value": "{ (i, i^2) : i in 1..5 }"
+        }
+      ]
+    },
+    "message": "`i` is the imaginary unit; use another name here, such as `m`",
+    "marks": "i"
+  },
+  {
+    "code": "system-name",
+    "definition": {
+      "cells": [
+        {
+          "value": "@a := 3"
+        }
+      ]
+    },
+    "message": "names that begin with `@` are the system's; name this one `a`",
+    "marks": "@a",
+    "fixes": [
+      {
+        "title": "Write `a`",
+        "after": {
+          "cells": [
+            {
+              "value": "a := 3"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "system-name",
+    "definition": {
+      "cells": [
+        {
+          "value": "@a = 3"
+        }
+      ]
+    },
+    "message": "names that begin with `@` are the system's; to define your own write `a := …`",
+    "marks": "@a",
+    "fixes": [
+      {
+        "title": "Define `a`",
+        "after": {
+          "cells": [
+            {
+              "value": "a := 3"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "name-twice",
+    "definition": {
+      "cells": [
+        {
+          "value": "f((a, a)) := a"
+        }
+      ]
+    },
+    "message": "two parameters are named `a`; give each a name of its own",
+    "marks": "a"
+  },
+  {
+    "code": "set-one-element",
+    "definition": {
+      "cells": [
+        {
+          "value": "{ t, t^2 : 0 <= t <= 1 }"
+        }
+      ]
+    },
+    "message": "one value goes before `:`; to make a point of these put them in parentheses, as in `{ (t, t^2) : 0 <= t <= 1 }`",
+    "marks": ":",
+    "fixes": [
+      {
+        "title": "Put them in parentheses",
+        "after": {
+          "cells": [
+            {
+              "value": "{ (t, t^2) : 0 <= t <= 1 }"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "range-among-members",
+    "definition": {
+      "cells": [
+        {
+          "value": "x*y = {1..2, 5..6}"
+        }
+      ]
+    },
+    "message": "a range is a set's only member or none; to put ranges and members together, join them, as in `set(join(1..2, 5..6))`",
+    "marks": "1..2",
+    "fixes": [
+      {
+        "title": "Join them",
+        "after": {
+          "cells": [
+            {
+              "value": "x*y = set(join(1..2, 5..6))"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "in-needs-name",
+    "definition": {
+      "cells": [
+        {
+          "value": "{ (2, 2) : 2 in 1..5 }"
+        }
+      ]
+    },
+    "message": "a name goes before `in`, as in `k in 1..5`, or several in parentheses, as in `(u, v) in P`",
+    "marks": "2"
+  },
+  {
+    "code": "missing-in",
+    "definition": {
+      "cells": [
+        {
+          "value": "{ (k, k^2) : k 1..5 }"
+        }
+      ]
+    },
+    "message": "`in` is missing after `k`; write `k in` and then what `k` runs over",
+    "marks": "1",
+    "fixes": [
+      {
+        "title": "Write `in` between them",
+        "after": {
+          "cells": [
+            {
+              "value": "{ (k, k^2) : k in 1..5 }"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "misplaced-in",
+    "definition": {
+      "cells": [
+        {
+          "value": "k in 1..5"
+        }
+      ]
+    },
+    "message": "`in` stands only inside a set, a list or a sum, as in `{ (k, k^2) : k in 1..5 }`",
+    "marks": "in"
+  },
+  {
+    "code": "in-outside-sum",
+    "definition": {
+      "cells": [
+        {
+          "value": "a := min(k^2, k in 1..5)"
+        }
+      ]
+    },
+    "message": "only `sum` and `prod` read `k in …`; here write `min([k^2 : k in 1..5])`",
+    "marks": "k in 1..5",
+    "fixes": [
+      {
+        "title": "Write `min([k^2 : k in 1..5])`",
+        "after": {
+          "cells": [
+            {
+              "value": "a := min([k^2 : k in 1..5])"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "in-outside-sum",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = sin(k in 1..5)"
+        }
+      ]
+    },
+    "message": "only `sum` and `prod` read `k in …`; here write `[sin(k) : k in 1..5]`",
+    "marks": "k in 1..5",
+    "fixes": [
+      {
+        "title": "Write `[sin(k) : k in 1..5]`",
+        "after": {
+          "cells": [
+            {
+              "value": "y = [sin(k) : k in 1..5]"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "sum-form",
+    "definition": {
+      "cells": [
+        {
+          "value": "a := sum(k in 1..5, k^2)"
+        }
+      ]
+    },
+    "message": "`sum` takes its term first and the range second: `sum(k^2, k in 1..5)`",
+    "marks": "sum(k in 1..5, k^2)",
+    "fixes": [
+      {
+        "title": "Write `sum(k^2, k in 1..5)`",
+        "after": {
+          "cells": [
+            {
+              "value": "a := sum(k^2, k in 1..5)"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "sum-form",
+    "definition": {
+      "cells": [
+        {
+          "value": "a := sum(k in 1..5)"
+        }
+      ]
+    },
+    "message": "`sum` takes its term first and the range second: `sum(k, k in 1..5)`",
+    "marks": "sum(k in 1..5)",
+    "fixes": [
+      {
+        "title": "Write `sum(k, k in 1..5)`",
+        "after": {
+          "cells": [
+            {
+              "value": "a := sum(k, k in 1..5)"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "incomplete-input",
+    "severity": "warning",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = sin(x"
+        }
+      ]
+    },
+    "message": "incomplete: read as `y = sin(x)` until you finish it",
+    "marks": "",
+    "fixes": [
+      {
+        "title": "Write `y = sin(x)`",
+        "after": {
+          "cells": [
+            {
+              "value": "y = sin(x)"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "incomplete-input",
+    "severity": "warning",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = x +"
+        }
+      ]
+    },
+    "message": "incomplete: read as `y = x + 0` until you finish it",
+    "marks": ""
+  },
+  {
+    "code": "incomplete-input",
+    "severity": "warning",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = "
+        }
+      ]
+    },
+    "message": "incomplete: nothing is drawn until you write a value after `=`",
+    "marks": ""
+  },
+  {
+    "code": "incomplete-input",
+    "severity": "warning",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = 2 * 1."
+        }
+      ]
+    },
+    "message": "incomplete: read as `y = 2 * 1` until you finish it",
+    "marks": ".",
+    "fixes": [
+      {
+        "title": "Write `y = 2 * 1`",
+        "after": {
+          "cells": [
+            {
+              "value": "y = 2 * 1"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "incomplete-input",
+    "severity": "warning",
+    "definition": {
+      "cells": [
+        {
+          "value": "text('a"
+        }
+      ]
+    },
+    "message": "incomplete: read as `text('a')` until you finish it",
+    "marks": "",
+    "fixes": [
+      {
+        "title": "Write `text('a')`",
+        "after": {
+          "cells": [
+            {
+              "value": "text('a')"
+            }
+          ]
+        }
+      }
+    ],
+    "also": ["wrong-argument-count"]
+  },
+  {
+    "code": "display-equation",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = x",
+          "display": {
+            "line-width": "w = 3"
+          }
+        }
+      ]
+    },
+    "message": "a display value is not an equation; write `3`",
+    "marks": "w = 3",
+    "fixes": [
+      {
+        "title": "Write `3`",
+        "after": {
+          "cells": [
+            {
+              "value": "y = x",
+              "display": {
+                "line-width": "3"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "display-equation",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = x",
+          "display": {
+            "line-width": "w ="
+          }
+        }
+      ]
+    },
+    "message": "a display value is not an equation; write the value alone",
+    "marks": "w ="
+  },
+  {
+    "code": "display-definition",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = x",
+          "display": {
+            "line-width": "w := 3"
+          }
+        }
+      ]
+    },
+    "message": "a display value is not a definition; write `3`",
+    "marks": "w := 3",
+    "fixes": [
+      {
+        "title": "Write `3`",
+        "after": {
+          "cells": [
+            {
+              "value": "y = x",
+              "display": {
+                "line-width": "3"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "display-definition",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = x",
+          "display": {
+            "line-width": "f(t) := t"
+          }
+        }
+      ]
+    },
+    "message": "a display value is not a definition; write the value alone",
+    "marks": "f(t) := t"
+  },
+  {
+    "code": "missing-operator",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = x",
+          "display": {
+            "line-width": "2 @time"
+          }
+        }
+      ]
+    },
+    "message": "there is no operator between `2` and `@time`; to multiply them write `2 * @time`",
+    "marks": "@time",
+    "fixes": [
+      {
+        "title": "Write `2 * @time`",
+        "after": {
+          "cells": [
+            {
+              "value": "y = x",
+              "display": {
+                "line-width": "2 * @time"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "shader-entry",
+    "definition": {
+      "cells": [
+        {
+          "shader": "fn f() -> f32 { return 1.0; }"
+        }
+      ]
+    },
+    "message": "a shader needs a main function; write `fn mainImage(fragCoord: vec2f, p: vec2f) -> vec4f { … }`, which returns the color at the point `p`"
+  },
+  {
+    "code": "checkbox-value",
+    "definition": {
+      "cells": [
+        {
+          "value": "a := 3",
+          "checkbox": true
+        }
+      ]
+    },
+    "message": "`a` is a checkbox, so its value is `true` or `false`; write one of them",
+    "marks": "3"
+  },
+  {
+    "code": "checkbox-value",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = x",
+          "checkbox": true
+        }
+      ]
+    },
+    "message": "a checkbox sets a name to true or false; write a definition, such as `a := true`"
+  },
+  {
+    "code": "editable-value",
+    "definition": {
+      "cells": [
+        {
+          "value": "b := 2"
+        },
+        {
+          "value": "a := 2 * b",
+          "editable": true
+        }
+      ]
+    },
+    "message": "`a` is editable, so its value is worked out from numbers alone and reads no other cell, such as `2`, `true`, `2 + 3i`, `(1, 2)`, `[(0, 0), (1, 2)]` or `[(k, 0) : k in 1..5]`",
+    "marks": "2 * b"
+  },
+  {
+    "code": "editable-value",
+    "definition": {
+      "cells": [
+        {
+          "value": "a := ([1, 2], 3)",
+          "editable": true
+        }
+      ]
+    },
+    "message": "`a` is editable, and a list inside a tuple repeats some of its numbers; write each tuple out, such as `[(1, 3), (2, 3)]` for `([1, 2], 3)`",
+    "marks": "([1, 2], 3)"
+  },
+  {
+    "code": "editable-value",
+    "definition": {
+      "cells": [
+        {
+          "value": "a := color('red')",
+          "editable": true
+        }
+      ]
+    },
+    "message": "`a` is editable, so its value is worked out from numbers alone and reads no other cell, such as `2`, `true`, `2 + 3i`, `(1, 2)`, `[(0, 0), (1, 2)]` or `[(k, 0) : k in 1..5]`",
+    "marks": "color('red')"
+  },
+  {
+    "code": "editable-value",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = x",
+          "editable": true
+        }
+      ]
+    },
+    "message": "an editable cell is a definition whose value is written out, such as `P := (1, 2)` or `(a, b) := (1, 2)`"
+  },
+  {
+    "code": "state-name-replaced",
+    "severity": "info",
+    "definition": {
+      "cells": [
+        {
+          "value": "selected := 2"
+        },
+        {
+          "value": "(1, 2)",
+          "display": {
+            "point-size": "if(selected > 1, 12, 6)"
+          }
+        }
+      ]
+    },
+    "message": "`selected` in a display value is this definition, not whether a drawing is selected; to read that, give the definition another name",
+    "marks": "selected"
+  },
+  {
+    "code": "state-name-replaced",
+    "severity": "info",
+    "definition": {
+      "cells": [
+        {
+          "value": "draggable := 2"
+        },
+        {
+          "value": "(1, 2)",
+          "display": {
+            "point-size": "if(draggable > 1, 12, 6)"
+          }
+        }
+      ]
+    },
+    "message": "`draggable` in a display value is this definition, not whether a pointer can drag a point; to read that, give the definition another name",
+    "marks": "draggable"
+  },
+  {
+    "code": "foreign-sign",
+    "definition": {
+      "cells": [
+        {
+          "value": "{ (t, t^2) | 0 <= t <= 1 }"
+        }
+      ]
+    },
+    "message": "`|` is half of an absolute value; `:` goes before the names and what they run over, as in `{ k^2 : k in 1..3 }`",
+    "marks": "|",
+    "fixes": [
+      {
+        "title": "Write `:`",
+        "after": {
+          "cells": [
+            {
+              "value": "{ (t, t^2) : 0 <= t <= 1 }"
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,492 @@
+{
+  "about": "The browser perf harness's scenarios (tickets 0791, 2251, 2252): npm run perf:gestures --workspace=packages/docs. Each opens a docs entry by slug and installs its own definition when it has one. `stresses` names the stage kinds and renderers (files of packages/plot/src/render/webgpu/) that are the scenario's main cost; test/perf/scenarios.test.ts checks them against the planned definition and fails when a stage kind or renderer has no scenario. `quick` scenarios run their first gesture under --quick. docs/performance.md lists them.",
+  "scenarios": [
+    {
+      "name": "empty",
+      "slug": "sine-wave",
+      "about": "No cells: the floor. What every plot pays for its axes, grid and tick labels.",
+      "definition": { "view": { "x-range": [-10, 10], "y-range": [-6, 6] }, "cells": [] },
+      "stresses": { "stages": [], "renderers": ["axes-renderer", "text-renderer"] },
+      "quick": true,
+      "gestures": [
+        { "kind": "pan", "dx": 300, "dy": 120, "steps": 30 },
+        { "kind": "wheel", "deltaY": 100, "ticks": 8 },
+        { "kind": "resize", "dw": -480, "dh": -300, "steps": 20 }
+      ]
+    },
+    {
+      "name": "axes-dense",
+      "slug": "sine-wave",
+      "about": "Axes alone with the minor grid and the grid's fade: zooming crosses tick steps, so lines and labels fade in and out.",
+      "definition": {
+        "view": { "x-range": [-10, 10], "y-range": [-6, 6] },
+        "style": { "grid-minor-visible": true, "grid-fade": true },
+        "cells": []
+      },
+      "stresses": { "stages": [], "renderers": ["axes-renderer", "faded-lines", "text-renderer"] },
+      "gestures": [
+        { "kind": "wheel", "deltaY": 60, "ticks": 20 },
+        { "kind": "wheel", "deltaY": -60, "ticks": 20 }
+      ]
+    },
+    {
+      "name": "explicit-dense",
+      "slug": "beats",
+      "about": "An adaptive curve that spends its evaluation budget (the extended library's besselj0), with a slider.",
+      "definition": {
+        "view": { "x-range": [-1, 1], "y-range": [-1.5, 1.5] },
+        "cells": [
+          { "value": "k := 3", "slider": { "min": 1, "max": 10 } },
+          { "value": "y = sin(k / x) * besselj0(k * x)" }
+        ]
+      },
+      "stresses": { "stages": ["cpu-sample-curve"], "renderers": ["data-lines"] },
+      "quick": true,
+      "gestures": [
+        { "kind": "slider", "name": "k", "from": 3, "to": 8, "steps": 30 },
+        { "kind": "pan", "dx": 300, "dy": 0, "steps": 30 },
+        { "kind": "wheel", "deltaY": 100, "ticks": 8 }
+      ]
+    },
+    {
+      "name": "sweep-dense",
+      "slug": "projectile-envelope",
+      "about": "A dense sweep: 241 curves of a stepped family, lines with many vertices.",
+      "definition": {
+        "view": { "x-range": [-3.5, 3.5], "y-range": [-3.5, 3.5], "aspect": 1 },
+        "cells": [
+          { "value": "w := 1", "slider": { "min": 0.25, "max": 3 } },
+          {
+            "value": "{ ((1 + k / 40) * cos(t) * (1 + 0.2 * sin(7 * t + w * k)), (1 + k / 40) * sin(t)) : k in 0..120..0.5, 0 <= t <= 2*pi }",
+            "display": { "line-width": 1 }
+          }
+        ]
+      },
+      "stresses": { "stages": ["cpu-sample-sweep"], "renderers": ["data-lines"] },
+      "quick": true,
+      "gestures": [
+        { "kind": "slider", "name": "w", "from": 1, "to": 2.5, "steps": 30 },
+        { "kind": "pan", "dx": 300, "dy": 120, "steps": 30 }
+      ]
+    },
+    {
+      "name": "implicit-zoomed-out",
+      "slug": "implicit-slider",
+      "about": "Implicit curves too dense for lines, drawn per pixel: `sin(x y) = a` and `tan(x y) = 1` zoomed out (ticket 0528's view).",
+      "definition": {
+        "view": { "x-range": [-15, 16], "y-range": [-11, 12] },
+        "cells": [
+          { "value": "a := 0.5", "slider": { "min": -1, "max": 1 } },
+          { "value": "sin(x * y) = a" },
+          { "value": "tan(x * y) = 1", "display": { "line-color": "#2ca02c" } }
+        ]
+      },
+      "stresses": { "stages": ["cpu-contour"], "renderers": ["implicit-field"] },
+      "gestures": [
+        { "kind": "pan", "dx": 300, "dy": 120, "steps": 30 },
+        { "kind": "slider", "name": "a", "from": 0.5, "to": -0.5, "steps": 30 }
+      ]
+    },
+    {
+      "name": "implicit-dense-lines",
+      "slug": "implicit-slider",
+      "about": "The same zoomed-out curves dashed, which only lines can be: the dense contour on the CPU and its lines.",
+      "definition": {
+        "view": { "x-range": [-15, 16], "y-range": [-11, 12] },
+        "cells": [
+          { "value": "a := 0.5", "slider": { "min": -1, "max": 1 } },
+          { "value": "sin(x * y) = a", "display": { "line-dash": "dashed" } },
+          {
+            "value": "tan(x * y) = 1",
+            "display": { "line-color": "#2ca02c", "line-dash": "dashed" }
+          }
+        ]
+      },
+      "stresses": { "stages": ["cpu-contour"], "renderers": ["data-lines"] },
+      "gestures": [
+        { "kind": "pan", "dx": 300, "dy": 120, "steps": 30 },
+        { "kind": "slider", "name": "a", "from": 0.5, "to": -0.5, "steps": 30 }
+      ]
+    },
+    {
+      "name": "implicit-wheel",
+      "slug": "implicit-slider",
+      "about": "From the fixture's view, zoom out (the gesture that reaches the view above), then back.",
+      "stresses": { "stages": ["cpu-contour"], "renderers": ["data-lines", "implicit-field"] },
+      "gestures": [
+        { "kind": "wheel", "deltaY": 100, "ticks": 8 },
+        { "kind": "wheel", "deltaY": -100, "ticks": 8 }
+      ]
+    },
+    {
+      "name": "implicit-default",
+      "slug": "implicit-slider",
+      "about": "The same implicit curves in the fixture's own view: `sin(x y) = a` as lines, `tan(x y) = 1` per pixel.",
+      "stresses": { "stages": ["cpu-contour"], "renderers": ["data-lines", "implicit-field"] },
+      "quick": true,
+      "gestures": [
+        { "kind": "pan", "dx": 300, "dy": 120, "steps": 30 },
+        { "kind": "slider", "name": "a", "from": 0.5, "to": -0.5, "steps": 30 }
+      ]
+    },
+    {
+      "name": "implicit-per-pixel",
+      "slug": "implicit-slider",
+      "about": "The zoomed-out implicit curves drawn per pixel instead: each side's difference as a field with one level line at 0 and no fill.",
+      "definition": {
+        "view": { "x-range": [-15, 16], "y-range": [-11, 12] },
+        "cells": [
+          { "value": "a := 0.5", "slider": { "min": -1, "max": 1 } },
+          {
+            "value": "sin(x * y) - a",
+            "display": {
+              "scalar-field-color": "none",
+              "scalar-field-contour-color": "colormap(normalize(@value), 'viridis')",
+              "scalar-field-contour-opacity": 1,
+              "scalar-field-contour-step": 0, "scalar-field-contour-levels": [0],
+              "scalar-field-legend": false
+            }
+          },
+          {
+            "value": "tan(x * y) - 1",
+            "display": {
+              "scalar-field-color": "none",
+              "scalar-field-contour-step": 0, "scalar-field-contour-levels": [0],
+              "scalar-field-contour-color": "#2ca02c",
+              "scalar-field-contour-opacity": 1,
+              "scalar-field-legend": false
+            }
+          }
+        ]
+      },
+      "stresses": { "stages": ["gpu-field"], "renderers": ["scalar-field"] },
+      "gestures": [
+        { "kind": "pan", "dx": 300, "dy": 120, "steps": 30 },
+        { "kind": "slider", "name": "a", "from": 0.5, "to": -0.5, "steps": 30 }
+      ]
+    },
+    {
+      "name": "points-many",
+      "slug": "point-sets",
+      "about": "20,000 points of a set-builder (a sunflower's florets), moved by a slider.",
+      "definition": {
+        "view": { "x-range": [-4.5, 4.5], "y-range": [-3.6, 3.6], "aspect": 1 },
+        "cells": [
+          { "value": "a := 2.4", "slider": { "min": 2.3, "max": 2.5 } },
+          {
+            "value": "{ (sqrt(k) / 40 * cos(a * k), sqrt(k) / 40 * sin(a * k)) : k in 1..20000 }",
+            "display": { "point-size": 3 }
+          }
+        ]
+      },
+      "stresses": { "stages": ["cpu-sample-sweep"], "renderers": ["points"] },
+      "gestures": [
+        { "kind": "slider", "name": "a", "from": 2.4, "to": 2.45, "steps": 30 },
+        { "kind": "pan", "dx": 300, "dy": 120, "steps": 30 }
+      ]
+    },
+    {
+      "name": "points-list",
+      "slug": "sine-wave",
+      "about": "A list of 1001 points, a range's joined with one more so that it is written out, each a value computed from a slider: the points stage and the derived values it reads.",
+      "definition": {
+        "view": { "x-range": [-1.2, 1.2], "y-range": [-0.9, 0.9], "aspect": 1 },
+        "cells": [
+          { "value": "a := 2.4", "slider": { "min": 2.3, "max": 2.5 } },
+          {
+            "value": "P := [ (sqrt(j) / 40 * cos(a * j), sqrt(j) / 40 * sin(a * j)) : j in 1..1000 ]"
+          },
+          { "value": "join(P, [(0, 0)])", "display": { "point-size": 4 } }
+        ]
+      },
+      "stresses": { "stages": ["cpu-points", "cpu-uniforms"], "renderers": ["points"] },
+      "quick": true,
+      "gestures": [{ "kind": "slider", "name": "a", "from": 2.4, "to": 2.45, "steps": 30 }]
+    },
+    {
+      "name": "region-slider",
+      "slug": "normal-distribution",
+      "about": "A filled region over two intervals, the area under the normal density: its 97 × 97 lattice and its outline re-run as a slider moves its ends.",
+      "stresses": { "stages": ["cpu-sample-sweep"], "renderers": ["mesh-fill"] },
+      "gestures": [
+        { "kind": "slider", "name": "a", "from": 1, "to": 3, "steps": 30 },
+        { "kind": "pan", "dx": 300, "dy": 0, "steps": 30 }
+      ]
+    },
+    {
+      "name": "region-condition",
+      "slug": "normal-distribution",
+      "about": "Regions given by conditions, found per pixel: smooth sides over the whole view, and one that also looks for jumps. A pan and a slider only write uniforms.",
+      "definition": {
+        "view": { "x-range": [-6, 6], "y-range": [-4, 4] },
+        "cells": [
+          { "value": "a := 1", "slider": { "min": 0, "max": 3 } },
+          { "value": "sin(a * x) < cos(y) && x^2 + y^2 < 12" },
+          { "value": "y < floor(a * x)" }
+        ]
+      },
+      "stresses": { "stages": ["gpu-field"], "renderers": ["condition-region"] },
+      "gestures": [
+        { "kind": "pan", "dx": 300, "dy": 120, "steps": 30 },
+        { "kind": "slider", "name": "a", "from": 1, "to": 2, "steps": 30 }
+      ]
+    },
+    {
+      "name": "uniforms-sum",
+      "slug": "stepped-sum-slider",
+      "about": "One derived value that is expensive: a sum of 60,000 terms over a slider, read by a line.",
+      "definition": {
+        "view": { "x-range": [-3, 3], "y-range": [-3, 3] },
+        "cells": [
+          { "value": "a := 1", "slider": { "min": 0.5, "max": 3 } },
+          { "value": "s := sum(sin(a * k) / k, k in 1..60000)" },
+          { "value": "y = s * x" }
+        ]
+      },
+      "stresses": { "stages": ["cpu-uniforms"], "renderers": ["data-lines"] },
+      "quick": true,
+      "gestures": [{ "kind": "slider", "name": "a", "from": 1, "to": 2, "steps": 30 }]
+    },
+    {
+      "name": "circular-motion",
+      "slug": "circular-motion",
+      "about": "An animated plot (time): a point, arrows, a circle and TeX labels recomputed every frame.",
+      "stresses": {
+        "stages": ["cpu-drawings", "cpu-points", "cpu-uniforms"],
+        "renderers": ["shapes", "points", "outline-renderer"]
+      },
+      "quick": true,
+      "gestures": [
+        { "kind": "time", "ms": 2000 },
+        { "kind": "slider", "name": "w", "from": 1, "to": 1.5, "steps": 30 }
+      ]
+    },
+    {
+      "name": "text-labels",
+      "slug": "labeled-point",
+      "about": "600 text labels in a set and 40 TeX labels that show a slider's value, so each step typesets them again.",
+      "definition": {
+        "view": { "x-range": [-7, 7], "y-range": [-4.5, 4.5], "aspect": 1 },
+        "cells": [
+          { "value": "a := 1", "slider": { "min": 0, "max": 6.28 } },
+          {
+            "value": "{ text('${k}', (cos(a + k / 20) * k / 100, sin(a + k / 20) * k / 100)) : k in 1..600 }"
+          },
+          { "value": "{ tex('x_{${k}} = ${a}', (k / 3 - 6.8, 4)) : k in 1..40 }" }
+        ]
+      },
+      "stresses": {
+        "stages": ["cpu-sample-sweep"],
+        "renderers": ["text-renderer", "outline-renderer"]
+      },
+      "gestures": [
+        { "kind": "slider", "name": "a", "from": 1, "to": 2, "steps": 30 },
+        { "kind": "pan", "dx": 300, "dy": 120, "steps": 30 }
+      ]
+    },
+    {
+      "name": "field-real",
+      "slug": "quantum-corral",
+      "about": "A heavy real scalar field: 48 Hankel functions per pixel.",
+      "stresses": { "stages": ["gpu-field"], "renderers": ["scalar-field"] },
+      "gestures": [
+        { "kind": "slider", "name": "k", "from": 2.1, "to": 2.8, "steps": 30 },
+        { "kind": "pan", "dx": 300, "dy": 120, "steps": 30 },
+        { "kind": "wheel", "deltaY": 100, "ticks": 8 }
+      ]
+    },
+    {
+      "name": "field-levels-many",
+      "slug": "field-contour-levels",
+      "about": "A cheap real field with 400 listed contour levels and no regular lines: the per-pixel search for the nearest listed level.",
+      "definition": {
+        "view": { "x-range": [-4, 4], "y-range": [-3, 3] },
+        "cells": [
+          { "value": "a := 0", "slider": { "min": -1, "max": 1 } },
+          {
+            "value": "sin(x) * cos(y) + a",
+            "display": {
+              "scalar-field-color": "colormap(normalize(@value, -2, 2), 'viridis')",
+              "scalar-field-contour-step": 0,
+              "scalar-field-contour-levels": "[ k / 100 - 2 : k in 0..399 ]"
+            }
+          }
+        ]
+      },
+      "stresses": { "stages": ["gpu-field"], "renderers": ["scalar-field"] },
+      "gestures": [
+        { "kind": "slider", "name": "a", "from": 0, "to": 1, "steps": 30 },
+        { "kind": "pan", "dx": 300, "dy": 120, "steps": 30 }
+      ]
+    },
+    {
+      "name": "field-complex",
+      "slug": "stepped-sum-slider",
+      "about": "A complex field with its default grid and shading, from 25 to 60 terms of a series per pixel, then resized.",
+      "stresses": {
+        "stages": ["gpu-field"],
+        "renderers": ["domain-coloring", "adaptive-lines", "oklab"]
+      },
+      "gestures": [
+        { "kind": "slider", "name": "n", "from": 25, "to": 60, "steps": 35 },
+        { "kind": "pan", "dx": 300, "dy": 120, "steps": 30 },
+        { "kind": "resize", "dw": -480, "dh": -300, "steps": 20 }
+      ]
+    },
+    {
+      "name": "shader-julia",
+      "slug": "julia-set",
+      "about": "A shader cell: an escape-time loop of up to 200 steps per pixel, reading two sliders. The gallery's Julia set as it was drawn in WGSL, with its point and its two curves; iterate-julia draws the same picture with cells, so the two compare.",
+      "definition": {"view": {"x-range": [-1.9, 1.9], "y-range": [-1.25, 1.25], "aspect": 1}, "cells": [{"value": "a := -0.083", "slider": {"min": -1.9, "max": 0.6}}, {"value": "b := 0.671", "slider": {"min": -1.2, "max": 1.2}}, {"value": "(a, b)", "display": {"point-size": 10, "point-shape": "circle", "point-color": "#1f77b4"}}, {"value": "{ (cos(t) / 2 - cos(2 * t) / 4, sin(t) / 2 - sin(2 * t) / 4) : 0 <= t <= 2 * pi }", "display": {"line-color": "#9a9a9a", "line-width": 1.5, "line-dash": "dashed"}}, {"value": "(x + 1)^2 + y^2 = 1 / 16", "display": {"line-color": "#9a9a9a", "line-width": 1.5, "line-dash": "dashed"}}, {"shader": "fn mainImage(fragCoord: vec2f, p: vec2f) -> vec4f {\n  let c = vec2f(u.a, u.b);\n  var w = p;\n  var m = dot(w, w);\n  var n = 0.0;\n  for (var k = 0; k < 200; k++) {\n    if (m > 256.0) { break; }\n    w = vec2f(w.x * w.x - w.y * w.y, 2.0 * w.x * w.y) + c;\n    m = dot(w, w);\n    n += 1.0;\n  }\n  if (m <= 256.0) { return vec4f(0.21, 0.45, 0.75, 1.0); }\n  let s = max(n + 1.0 - log2(0.5 * log2(m)), 0.0);\n  let t = clamp(s / 80.0, 0.0, 1.0);\n  let col = mix(vec3f(0.3, 0.5, 0.95), vec3f(1.0, 0.8, 0.35), t);\n  let alpha = sqrt(t);\n  return vec4f(col * alpha, alpha);\n}"}]},
+      "stresses": { "stages": ["gpu-shader"], "renderers": ["shader-renderer"] },
+      "quick": true,
+      "gestures": [
+        { "kind": "slider", "name": "a", "from": -0.083, "to": -0.6, "steps": 30 },
+        { "kind": "pan", "dx": 300, "dy": 120, "steps": 30 }
+      ]
+    },
+    {
+      "name": "iterate-julia",
+      "slug": "julia-set",
+      "about": "A scalar field whose value is an escape-time iterate of up to 200 steps per pixel, colored by an expression of it, reading an editable point and a slider: shader-julia's picture written in the language.",
+      "stresses": { "stages": ["gpu-field"], "renderers": ["scalar-field"] },
+      "gestures": [
+        { "kind": "slider", "name": "c", "from": -0.083, "to": -0.6, "im": 0.745, "steps": 30 },
+        { "kind": "pan", "dx": 300, "dy": 120, "steps": 30 }
+      ]
+    },
+    {
+      "name": "shader-animated",
+      "slug": "shader-animated",
+      "about": "A shader cell that reads time: a new frame every refresh with only a uniform written.",
+      "stresses": { "stages": ["gpu-shader"], "renderers": ["shader-renderer"] },
+      "gestures": [{ "kind": "time", "ms": 2000 }]
+    },
+    {
+      "name": "bake-lookup",
+      "slug": "lookup-table",
+      "about": "Tables baked on the CPU (the extended library’s Fresnel integrals) under a field whose color range is fitted on the GPU each frame.",
+      "stresses": {
+        "stages": ["cpu-bake-1d", "gpu-field"],
+        "renderers": ["scalar-field", "range-fit"]
+      },
+      "quick": true,
+      "gestures": [
+        { "kind": "slider", "name": "k", "from": 1.2, "to": 2.8, "steps": 30 },
+        { "kind": "pan", "dx": 300, "dy": 120, "steps": 30 },
+        { "kind": "wheel", "deltaY": 100, "ticks": 8 }
+      ]
+    },
+    {
+      "name": "damped-pendulum",
+      "slug": "damped-pendulum",
+      "about": "A gallery example as it is: an implicit curve, a set of arrows and a field reading one slider.",
+      "stresses": {
+        "stages": ["cpu-contour", "gpu-field"],
+        "renderers": ["scalar-field", "shapes"]
+      },
+      "gestures": [
+        { "kind": "pan", "dx": 300, "dy": 120, "steps": 30 },
+        { "kind": "slider", "name": "c", "from": 0.25, "to": 1, "steps": 30 }
+      ]
+    },
+    {
+      "name": "mobius-drag",
+      "slug": "mobius-transformation",
+      "about": "A gallery example as it is: two implicit curves of a complex map over a domain coloring, every cell reading the three editable points.",
+      "stresses": {
+        "stages": ["cpu-contour", "gpu-field"],
+        "renderers": ["domain-coloring", "data-lines"]
+      },
+      "gestures": [
+        { "kind": "pan", "dx": 300, "dy": 120, "steps": 30 },
+        { "kind": "slider", "name": "A", "from": -1, "to": 0.6, "im": -0.283, "steps": 30 }
+      ]
+    },
+    {
+      "name": "domain-coloring-by-hand",
+      "slug": "domain-coloring-by-hand",
+      "about": "A gallery example as it is: a heptagon and a disc whose fill colors compute a domain coloring of a Möbius map per pixel, written in cells, in the style of the complex field.",
+      "stresses": { "stages": ["cpu-drawings"], "renderers": ["shapes"] },
+      "gestures": [
+        { "kind": "pan", "dx": 300, "dy": 120, "steps": 30 },
+        { "kind": "wheel", "deltaY": 100, "ticks": 8 },
+        { "kind": "slider", "name": "A", "from": -1.77, "to": -0.77, "steps": 30, "im": 3.27 }
+      ]
+    },
+    {
+      "name": "domain-coloring-by-hand-full",
+      "slug": "domain-coloring-by-hand",
+      "about": "The same formula filling the whole view: domain-coloring-matched draws the same picture with a complex field, so the two compare.",
+      "definition": {
+        "view": { "x-range": [-2.5, 4.5], "y-range": [-2.2, 2.2], "aspect": 1 },
+        "cells": [
+          { "value": "a := 1 + 0i", "editable": true },
+          { "value": "b := 0 + 1i", "editable": true },
+          { "value": "a", "display": { "point-size": 11, "point-color": "#16181d" } },
+          { "value": "b", "display": { "point-size": 11, "point-color": "#ffffff" } },
+          { "value": "f(w) := (w^2 - a^2) / (w^2 - b^2)" },
+          { "value": "hue(w) := colormap(fract(arg(w) / (2 * pi)), @cyclic)" },
+          { "value": "at(h, w) := h(w)" },
+          { "value": "px := (view(1, 0)[0] - view(0, 0)[0]) / @width" },
+          { "value": "rate(g, w) := abs(at(diff(g), w) / g(w)) * px" },
+          { "value": "N := 5", "slider": { "min": 2, "max": 8, "step": 1 } },
+          { "value": "weight(k, r) := if(k == 0, 1 - r, if(k == N - 1, r, 1)) / (N - 1)" },
+          { "value": "off(t) := abs(fract(t - 0.5) - 0.5)" },
+          { "value": "line(v, g, h) := clamp(off(v / h) * h / g - 0.3, 0, 1)" },
+          { "value": "ramp(t) := 0.5 + 0.5 * abs(2 * t - 1)^4 * sign(2 * t - 1)" },
+          { "value": "band(v, g, h) := 0.5 + (ramp(fract(v / h)) - 0.5) * min(1, 1.5 * off(v / h) * h / g)" },
+          { "value": "lines(v, g, s) := sum(weight(k, s - floor(s)) * line(v, g, 2^(floor(s) + k)), k in 0..N-1)" },
+          { "value": "bands(v, g, s) := sum(weight(k, s - floor(s)) * band(v, g, 2^(floor(s) + k)), k in 0..N-1)" },
+          { "value": "mag(w) := log2(abs(w))" },
+          { "value": "turns(w) := arg(w) / (2 * pi)" },
+          { "value": "relief(w, g) := bands(-mag(w), g / log(2), log2(8 * g / log(2))) - bands(turns(w), g / (2 * pi), min(log2(8 * g / (2 * pi)), 1 - N))" },
+          { "value": "ink(w, g) := lines(mag(w), g / log(2), log2(8 * g / log(2))) * lines(turns(w), g / (2 * pi), min(log2(8 * g / (2 * pi)), 1 - N))" },
+          { "value": "paint(w, g) := interpolateOklab('black', lighten(hue(w), 0.3 * relief(w, g)), 0.82 + 0.18 * ink(w, g))" },
+          { "value": "domain(g, w) := paint(g(w), rate(g, w))" },
+          { "value": "polygon([(-1000, -1000), (1000, -1000), (1000, 1000), (-1000, 1000)])", "display": { "polygon-fill-color": "domain(f, z)", "polygon-fill-opacity": 1, "polygon-line-width": 0 } }
+        ]
+      },
+      "stresses": { "stages": ["cpu-drawings"], "renderers": ["shapes"] },
+      "gestures": [
+        { "kind": "pan", "dx": 300, "dy": 120, "steps": 30 },
+        { "kind": "wheel", "deltaY": 100, "ticks": 8 },
+        { "kind": "slider", "name": "a", "from": 1, "to": 1.5, "steps": 30, "im": 0 }
+      ]
+    },
+    {
+      "name": "domain-coloring-matched",
+      "slug": "domain-coloring-by-hand",
+      "about": "A complex field of the same function, set to match domain-coloring-by-hand-full: 5 octaves of steps 2, lines 4 px apart, the shading's exponent 4, no fades at zeros and poles.",
+      "definition": {
+        "view": { "x-range": [-2.5, 4.5], "y-range": [-2.2, 2.2], "aspect": 1 },
+        "cells": [
+          { "value": "a := 1 + 0i", "editable": true },
+          { "value": "b := 0 + 1i", "editable": true },
+          { "value": "a", "display": { "point-size": 11, "point-color": "#16181d" } },
+          { "value": "b", "display": { "point-size": 11, "point-color": "#ffffff" } },
+          { "value": "f(w) := (w^2 - a^2) / (w^2 - b^2)" },
+          { "value": "f(z)", "display": { "complex-field-octave-steps": 2, "complex-field-octave-count": 5, "complex-field-mag-contour-spacing": 4, "complex-field-phase-contour-spacing": 4, "complex-field-shading-exponent": 4, "complex-field-shading-strength": 2, "complex-field-zero-fade-strength": 0, "complex-field-pole-fade-strength": 0, "complex-field-mag-contour-opacity": 0.35, "complex-field-phase-contour-opacity": 0.35 } }
+        ]
+      },
+      "stresses": { "stages": ["gpu-field"], "renderers": ["domain-coloring", "adaptive-lines", "oklab"] },
+      "gestures": [
+        { "kind": "pan", "dx": 300, "dy": 120, "steps": 30 },
+        { "kind": "wheel", "deltaY": 100, "ticks": 8 },
+        { "kind": "slider", "name": "a", "from": 1, "to": 1.5, "steps": 30, "im": 0 }
+      ]
+    }
+  ],
+  "plans": [
+    { "slug": "sine-wave" },
+    { "slug": "implicit-slider", "quick": true },
+    { "slug": "damped-pendulum" },
+    { "slug": "conformal-grid-one-pass" },
+    { "slug": "lookup-table" },
+    { "slug": "points-line-polygon" },
+    { "slug": "normal-distribution" },
+    { "slug": "quantum-corral", "quick": true },
+    { "slug": "julia-set" },
+    { "slug": "heat-equation" }
+  ]
+}

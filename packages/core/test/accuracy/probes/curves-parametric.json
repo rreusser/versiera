@@ -1,0 +1,857 @@
+[
+ {
+  "name": "circle",
+  "definition": {
+   "cells": [
+    {
+     "value": "{ (cos(t), sin(t)) : 0 <= t <= 2*pi }",
+     "display": {
+      "line-color": "#ff0000"
+     }
+    }
+   ]
+  },
+  "ref": {
+   "kind": "parametric",
+   "f": "t => [Math.cos(t), Math.sin(t)]",
+   "t": [
+    0,
+    6.283185307179586
+   ]
+  },
+  "views": [
+   {
+    "name": "u",
+    "x-range": [
+     -2,
+     2
+    ],
+    "y-range": [
+     -1.5,
+     1.5
+    ]
+   },
+   {
+    "name": "z2",
+    "x-range": [
+     0.7021067811865476,
+     0.7121067811865476
+    ],
+    "y-range": [
+     0.7033567811865475,
+     0.7108567811865476
+    ]
+   },
+   {
+    "name": "z3",
+    "x-range": [
+     0.7066067811865476,
+     0.7076067811865475
+    ],
+    "y-range": [
+     0.7067317811865476,
+     0.7074817811865476
+    ]
+   },
+   {
+    "name": "z4",
+    "x-range": [
+     0.7070567811865476,
+     0.7071567811865476
+    ],
+    "y-range": [
+     0.7070692811865475,
+     0.7071442811865476
+    ]
+   },
+   {
+    "name": "z6",
+    "x-range": [
+     0.7071062811865476,
+     0.7071072811865475
+    ],
+    "y-range": [
+     0.7071064061865475,
+     0.7071071561865476
+    ]
+   },
+   {
+    "name": "z9",
+    "x-range": [
+     0.7071067806865475,
+     0.7071067816865476
+    ],
+    "y-range": [
+     0.7071067808115475,
+     0.7071067815615476
+    ]
+   },
+   {
+    "name": "top4",
+    "x-range": [
+     -0.00005,
+     0.00005
+    ],
+    "y-range": [
+     0.9999625,
+     1.0000375
+    ]
+   }
+  ]
+ },
+ {
+  "name": "lissajous",
+  "definition": {
+   "cells": [
+    {
+     "value": "{ (sin(31*t), sin(32*t)) : 0 <= t <= 2*pi }",
+     "display": {
+      "line-color": "#ff0000"
+     }
+    }
+   ]
+  },
+  "ref": {
+   "kind": "parametric",
+   "f": "t => [Math.sin(31*t), Math.sin(32*t)]",
+   "t": [
+    0,
+    6.283185307179586
+   ]
+  },
+  "views": [
+   {
+    "name": "u",
+    "x-range": [
+     -2,
+     2
+    ],
+    "y-range": [
+     -1.5,
+     1.5
+    ]
+   },
+   {
+    "name": "z",
+    "x-range": [
+     -0.05,
+     0.05
+    ],
+    "y-range": [
+     -0.037500000000000006,
+     0.037500000000000006
+    ]
+   }
+  ]
+ },
+ {
+  "name": "lissajous-hi",
+  "definition": {
+   "cells": [
+    {
+     "value": "{ (sin(301*t), sin(302*t)) : 0 <= t <= 2*pi }",
+     "display": {
+      "line-color": "#ff0000"
+     }
+    }
+   ]
+  },
+  "ref": {
+   "kind": "parametric",
+   "f": "t => [Math.sin(301*t), Math.sin(302*t)]",
+   "t": [
+    0,
+    6.283185307179586
+   ]
+  },
+  "views": [
+   {
+    "name": "u",
+    "x-range": [
+     -2,
+     2
+    ],
+    "y-range": [
+     -1.5,
+     1.5
+    ]
+   },
+   {
+    "name": "z",
+    "x-range": [
+     -0.05,
+     0.05
+    ],
+    "y-range": [
+     -0.037500000000000006,
+     0.037500000000000006
+    ]
+   }
+  ]
+ },
+ {
+  "name": "spiral",
+  "definition": {
+   "cells": [
+    {
+     "value": "{ (t*cos(t)/100, t*sin(t)/100) : 0 <= t <= 150 }",
+     "display": {
+      "line-color": "#ff0000"
+     }
+    }
+   ]
+  },
+  "ref": {
+   "kind": "parametric",
+   "f": "t => [t*Math.cos(t)/100, t*Math.sin(t)/100]",
+   "t": [
+    0,
+    150
+   ]
+  },
+  "views": [
+   {
+    "name": "u",
+    "x-range": [
+     -2,
+     2
+    ],
+    "y-range": [
+     -1.5,
+     1.5
+    ]
+   },
+   {
+    "name": "z",
+    "x-range": [
+     0.975,
+     1.025
+    ],
+    "y-range": [
+     -0.018750000000000003,
+     0.018750000000000003
+    ]
+   }
+  ]
+ },
+ {
+  "name": "spiral-long",
+  "definition": {
+   "cells": [
+    {
+     "value": "{ (t*cos(t)/1000, t*sin(t)/1000) : 0 <= t <= 1500 }",
+     "display": {
+      "line-color": "#ff0000"
+     }
+    }
+   ]
+  },
+  "ref": {
+   "kind": "parametric",
+   "f": "t => [t*Math.cos(t)/1000, t*Math.sin(t)/1000]",
+   "t": [
+    0,
+    1500
+   ]
+  },
+  "views": [
+   {
+    "name": "u",
+    "x-range": [
+     -2,
+     2
+    ],
+    "y-range": [
+     -1.5,
+     1.5
+    ]
+   },
+   {
+    "name": "z",
+    "x-range": [
+     0.995,
+     1.005
+    ],
+    "y-range": [
+     -0.00375,
+     0.00375
+    ]
+   }
+  ]
+ },
+ {
+  "name": "manyturns",
+  "definition": {
+   "cells": [
+    {
+     "value": "{ (cos(t), sin(t)) : 0 <= t <= 100000 }",
+     "display": {
+      "line-color": "#ff0000"
+     }
+    }
+   ]
+  },
+  "ref": {
+   "kind": "parametric",
+   "f": "t => [Math.cos(t), Math.sin(t)]",
+   "t": [
+    0,
+    100000
+   ]
+  },
+  "views": [
+   {
+    "name": "u",
+    "x-range": [
+     -2,
+     2
+    ],
+    "y-range": [
+     -1.5,
+     1.5
+    ]
+   },
+   {
+    "name": "z4",
+    "x-range": [
+     0.7070567811865476,
+     0.7071567811865476
+    ],
+    "y-range": [
+     0.7070692811865475,
+     0.7071442811865476
+    ]
+   }
+  ]
+ },
+ {
+  "name": "cusp",
+  "definition": {
+   "cells": [
+    {
+     "value": "{ (t^2, t^3) : -1 <= t <= 1 }",
+     "display": {
+      "line-color": "#ff0000"
+     }
+    }
+   ]
+  },
+  "ref": {
+   "kind": "parametric",
+   "f": "t => [t*t, t**3]",
+   "t": [
+    -1,
+    1
+   ]
+  },
+  "views": [
+   {
+    "name": "u",
+    "x-range": [
+     -2,
+     2
+    ],
+    "y-range": [
+     -1.5,
+     1.5
+    ]
+   },
+   {
+    "name": "z",
+    "x-range": [
+     -0.0005,
+     0.0005
+    ],
+    "y-range": [
+     -0.000375,
+     0.000375
+    ]
+   },
+   {
+    "name": "z6",
+    "x-range": [
+     -5e-7,
+     5e-7
+    ],
+    "y-range": [
+     -3.75e-7,
+     3.75e-7
+    ]
+   }
+  ]
+ },
+ {
+  "name": "cycloid",
+  "definition": {
+   "cells": [
+    {
+     "value": "{ (t - sin(t), 1 - cos(t)) : -10 <= t <= 10 }",
+     "display": {
+      "line-color": "#ff0000"
+     }
+    }
+   ]
+  },
+  "ref": {
+   "kind": "parametric",
+   "f": "t => [t-Math.sin(t), 1-Math.cos(t)]",
+   "t": [
+    -10,
+    10
+   ]
+  },
+  "views": [
+   {
+    "name": "a",
+    "x-range": [
+     -10,
+     10
+    ],
+    "y-range": [
+     -5,
+     10
+    ]
+   },
+   {
+    "name": "z",
+    "x-range": [
+     -0.0005,
+     0.0005
+    ],
+    "y-range": [
+     -0.000375,
+     0.000375
+    ]
+   }
+  ]
+ },
+ {
+  "name": "pole",
+  "definition": {
+   "cells": [
+    {
+     "value": "{ (t, 1/t) : -2 <= t <= 2 }",
+     "display": {
+      "line-color": "#ff0000"
+     }
+    }
+   ]
+  },
+  "ref": {
+   "kind": "parametric",
+   "f": "t => [t, 1/t]",
+   "t": [
+    -2,
+    2
+   ]
+  },
+  "views": [
+   {
+    "name": "u",
+    "x-range": [
+     -2,
+     2
+    ],
+    "y-range": [
+     -1.5,
+     1.5
+    ]
+   }
+  ]
+ },
+ {
+  "name": "tanparam",
+  "definition": {
+   "cells": [
+    {
+     "value": "{ (cos(t), tan(t)) : 0 <= t <= 2*pi }",
+     "display": {
+      "line-color": "#ff0000"
+     }
+    }
+   ]
+  },
+  "ref": {
+   "kind": "parametric",
+   "f": "t => [Math.cos(t), Math.tan(t)]",
+   "t": [
+    0,
+    6.283185307179586
+   ]
+  },
+  "views": [
+   {
+    "name": "u",
+    "x-range": [
+     -2,
+     2
+    ],
+    "y-range": [
+     -1.5,
+     1.5
+    ]
+   }
+  ]
+ },
+ {
+  "name": "step",
+  "definition": {
+   "cells": [
+    {
+     "value": "{ (t, floor(3*t)/3) : -2 <= t <= 2 }",
+     "display": {
+      "line-color": "#ff0000"
+     }
+    }
+   ]
+  },
+  "ref": {
+   "kind": "parametric",
+   "f": "t => [t, Math.floor(3*t)/3]",
+   "t": [
+    -2,
+    2
+   ]
+  },
+  "views": [
+   {
+    "name": "u",
+    "x-range": [
+     -2,
+     2
+    ],
+    "y-range": [
+     -1.5,
+     1.5
+    ]
+   }
+  ]
+ },
+ {
+  "name": "fast-slow",
+  "definition": {
+   "cells": [
+    {
+     "value": "{ (t^9, t) : -1.2 <= t <= 1.2 }",
+     "display": {
+      "line-color": "#ff0000"
+     }
+    }
+   ]
+  },
+  "ref": {
+   "kind": "parametric",
+   "f": "t => [t**9, t]",
+   "t": [
+    -1.2,
+    1.2
+   ]
+  },
+  "views": [
+   {
+    "name": "u",
+    "x-range": [
+     -2,
+     2
+    ],
+    "y-range": [
+     -1.5,
+     1.5
+    ]
+   }
+  ]
+ },
+ {
+  "name": "stall",
+  "definition": {
+   "cells": [
+    {
+     "value": "{ (cos(t^3), sin(t^3)) : 0 <= t <= 4 }",
+     "display": {
+      "line-color": "#ff0000"
+     }
+    }
+   ]
+  },
+  "ref": {
+   "kind": "parametric",
+   "f": "t => [Math.cos(t**3), Math.sin(t**3)]",
+   "t": [
+    0,
+    4
+   ]
+  },
+  "views": [
+   {
+    "name": "u",
+    "x-range": [
+     -2,
+     2
+    ],
+    "y-range": [
+     -1.5,
+     1.5
+    ]
+   },
+   {
+    "name": "z",
+    "x-range": [
+     0.9995,
+     1.0005
+    ],
+    "y-range": [
+     -0.000375,
+     0.000375
+    ]
+   }
+  ]
+ },
+ {
+  "name": "narrow",
+  "definition": {
+   "cells": [
+    {
+     "value": "{ (t, exp(-1000000*(t - 0.3)^2)) : -2 <= t <= 2 }",
+     "display": {
+      "line-color": "#ff0000"
+     }
+    }
+   ]
+  },
+  "ref": {
+   "kind": "parametric",
+   "f": "t => [t, Math.exp(-1e6*(t-0.3)**2)]",
+   "t": [
+    -2,
+    2
+   ]
+  },
+  "views": [
+   {
+    "name": "u",
+    "x-range": [
+     -2,
+     2
+    ],
+    "y-range": [
+     -1.5,
+     1.5
+    ]
+   }
+  ]
+ },
+ {
+  "name": "rose",
+  "definition": {
+   "cells": [
+    {
+     "value": "{ (cos(7*t)*cos(t), cos(7*t)*sin(t)) : 0 <= t <= pi }",
+     "display": {
+      "line-color": "#ff0000"
+     }
+    }
+   ]
+  },
+  "ref": {
+   "kind": "parametric",
+   "f": "t => [Math.cos(7*t)*Math.cos(t), Math.cos(7*t)*Math.sin(t)]",
+   "t": [
+    0,
+    3.141592653589793
+   ]
+  },
+  "views": [
+   {
+    "name": "u",
+    "x-range": [
+     -2,
+     2
+    ],
+    "y-range": [
+     -1.5,
+     1.5
+    ]
+   },
+   {
+    "name": "z",
+    "x-range": [
+     -0.0005,
+     0.0005
+    ],
+    "y-range": [
+     -0.000375,
+     0.000375
+    ]
+   }
+  ]
+ },
+ {
+  "name": "bigrange",
+  "definition": {
+   "cells": [
+    {
+     "value": "{ (t/1000000, sin(t)) : -2000000 <= t <= 2000000 }",
+     "display": {
+      "line-color": "#ff0000"
+     }
+    }
+   ]
+  },
+  "ref": {
+   "kind": "parametric",
+   "f": "t => [t/1e6, Math.sin(t)]",
+   "t": [
+    -2000000,
+    2000000
+   ]
+  },
+  "views": [
+   {
+    "name": "u",
+    "x-range": [
+     -2,
+     2
+    ],
+    "y-range": [
+     -1.5,
+     1.5
+    ]
+   }
+  ]
+ },
+ {
+  "name": "segment-far",
+  "definition": {
+   "cells": [
+    {
+     "value": "{ (1000000*t, 1000000*t + 0.5) : -1 <= t <= 1 }",
+     "display": {
+      "line-color": "#ff0000"
+     }
+    }
+   ]
+  },
+  "ref": {
+   "kind": "parametric",
+   "f": "t => [1e6*t, 1e6*t+0.5]",
+   "t": [
+    -1,
+    1
+   ]
+  },
+  "views": [
+   {
+    "name": "u",
+    "x-range": [
+     -2,
+     2
+    ],
+    "y-range": [
+     -1.5,
+     1.5
+    ]
+   }
+  ]
+ },
+ {
+  "name": "family",
+  "definition": {
+   "cells": [
+    {
+     "value": "{ (t, sin(k*t)) : k in 1..3, -10 <= t <= 10 }",
+     "display": {
+      "line-color": "#ff0000"
+     }
+    }
+   ]
+  },
+  "ref": {
+   "kind": "parametric",
+   "f": "t => [t, Math.sin(t)]",
+   "t": [
+    -10,
+    10
+   ]
+  },
+  "views": [
+   {
+    "name": "crest",
+    "x-range": [
+     1.5702963267948966,
+     1.5712963267948965
+    ],
+    "y-range": [
+     0.999625,
+     1.000375
+    ]
+   }
+  ]
+ },
+ {
+  "name": "flow",
+  "definition": {
+   "cells": [
+    {
+     "value": "{ flow((-y, x), (1, 0), t) : 0 <= t <= 2*pi }",
+     "display": {
+      "line-color": "#ff0000"
+     }
+    }
+   ]
+  },
+  "ref": {
+   "kind": "parametric",
+   "f": "t => [Math.cos(t), Math.sin(t)]",
+   "t": [
+    0,
+    6.283185307179586
+   ]
+  },
+  "views": [
+   {
+    "name": "u",
+    "x-range": [
+     -2.0,
+     2.0
+    ],
+    "y-range": [
+     -1.5,
+     1.5
+    ]
+   },
+   {
+    "name": "z2",
+    "x-range": [
+     0.7021067811865476,
+     0.7121067811865476
+    ],
+    "y-range": [
+     0.7033567811865475,
+     0.7108567811865476
+    ]
+   },
+   {
+    "name": "z2e3",
+    "x-range": [
+     0.7051067811865476,
+     0.7091067811865476
+    ],
+    "y-range": [
+     0.7056067811865476,
+     0.7086067811865475
+    ]
+   },
+   {
+    "name": "close",
+    "x-range": [
+     0.995,
+     1.005
+    ],
+    "y-range": [
+     -0.00375,
+     0.00375
+    ]
+   }
+  ]
+ }
+]

@@ -1,0 +1,31 @@
+{
+  "skip": false,
+  "input": "\"string\"",
+  "tokens": [
+    {
+      "type": "String",
+      "value": "\"string\"",
+      "range": [0, 8]
+    }
+  ],
+  "ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "Value",
+      "value": {
+        "value": "string"
+      }
+    }
+  },
+  "output": "\"string\"",
+  "simplified_ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "Value",
+      "value": {
+        "value": "string"
+      }
+    }
+  },
+  "simplified_output": "\"string\""
+}

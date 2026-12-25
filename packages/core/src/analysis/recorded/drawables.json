@@ -1,0 +1,666 @@
+{
+  "f: f(t) := sin(t) / t; m: m := 4; g: g := sin(x)": {
+    "f": {
+      "drawing": {
+        "kind": "none",
+        "reason": "defines f(…); definitions are not drawn"
+      },
+      "errors": [],
+      "problems": []
+    },
+    "m": {
+      "drawing": {
+        "kind": "none",
+        "reason": "defines m; definitions are not drawn"
+      },
+      "errors": [],
+      "problems": []
+    },
+    "g": {
+      "drawing": {
+        "kind": "none",
+        "reason": "defines g; definitions are not drawn"
+      },
+      "errors": [],
+      "problems": []
+    }
+  },
+  "eq: y = sin(x); bare: sin(x)": {
+    "eq": {
+      "drawing": {
+        "kind": "explicit-curve",
+        "reason": "`y = …` with a real right-hand side in x",
+        "independent": "x",
+        "dependent": "y",
+        "independentAxis": 0
+      },
+      "errors": [],
+      "problems": []
+    },
+    "bare": {
+      "drawing": {
+        "kind": "explicit-curve",
+        "reason": "a real expression in x is drawn as `y = …`",
+        "independent": "x",
+        "dependent": "y",
+        "independentAxis": 0
+      },
+      "errors": [],
+      "problems": []
+    }
+  },
+  "c: x = cos(y)": {
+    "c": {
+      "drawing": {
+        "kind": "explicit-curve",
+        "reason": "`x = …` with a real right-hand side in y",
+        "independent": "y",
+        "dependent": "x",
+        "independentAxis": 1
+      },
+      "errors": [],
+      "problems": []
+    }
+  },
+  "curve: y = f(x + 1); f: f(t) := exp(-t * t); k: k := 3": {
+    "curve": {
+      "drawing": {
+        "kind": "explicit-curve",
+        "reason": "`y = …` with a real right-hand side in x",
+        "independent": "x",
+        "dependent": "y",
+        "independentAxis": 0
+      },
+      "errors": [],
+      "problems": []
+    },
+    "f": {
+      "drawing": {
+        "kind": "none",
+        "reason": "defines f(…); definitions are not drawn"
+      },
+      "errors": [],
+      "problems": []
+    },
+    "k": {
+      "drawing": {
+        "kind": "none",
+        "reason": "defines k; definitions are not drawn"
+      },
+      "errors": [],
+      "problems": []
+    }
+  },
+  "circle: x^2 + y^2 = 1; field: 1 / z; scalar: x * y; constant: 3 + 4; ineq: x < 1": {
+    "circle": {
+      "drawing": {
+        "kind": "implicit-curve",
+        "reason": "an equation between real expressions in x and y",
+        "axes": ["x", "y"]
+      },
+      "errors": [],
+      "problems": []
+    },
+    "field": {
+      "drawing": {
+        "kind": "complex-field",
+        "reason": "a complex expression over the plane (via z)"
+      },
+      "errors": [],
+      "problems": []
+    },
+    "scalar": {
+      "drawing": {
+        "kind": "scalar-field",
+        "reason": "a real expression in both x and y"
+      },
+      "errors": [],
+      "problems": []
+    },
+    "constant": {
+      "drawing": {
+        "kind": "point",
+        "reason": "a point (a real number)"
+      },
+      "errors": [],
+      "problems": []
+    },
+    "ineq": {
+      "drawing": {
+        "kind": "condition-region",
+        "reason": "the region where a condition holds"
+      },
+      "errors": [],
+      "problems": []
+    }
+  },
+  "a: a := 1 + 2i; c: y = a * x; yonly: sin(y); eq: 3 = 4": {
+    "a": {
+      "drawing": {
+        "kind": "none",
+        "reason": "defines a; definitions are not drawn"
+      },
+      "errors": [],
+      "problems": []
+    },
+    "c": {
+      "drawing": {
+        "kind": "none",
+        "reason": "y is real but the right-hand side is complex"
+      },
+      "errors": [
+        "y is real but the right-hand side is complex, so nothing is drawn. A complex expression on its own draws as a complex field"
+      ],
+      "problems": [
+        "error/type: y is real but the right-hand side is complex, so nothing is drawn. A complex expression on its own draws as a complex field"
+      ]
+    },
+    "yonly": {
+      "drawing": {
+        "kind": "none",
+        "reason": "a real expression in y alone is not drawn; write `x = …` for a curve over y"
+      },
+      "errors": [],
+      "problems": [
+        "warning/plan: a real expression in y alone is not drawn; write `x = …` for a curve over y"
+      ]
+    },
+    "eq": {
+      "drawing": {
+        "kind": "none",
+        "reason": "an equation with no x or y is a constant, not a curve"
+      },
+      "errors": [],
+      "problems": ["warning/plan: an equation with no x or y is a constant, not a curve"]
+    }
+  },
+  "bad: y = nope * x": {
+    "bad": {
+      "drawing": {
+        "kind": "none",
+        "reason": "not drawn: the cell has an error"
+      },
+      "errors": ["nope is not defined (the view's free variables are x, y and z)"],
+      "problems": []
+    }
+  },
+  "c: v = sin(u); d: cos(u) | axes u,v | complex null": {
+    "c": {
+      "drawing": {
+        "kind": "explicit-curve",
+        "reason": "`v = …` with a real right-hand side in u",
+        "independent": "u",
+        "dependent": "v",
+        "independentAxis": 0
+      },
+      "errors": [],
+      "problems": []
+    },
+    "d": {
+      "drawing": {
+        "kind": "explicit-curve",
+        "reason": "a real expression in u is drawn as `v = …`",
+        "independent": "u",
+        "dependent": "v",
+        "independentAxis": 0
+      },
+      "errors": [],
+      "problems": []
+    }
+  },
+  "f: (z - 1) / (z + 1)": {
+    "f": {
+      "drawing": {
+        "kind": "complex-field",
+        "reason": "a complex expression over the plane (via z)"
+      },
+      "errors": [],
+      "problems": []
+    }
+  },
+  "a: a := -1 + 0.5i; f: (z - a) / (z + a)": {
+    "a": {
+      "drawing": {
+        "kind": "none",
+        "reason": "defines a; definitions are not drawn"
+      },
+      "errors": [],
+      "problems": []
+    },
+    "f": {
+      "drawing": {
+        "kind": "complex-field",
+        "reason": "a complex expression over the plane (via z)"
+      },
+      "errors": [],
+      "problems": []
+    }
+  },
+  "f: z * z; c: y = sin(x)": {
+    "f": {
+      "drawing": {
+        "kind": "complex-field",
+        "reason": "a complex expression over the plane (via z)"
+      },
+      "errors": [],
+      "problems": []
+    },
+    "c": {
+      "drawing": {
+        "kind": "explicit-curve",
+        "reason": "`y = …` with a real right-hand side in x",
+        "independent": "x",
+        "dependent": "y",
+        "independentAxis": 0
+      },
+      "errors": [],
+      "problems": []
+    }
+  },
+  "f: z * z; g: z ** 3": {
+    "f": {
+      "drawing": {
+        "kind": "complex-field",
+        "reason": "a complex expression over the plane (via z)"
+      },
+      "errors": [],
+      "problems": []
+    },
+    "g": {
+      "drawing": {
+        "kind": "complex-field",
+        "reason": "a complex expression over the plane (via z)"
+      },
+      "errors": [],
+      "problems": []
+    }
+  },
+  "f: x + 1i * y": {
+    "f": {
+      "drawing": {
+        "kind": "complex-field",
+        "reason": "a complex expression over the plane (via z)"
+      },
+      "errors": [],
+      "problems": []
+    }
+  },
+  "c: y = sin(x); s: sin(x)": {
+    "c": {
+      "drawing": {
+        "kind": "explicit-curve",
+        "reason": "`y = …` with a real right-hand side in x",
+        "independent": "x",
+        "dependent": "y",
+        "independentAxis": 0
+      },
+      "errors": [],
+      "problems": []
+    },
+    "s": {
+      "drawing": {
+        "kind": "explicit-curve",
+        "reason": "a real expression in x is drawn as `y = …`",
+        "independent": "x",
+        "dependent": "y",
+        "independentAxis": 0
+      },
+      "errors": [],
+      "problems": []
+    }
+  },
+  "b: b := 0.5; f: (z * z - b * i) / (z * z + 1)": {
+    "b": {
+      "drawing": {
+        "kind": "none",
+        "reason": "defines b; definitions are not drawn"
+      },
+      "errors": [],
+      "problems": []
+    },
+    "f": {
+      "drawing": {
+        "kind": "complex-field",
+        "reason": "a complex expression over the plane (via z)"
+      },
+      "errors": [],
+      "problems": []
+    }
+  },
+  "f: floor(z); c: y = x": {
+    "f": {
+      "drawing": {
+        "kind": "complex-field",
+        "reason": "a complex expression over the plane (via z)"
+      },
+      "errors": ["floor does not take a complex argument"],
+      "problems": []
+    },
+    "c": {
+      "drawing": {
+        "kind": "explicit-curve",
+        "reason": "`y = …` with a real right-hand side in x",
+        "independent": "x",
+        "dependent": "y",
+        "independentAxis": 0
+      },
+      "errors": [],
+      "problems": []
+    }
+  },
+  "yx: y = x; xy: x = y; both: y = y + x; sides: sin(x) = y": {
+    "yx": {
+      "drawing": {
+        "kind": "explicit-curve",
+        "reason": "`y = …` with a real right-hand side in x",
+        "independent": "x",
+        "dependent": "y",
+        "independentAxis": 0
+      },
+      "errors": [],
+      "problems": []
+    },
+    "xy": {
+      "drawing": {
+        "kind": "explicit-curve",
+        "reason": "`x = …` with a real right-hand side in y",
+        "independent": "y",
+        "dependent": "x",
+        "independentAxis": 1
+      },
+      "errors": [],
+      "problems": []
+    },
+    "both": {
+      "drawing": {
+        "kind": "implicit-curve",
+        "reason": "an equation between real expressions in x and y",
+        "axes": ["x", "y"]
+      },
+      "errors": [],
+      "problems": []
+    },
+    "sides": {
+      "drawing": {
+        "kind": "explicit-curve",
+        "reason": "`y = …` with a real right-hand side in x",
+        "independent": "x",
+        "dependent": "y",
+        "independentAxis": 0
+      },
+      "errors": [],
+      "problems": []
+    }
+  },
+  "a: a := 2; rel: a = x; cx: x = 1i; zc: z = 1": {
+    "a": {
+      "drawing": {
+        "kind": "none",
+        "reason": "defines a; definitions are not drawn"
+      },
+      "errors": [],
+      "problems": []
+    },
+    "rel": {
+      "drawing": {
+        "kind": "explicit-curve",
+        "reason": "`x = …` with a real right-hand side in y",
+        "independent": "y",
+        "dependent": "x",
+        "independentAxis": 1
+      },
+      "errors": [],
+      "problems": []
+    },
+    "cx": {
+      "drawing": {
+        "kind": "none",
+        "reason": "x is real but the right-hand side is complex"
+      },
+      "errors": [
+        "x is real but the right-hand side is complex, so nothing is drawn. A complex expression on its own draws as a complex field"
+      ],
+      "problems": [
+        "error/type: x is real but the right-hand side is complex, so nothing is drawn. A complex expression on its own draws as a complex field"
+      ]
+    },
+    "zc": {
+      "drawing": {
+        "kind": "none",
+        "reason": "an equation with a complex side is not drawn"
+      },
+      "errors": ["an equation between complex values is not a curve, so nothing is drawn"],
+      "problems": [
+        "error/type: an equation between complex values is not a curve, so nothing is drawn"
+      ]
+    }
+  },
+  "cz: 1i; cx: x * 1i; both: x * y + 1; and: x < 1 && y < 1; not: !(x < 1)": {
+    "cz": {
+      "drawing": {
+        "kind": "none",
+        "reason": "a complex constant is not drawn"
+      },
+      "errors": [],
+      "problems": ["warning/plan: a complex constant is not drawn"]
+    },
+    "cx": {
+      "drawing": {
+        "kind": "none",
+        "reason": "a complex expression in x alone is not drawn"
+      },
+      "errors": [],
+      "problems": ["warning/plan: a complex expression in x alone is not drawn"]
+    },
+    "both": {
+      "drawing": {
+        "kind": "scalar-field",
+        "reason": "a real expression in both x and y"
+      },
+      "errors": [],
+      "problems": []
+    },
+    "and": {
+      "drawing": {
+        "kind": "condition-region",
+        "reason": "the region where a condition holds"
+      },
+      "errors": [],
+      "problems": []
+    },
+    "not": {
+      "drawing": {
+        "kind": "condition-region",
+        "reason": "the region where a condition holds"
+      },
+      "errors": [],
+      "problems": []
+    }
+  },
+  "a: y = (x > 0 && x < 1); o: y = (x > 0 || x < -1); c: y = x > 0": {
+    "a": {
+      "drawing": {
+        "kind": "explicit-curve",
+        "reason": "`y = …` with a real right-hand side in x",
+        "independent": "x",
+        "dependent": "y",
+        "independentAxis": 0
+      },
+      "errors": [],
+      "problems": []
+    },
+    "o": {
+      "drawing": {
+        "kind": "explicit-curve",
+        "reason": "`y = …` with a real right-hand side in x",
+        "independent": "x",
+        "dependent": "y",
+        "independentAxis": 0
+      },
+      "errors": [],
+      "problems": []
+    },
+    "c": {
+      "drawing": {
+        "kind": "explicit-curve",
+        "reason": "`y = …` with a real right-hand side in x",
+        "independent": "x",
+        "dependent": "y",
+        "independentAxis": 0
+      },
+      "errors": [],
+      "problems": []
+    }
+  },
+  "w: w := x + 1; c: y = w * w; s: w * y": {
+    "w": {
+      "drawing": {
+        "kind": "none",
+        "reason": "defines w; definitions are not drawn"
+      },
+      "errors": [],
+      "problems": []
+    },
+    "c": {
+      "drawing": {
+        "kind": "explicit-curve",
+        "reason": "`y = …` with a real right-hand side in x",
+        "independent": "x",
+        "dependent": "y",
+        "independentAxis": 0
+      },
+      "errors": [],
+      "problems": []
+    },
+    "s": {
+      "drawing": {
+        "kind": "scalar-field",
+        "reason": "a real expression in both x and y"
+      },
+      "errors": [],
+      "problems": []
+    }
+  },
+  "z: z := 2; c: z * x": {
+    "z": {
+      "drawing": {
+        "kind": "none",
+        "reason": "defines z; definitions are not drawn"
+      },
+      "errors": [],
+      "problems": []
+    },
+    "c": {
+      "drawing": {
+        "kind": "explicit-curve",
+        "reason": "a real expression in x is drawn as `y = …`",
+        "independent": "x",
+        "dependent": "y",
+        "independentAxis": 0
+      },
+      "errors": [],
+      "problems": []
+    }
+  },
+  "c: sin(x); d: v | axes x,v | complex w": {
+    "c": {
+      "drawing": {
+        "kind": "explicit-curve",
+        "reason": "a real expression in x is drawn as `v = …`",
+        "independent": "x",
+        "dependent": "v",
+        "independentAxis": 0
+      },
+      "errors": [],
+      "problems": []
+    },
+    "d": {
+      "drawing": {
+        "kind": "none",
+        "reason": "a real expression in v alone is not drawn; write `x = …` for a curve over v"
+      },
+      "errors": [],
+      "problems": [
+        "warning/plan: a real expression in v alone is not drawn; write `x = …` for a curve over v"
+      ]
+    }
+  },
+  "a: abs(z); r: re(z); g: arg(z); i: im(z); w: w := abs(z); u: w * 2; sc: x * y; eq: abs(z) = 1; rz: y = re(z)": {
+    "a": {
+      "drawing": {
+        "kind": "complex-field",
+        "reason": "a complex expression over the plane (via z)"
+      },
+      "errors": [],
+      "problems": []
+    },
+    "r": {
+      "drawing": {
+        "kind": "complex-field",
+        "reason": "a complex expression over the plane (via z)"
+      },
+      "errors": [],
+      "problems": []
+    },
+    "g": {
+      "drawing": {
+        "kind": "complex-field",
+        "reason": "a complex expression over the plane (via z)"
+      },
+      "errors": [],
+      "problems": []
+    },
+    "i": {
+      "drawing": {
+        "kind": "complex-field",
+        "reason": "a complex expression over the plane (via z)"
+      },
+      "errors": [],
+      "problems": []
+    },
+    "w": {
+      "drawing": {
+        "kind": "none",
+        "reason": "defines w; definitions are not drawn"
+      },
+      "errors": [],
+      "problems": []
+    },
+    "u": {
+      "drawing": {
+        "kind": "complex-field",
+        "reason": "a complex expression over the plane (via z)"
+      },
+      "errors": [],
+      "problems": []
+    },
+    "sc": {
+      "drawing": {
+        "kind": "scalar-field",
+        "reason": "a real expression in both x and y"
+      },
+      "errors": [],
+      "problems": []
+    },
+    "eq": {
+      "drawing": {
+        "kind": "none",
+        "reason": "an equation with a complex side is not drawn"
+      },
+      "errors": ["an equation between complex values is not a curve, so nothing is drawn"],
+      "problems": [
+        "error/type: an equation between complex values is not a curve, so nothing is drawn"
+      ]
+    },
+    "rz": {
+      "drawing": {
+        "kind": "none",
+        "reason": "an equation with a complex side is not drawn"
+      },
+      "errors": ["an equation between complex values is not a curve, so nothing is drawn"],
+      "problems": [
+        "error/type: an equation between complex values is not a curve, so nothing is drawn"
+      ]
+    }
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "skip": false,
+  "input": "(2 + 3i) - (5 - 1i)",
+  "tokens": [
+    {
+      "type": "Punctuator",
+      "value": "(",
+      "range": [0, 1]
+    },
+    {
+      "type": "Numeric",
+      "value": "2",
+      "range": [1, 2]
+    },
+    {
+      "type": "Punctuator",
+      "value": "+",
+      "range": [3, 4]
+    },
+    {
+      "type": "Imaginary",
+      "value": "3i",
+      "range": [5, 7]
+    },
+    {
+      "type": "Punctuator",
+      "value": ")",
+      "range": [7, 8]
+    },
+    {
+      "type": "Punctuator",
+      "value": "-",
+      "range": [9, 10]
+    },
+    {
+      "type": "Punctuator",
+      "value": "(",
+      "range": [11, 12]
+    },
+    {
+      "type": "Numeric",
+      "value": "5",
+      "range": [12, 13]
+    },
+    {
+      "type": "Punctuator",
+      "value": "-",
+      "range": [14, 15]
+    },
+    {
+      "type": "Imaginary",
+      "value": "1i",
+      "range": [16, 18]
+    },
+    {
+      "type": "Punctuator",
+      "value": ")",
+      "range": [18, 19]
+    }
+  ],
+  "ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "Sum",
+      "terms": [
+        {
+          "type": "Value",
+          "value": {
+            "value": 2
+          }
+        },
+        {
+          "type": "Value",
+          "value": {
+            "re": 0,
+            "im": 3
+          }
+        },
+        {
+          "type": "Product",
+          "factors": [
+            {
+              "type": "Value",
+              "value": {
+                "value": -1
+              }
+            },
+            {
+              "type": "Sum",
+              "terms": [
+                {
+                  "type": "Value",
+                  "value": {
+                    "value": 5
+                  }
+                },
+                {
+                  "type": "Product",
+                  "factors": [
+                    {
+                      "type": "Value",
+                      "value": {
+                        "value": -1
+                      }
+                    },
+                    {
+                      "type": "Value",
+                      "value": {
+                        "re": 0,
+                        "im": 1
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "output": "2 + 3i - (5 - i)",
+  "simplified_ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "Value",
+      "value": {
+        "re": -3,
+        "im": 4
+      }
+    }
+  },
+  "simplified_output": "-3 + 4i"
+}

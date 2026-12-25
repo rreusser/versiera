@@ -1,0 +1,52 @@
+{
+  "skip": false,
+  "input": "{ e, }",
+  "tokens": [
+    {
+      "type": "Punctuator",
+      "value": "{",
+      "range": [0, 1]
+    },
+    {
+      "type": "Identifier",
+      "value": "e",
+      "range": [2, 3]
+    },
+    {
+      "type": "Punctuator",
+      "value": ",",
+      "range": [3, 4]
+    },
+    {
+      "type": "Punctuator",
+      "value": "}",
+      "range": [5, 6]
+    }
+  ],
+  "ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "FiniteSet",
+      "elements": [
+        {
+          "type": "Identifier",
+          "name": "e"
+        }
+      ]
+    }
+  },
+  "output": "{ e }",
+  "simplified_ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "FiniteSet",
+      "elements": [
+        {
+          "type": "Identifier",
+          "name": "e"
+        }
+      ]
+    }
+  },
+  "simplified_output": "{ e }"
+}

@@ -1,0 +1,140 @@
+{
+  "skip": false,
+  "input": "0 * if(x > 0, x)",
+  "tokens": [
+    {
+      "type": "Numeric",
+      "value": "0",
+      "range": [0, 1]
+    },
+    {
+      "type": "Punctuator",
+      "value": "*",
+      "range": [2, 3]
+    },
+    {
+      "type": "Identifier",
+      "value": "if",
+      "range": [4, 6]
+    },
+    {
+      "type": "Punctuator",
+      "value": "(",
+      "range": [6, 7]
+    },
+    {
+      "type": "Identifier",
+      "value": "x",
+      "range": [7, 8]
+    },
+    {
+      "type": "Punctuator",
+      "value": ">",
+      "range": [9, 10]
+    },
+    {
+      "type": "Numeric",
+      "value": "0",
+      "range": [11, 12]
+    },
+    {
+      "type": "Punctuator",
+      "value": ",",
+      "range": [12, 13]
+    },
+    {
+      "type": "Identifier",
+      "value": "x",
+      "range": [14, 15]
+    },
+    {
+      "type": "Punctuator",
+      "value": ")",
+      "range": [15, 16]
+    }
+  ],
+  "ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "Product",
+      "factors": [
+        {
+          "type": "Value",
+          "value": {
+            "value": 0
+          }
+        },
+        {
+          "type": "CallExpression",
+          "callee": {
+            "type": "Identifier",
+            "name": "if"
+          },
+          "args": [
+            {
+              "type": "Comparison",
+              "operator": ">",
+              "left": {
+                "type": "Identifier",
+                "name": "x"
+              },
+              "right": {
+                "type": "Value",
+                "value": {
+                  "value": 0
+                }
+              }
+            },
+            {
+              "type": "Identifier",
+              "name": "x"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "output": "0 * if(x > 0, x)",
+  "simplified_ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "Product",
+      "factors": [
+        {
+          "type": "Value",
+          "value": {
+            "value": 0
+          }
+        },
+        {
+          "type": "CallExpression",
+          "callee": {
+            "type": "Identifier",
+            "name": "if"
+          },
+          "args": [
+            {
+              "type": "Comparison",
+              "operator": ">",
+              "left": {
+                "type": "Identifier",
+                "name": "x"
+              },
+              "right": {
+                "type": "Value",
+                "value": {
+                  "value": 0
+                }
+              }
+            },
+            {
+              "type": "Identifier",
+              "name": "x"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "simplified_output": "0 * if(x > 0, x)"
+}

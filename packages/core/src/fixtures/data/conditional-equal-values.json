@@ -1,0 +1,99 @@
+{
+  "skip": false,
+  "input": "if(x > 0, y, y)",
+  "tokens": [
+    {
+      "type": "Identifier",
+      "value": "if",
+      "range": [0, 2]
+    },
+    {
+      "type": "Punctuator",
+      "value": "(",
+      "range": [2, 3]
+    },
+    {
+      "type": "Identifier",
+      "value": "x",
+      "range": [3, 4]
+    },
+    {
+      "type": "Punctuator",
+      "value": ">",
+      "range": [5, 6]
+    },
+    {
+      "type": "Numeric",
+      "value": "0",
+      "range": [7, 8]
+    },
+    {
+      "type": "Punctuator",
+      "value": ",",
+      "range": [8, 9]
+    },
+    {
+      "type": "Identifier",
+      "value": "y",
+      "range": [10, 11]
+    },
+    {
+      "type": "Punctuator",
+      "value": ",",
+      "range": [11, 12]
+    },
+    {
+      "type": "Identifier",
+      "value": "y",
+      "range": [13, 14]
+    },
+    {
+      "type": "Punctuator",
+      "value": ")",
+      "range": [14, 15]
+    }
+  ],
+  "ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "CallExpression",
+      "callee": {
+        "type": "Identifier",
+        "name": "if"
+      },
+      "args": [
+        {
+          "type": "Comparison",
+          "operator": ">",
+          "left": {
+            "type": "Identifier",
+            "name": "x"
+          },
+          "right": {
+            "type": "Value",
+            "value": {
+              "value": 0
+            }
+          }
+        },
+        {
+          "type": "Identifier",
+          "name": "y"
+        },
+        {
+          "type": "Identifier",
+          "name": "y"
+        }
+      ]
+    }
+  },
+  "output": "if(x > 0, y, y)",
+  "simplified_ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "Identifier",
+      "name": "y"
+    }
+  },
+  "simplified_output": "y"
+}

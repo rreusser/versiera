@@ -1,0 +1,31 @@
+{
+  "skip": false,
+  "input": "'it\\'s \\\\ \\$'",
+  "tokens": [
+    {
+      "type": "String",
+      "value": "'it\\'s \\\\ \\$'",
+      "range": [0, 13]
+    }
+  ],
+  "ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "Value",
+      "value": {
+        "value": "it's \\ $"
+      }
+    }
+  },
+  "output": "\"it's \\ $\"",
+  "simplified_ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "Value",
+      "value": {
+        "value": "it's \\ $"
+      }
+    }
+  },
+  "simplified_output": "\"it's \\ $\""
+}

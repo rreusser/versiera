@@ -1,0 +1,155 @@
+{
+  "skip": false,
+  "input": "1 + 2 % 3 / 4 % 5 * 6",
+  "tokens": [
+    {
+      "type": "Numeric",
+      "value": "1",
+      "range": [0, 1]
+    },
+    {
+      "type": "Punctuator",
+      "value": "+",
+      "range": [2, 3]
+    },
+    {
+      "type": "Numeric",
+      "value": "2",
+      "range": [4, 5]
+    },
+    {
+      "type": "Punctuator",
+      "value": "%",
+      "range": [6, 7]
+    },
+    {
+      "type": "Numeric",
+      "value": "3",
+      "range": [8, 9]
+    },
+    {
+      "type": "Punctuator",
+      "value": "/",
+      "range": [10, 11]
+    },
+    {
+      "type": "Numeric",
+      "value": "4",
+      "range": [12, 13]
+    },
+    {
+      "type": "Punctuator",
+      "value": "%",
+      "range": [14, 15]
+    },
+    {
+      "type": "Numeric",
+      "value": "5",
+      "range": [16, 17]
+    },
+    {
+      "type": "Punctuator",
+      "value": "*",
+      "range": [18, 19]
+    },
+    {
+      "type": "Numeric",
+      "value": "6",
+      "range": [20, 21]
+    }
+  ],
+  "ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "Sum",
+      "terms": [
+        {
+          "type": "Value",
+          "value": {
+            "value": 1
+          }
+        },
+        {
+          "type": "Product",
+          "factors": [
+            {
+              "type": "CallExpression",
+              "callee": {
+                "type": "Identifier",
+                "name": "mod"
+              },
+              "args": [
+                {
+                  "type": "Product",
+                  "factors": [
+                    {
+                      "type": "CallExpression",
+                      "callee": {
+                        "type": "Identifier",
+                        "name": "mod"
+                      },
+                      "args": [
+                        {
+                          "type": "Value",
+                          "value": {
+                            "value": 2
+                          }
+                        },
+                        {
+                          "type": "Value",
+                          "value": {
+                            "value": 3
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "Power",
+                      "terms": [
+                        {
+                          "type": "Value",
+                          "value": {
+                            "value": 4
+                          }
+                        },
+                        {
+                          "type": "Value",
+                          "value": {
+                            "value": -1
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "Value",
+                  "value": {
+                    "value": 5
+                  }
+                }
+              ]
+            },
+            {
+              "type": "Value",
+              "value": {
+                "value": 6
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "output": "1 + mod(mod(2, 3) / 4, 5) * 6",
+  "simplified_ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "Value",
+      "value": {
+        "value": 4
+      }
+    }
+  },
+  "simplified_output": "4"
+}

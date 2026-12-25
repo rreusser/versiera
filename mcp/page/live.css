@@ -1,0 +1,72 @@
+:root {
+  color-scheme: light dark;
+}
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+body {
+  display: flex;
+  flex-direction: column;
+  background: var(--editor-bg);
+  color: var(--editor-text);
+  font: var(--editor-fs-md) / 1.5 var(--editor-font-sans);
+}
+header {
+  display: flex;
+  gap: 0.75rem;
+  align-items: baseline;
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--editor-border);
+}
+#status {
+  color: var(--editor-text-muted);
+  font-size: var(--editor-fs-sm);
+}
+#notice {
+  padding: 0.5rem 0.75rem;
+  background: var(--editor-warn-bg);
+  color: var(--editor-warn);
+}
+#notice button {
+  margin-left: 0.75rem;
+  padding: 0.125rem 0.625rem;
+  border: 1px solid currentcolor;
+  border-radius: var(--editor-radius-sm);
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+main {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+#editor {
+  flex: 0 0 clamp(16rem, 34%, 32rem);
+  overflow: auto;
+  border-right: 1px solid var(--editor-border);
+}
+#right {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+#plot {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+@media (max-width: 40rem) {
+  main {
+    flex-direction: column-reverse;
+  }
+  #editor {
+    flex: 1 1 50%;
+    border: 0;
+    border-top: 1px solid var(--editor-border);
+  }
+}

@@ -1,0 +1,229 @@
+{
+  "skip": false,
+  "input": "{ (t + t, 1) : 0 <= t <= 2*pi }",
+  "tokens": [
+    {
+      "type": "Punctuator",
+      "value": "{",
+      "range": [0, 1]
+    },
+    {
+      "type": "Punctuator",
+      "value": "(",
+      "range": [2, 3]
+    },
+    {
+      "type": "Identifier",
+      "value": "t",
+      "range": [3, 4]
+    },
+    {
+      "type": "Punctuator",
+      "value": "+",
+      "range": [5, 6]
+    },
+    {
+      "type": "Identifier",
+      "value": "t",
+      "range": [7, 8]
+    },
+    {
+      "type": "Punctuator",
+      "value": ",",
+      "range": [8, 9]
+    },
+    {
+      "type": "Numeric",
+      "value": "1",
+      "range": [10, 11]
+    },
+    {
+      "type": "Punctuator",
+      "value": ")",
+      "range": [11, 12]
+    },
+    {
+      "type": "Punctuator",
+      "value": ":",
+      "range": [13, 14]
+    },
+    {
+      "type": "Numeric",
+      "value": "0",
+      "range": [15, 16]
+    },
+    {
+      "type": "Punctuator",
+      "value": "<=",
+      "range": [17, 19]
+    },
+    {
+      "type": "Identifier",
+      "value": "t",
+      "range": [20, 21]
+    },
+    {
+      "type": "Punctuator",
+      "value": "<=",
+      "range": [22, 24]
+    },
+    {
+      "type": "Numeric",
+      "value": "2",
+      "range": [25, 26]
+    },
+    {
+      "type": "Punctuator",
+      "value": "*",
+      "range": [26, 27]
+    },
+    {
+      "type": "Identifier",
+      "value": "pi",
+      "range": [27, 29]
+    },
+    {
+      "type": "Punctuator",
+      "value": "}",
+      "range": [30, 31]
+    }
+  ],
+  "ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "SetBuilder",
+      "element": {
+        "type": "Tuple",
+        "elements": [
+          {
+            "type": "Sum",
+            "terms": [
+              {
+                "type": "Identifier",
+                "name": "t"
+              },
+              {
+                "type": "Identifier",
+                "name": "t"
+              }
+            ]
+          },
+          {
+            "type": "Value",
+            "value": {
+              "value": 1
+            }
+          }
+        ]
+      },
+      "bindings": [
+        {
+          "type": "Binding",
+          "variable": {
+            "type": "Identifier",
+            "name": "t"
+          },
+          "domain": {
+            "type": "Range",
+            "start": {
+              "type": "Value",
+              "value": {
+                "value": 0
+              }
+            },
+            "end": {
+              "type": "Product",
+              "factors": [
+                {
+                  "type": "Value",
+                  "value": {
+                    "value": 2
+                  }
+                },
+                {
+                  "type": "Identifier",
+                  "name": "pi"
+                }
+              ]
+            }
+          },
+          "interval": {
+            "openStart": false,
+            "openEnd": false
+          }
+        }
+      ]
+    }
+  },
+  "output": "{ (t + t, 1) : 0 <= t <= 2 * pi }",
+  "simplified_ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "SetBuilder",
+      "element": {
+        "type": "Tuple",
+        "elements": [
+          {
+            "type": "Product",
+            "factors": [
+              {
+                "type": "Value",
+                "value": {
+                  "value": 2
+                }
+              },
+              {
+                "type": "Identifier",
+                "name": "t"
+              }
+            ]
+          },
+          {
+            "type": "Value",
+            "value": {
+              "value": 1
+            }
+          }
+        ]
+      },
+      "bindings": [
+        {
+          "type": "Binding",
+          "variable": {
+            "type": "Identifier",
+            "name": "t"
+          },
+          "domain": {
+            "type": "Range",
+            "start": {
+              "type": "Value",
+              "value": {
+                "value": 0
+              }
+            },
+            "end": {
+              "type": "Product",
+              "factors": [
+                {
+                  "type": "Value",
+                  "value": {
+                    "value": 2
+                  }
+                },
+                {
+                  "type": "Identifier",
+                  "name": "pi"
+                }
+              ]
+            }
+          },
+          "interval": {
+            "openStart": false,
+            "openEnd": false
+          }
+        }
+      ]
+    }
+  },
+  "simplified_output": "{ (2 * t, 1) : 0 <= t <= 2 * pi }"
+}

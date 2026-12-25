@@ -1,0 +1,706 @@
+{
+  "title": "Text and TeX",
+  "about": "Labels and formulas: anchors and offsets, sizes, colors and opacity per member, the font's characters, placeholders and digits, halos, and TeX drawn by the outline renderer: layout, color, halos, boxes, strikes and tags. Each tile labels its configurations in the plot.",
+  "covers": [
+    "packages/plot/src/render/webgpu/text-renderer.ts",
+    "packages/plot/src/render/webgpu/outline-renderer.ts",
+    "packages/plot/src/render/tex-outline.ts",
+    "packages/plot/src/plot-types/text.ts",
+    "packages/plot/src/plot-types/tex.ts",
+    "packages/plot/src/vendor/webgpu-text/",
+    "packages/tex/src/",
+    "packages/core/src/evaluator/format.ts"
+  ],
+  "theme": "dark",
+  "columns": 3,
+  "pick": true,
+  "tiles": [
+    {
+      "caption": "Anchors and offsets",
+      "pins": "Each text-anchor puts that point of the text on its red dot (bottom puts the text above it); the blue row adds a text-offset in CSS pixels, +y down, after the anchor.",
+      "definition": {
+        "view": {
+          "x-range": [-1.1, 4.3],
+          "y-range": [-1.7, 2.6]
+        },
+        "style": {
+          "grid-major-visible": false,
+          "grid-minor-visible": false,
+          "axis-visible": false,
+          "tick-visible": false,
+          "label-visible": false
+        },
+        "cells": [
+          {
+            "value": "{ (1.6 * j, k) : j in 0..2, k in -1..2 }",
+            "display": {
+              "point-size": 6,
+              "point-color": "#e63946"
+            }
+          },
+          {
+            "value": "text('top-left', (0, 2))",
+            "display": {
+              "text-anchor": "top-left"
+            }
+          },
+          {
+            "value": "text('top', (1.6, 2))",
+            "display": {
+              "text-anchor": "top"
+            }
+          },
+          {
+            "value": "text('top-right', (3.2, 2))",
+            "display": {
+              "text-anchor": "top-right"
+            }
+          },
+          {
+            "value": "text('left', (0, 1))",
+            "display": {
+              "text-anchor": "left"
+            }
+          },
+          {
+            "value": "text('center', (1.6, 1))",
+            "display": {
+              "text-anchor": "center"
+            }
+          },
+          {
+            "value": "text('right', (3.2, 1))",
+            "display": {
+              "text-anchor": "right"
+            }
+          },
+          {
+            "value": "text('bottom-left', (0, 0))",
+            "display": {
+              "text-anchor": "bottom-left"
+            }
+          },
+          {
+            "value": "text('bottom', (1.6, 0))",
+            "display": {
+              "text-anchor": "bottom"
+            }
+          },
+          {
+            "value": "text('bottom-right', (3.2, 0))",
+            "display": {
+              "text-anchor": "bottom-right"
+            }
+          },
+          {
+            "value": "text('left [10, 0]', (0, -1))",
+            "display": {
+              "text-anchor": "left",
+              "text-offset": [10, 0],
+              "text-color": "#8ecae6"
+            }
+          },
+          {
+            "value": "text('bottom [0, -10]', (1.6, -1))",
+            "display": {
+              "text-anchor": "bottom",
+              "text-offset": [0, -10],
+              "text-color": "#8ecae6"
+            }
+          },
+          {
+            "value": "text('top [0, 10]', (3.2, -1))",
+            "display": {
+              "text-anchor": "top",
+              "text-offset": [0, 10],
+              "text-color": "#8ecae6"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "caption": "Sizes, colors, opacity; per member",
+      "pins": "text-size from 8 to 28 px; text-color as a hex, a name and an oklch(…); per text of a set, a color by plasma(k), an opacity and a size; the theme's label color by default.",
+      "definition": {
+        "view": {
+          "x-range": [-0.3, 10.6],
+          "y-range": [-0.1, 4.5]
+        },
+        "style": {
+          "grid-major-visible": false,
+          "grid-minor-visible": false,
+          "axis-visible": false,
+          "tick-visible": false,
+          "label-visible": false
+        },
+        "cells": [
+          {
+            "value": "{ text('size ${8 + 4 * k}', (0, 4 - 0.75 * k)) : k in 0..5 }",
+            "display": {
+              "text-anchor": "left",
+              "text-size": "8 + 4 * k"
+            }
+          },
+          {
+            "value": "text('#e76f51', (4.2, 4))",
+            "display": {
+              "text-anchor": "left",
+              "text-color": "#e76f51",
+              "text-size": 16
+            }
+          },
+          {
+            "value": "text('tomato', (4.2, 3.4))",
+            "display": {
+              "text-anchor": "left",
+              "text-color": "tomato",
+              "text-size": 16
+            }
+          },
+          {
+            "value": "text('oklch(0.8, 0.15, 150)', (4.2, 2.8))",
+            "display": {
+              "text-anchor": "left",
+              "text-color": "oklch(0.8, 0.15, 150)",
+              "text-size": 16
+            }
+          },
+          {
+            "value": "{ text('${k}', (4.2 + 0.7 * k, 2.0)) : k in 0..4 }",
+            "display": {
+              "text-color": "colormap(normalize(k), 'plasma')",
+              "text-size": 18
+            }
+          },
+          {
+            "value": "{ text('Aa', (4.2 + 0.7 * k, 1.2)) : k in 0..4 }",
+            "display": {
+              "text-opacity": "0.2 + 0.2 * k",
+              "text-size": 18
+            }
+          },
+          {
+            "value": "{ text('Aa', (4.2 + 0.7 * k, 0.4)) : k in 0..4 }",
+            "display": {
+              "text-size": "10 + 4 * k",
+              "text-color": "#8ecae6"
+            }
+          },
+          {
+            "value": "{ text('plasma(normalize(k))', (7.7, 2.0)), text('opacity 0.2 + 0.2k', (7.7, 1.2)), text('size 10 + 4k', (7.7, 0.4)) }",
+            "display": {
+              "text-anchor": "left",
+              "text-size": 11
+            }
+          }
+        ]
+      }
+    },
+    {
+      "caption": "Characters; a → 1",
+      "pins": "The label font's Greek, Latin-1, super- and subscript digits and math symbols; a character it has no glyph for (→) draws as the replacement box, not nothing; the angle's label moves with a and builds nothing.",
+      "moves": {
+        "a": 1
+      },
+      "definition": {
+        "view": {
+          "x-range": [-1.7, 1.7],
+          "y-range": [-1.35, 1.35]
+        },
+        "style": {
+          "grid-major-visible": false,
+          "grid-minor-visible": false,
+          "axis-visible": false,
+          "tick-visible": false,
+          "label-visible": false
+        },
+        "cells": [
+          {
+            "value": "a := 2.1",
+            "slider": {
+              "min": 0,
+              "max": 3.14
+            }
+          },
+          {
+            "value": "circle((0, 0), 1)",
+            "display": {
+              "circle-opacity": 0.5
+            }
+          },
+          {
+            "value": "segment((0, 0), (cos(a), sin(a)))",
+            "display": {
+              "line-head": "end"
+            }
+          },
+          {
+            "value": "text('ω = cos θ + i sin θ', (cos(a), sin(a)))",
+            "display": {
+              "text-anchor": "bottom",
+              "text-offset": [0, -6],
+              "text-size": 16
+            }
+          },
+          {
+            "value": "text('θ', (0.3 * cos(a / 2), 0.3 * sin(a / 2)))",
+            "display": {
+              "text-size": 16
+            }
+          },
+          {
+            "value": "text('0 ≤ θ ≤ π, 180° = π rad', (0, -1.1))"
+          },
+          {
+            "value": "text('Σ, ∫, ∂, √2 ≈ 1.414, x² ± y² ≠ ∞', (0, -1.22))"
+          },
+          {
+            "value": "text('R₂, x₀ … x₉, 10⁻⁵, y⁽ⁿ⁾', (-1.6, 1.05))",
+            "display": {
+              "text-anchor": "left",
+              "text-opacity": 0.7
+            }
+          },
+          {
+            "value": "text('Ångström, café, naïve; missing: →', (-1.6, 1.2))",
+            "display": {
+              "text-anchor": "left",
+              "text-opacity": 0.7
+            }
+          }
+        ]
+      }
+    },
+    {
+      "caption": "Placeholders and digits; a → 3.6",
+      "pins": "${…} placeholders evaluate and follow a slider (a real, a complex value as a + bi), text-digits rounds them, per member of a set; a label placed with view(0, 1) at the view's corner; a list of strings pairs with a list of positions; moving a builds nothing.",
+      "moves": {
+        "a": 3.6
+      },
+      "definition": {
+        "view": {
+          "x-range": [-0.4, 6.6],
+          "y-range": [-2.05, 1.9]
+        },
+        "style": {
+          "grid-major-visible": false,
+          "grid-minor-visible": false,
+          "axis-visible": false,
+          "tick-visible": false,
+          "label-visible": false
+        },
+        "cells": [
+          {
+            "value": "a := 2",
+            "slider": {
+              "min": 0,
+              "max": 6.28
+            }
+          },
+          {
+            "value": "y = sin(x)"
+          },
+          {
+            "value": "(a, sin(a))",
+            "display": {
+              "point-size": 9,
+              "point-color": "#c0392b"
+            }
+          },
+          {
+            "value": "text('sin(${a}) = ${sin(a)}', (a, sin(a)))",
+            "display": {
+              "text-anchor": "bottom",
+              "text-offset": [0, -10],
+              "text-size": 15
+            }
+          },
+          {
+            "value": "text('e^(ia) = ${exp(i*a)}', view(0, 1))",
+            "display": {
+              "text-anchor": "left",
+              "text-offset": [8, 14],
+              "text-digits": 3
+            }
+          },
+          {
+            "value": "{ (k, sin(k)) : k in 1..6..1 }",
+            "display": {
+              "point-size": 5
+            }
+          },
+          {
+            "value": "{ text('${sin(k)}', (k, sin(k))) : k in 1..6..1 }",
+            "display": {
+              "text-anchor": "top",
+              "text-offset": [0, 6],
+              "text-digits": 2,
+              "text-opacity": 0.7
+            }
+          },
+          {
+            "value": "text('${pi}', (0, -1.55))",
+            "display": {
+              "text-anchor": "left",
+              "text-size": 11
+            }
+          },
+          {
+            "value": "text('${pi}', (2.4, -1.55))",
+            "display": {
+              "text-anchor": "left",
+              "text-size": 11,
+              "text-digits": 2
+            }
+          },
+          {
+            "value": "text('${pi}', (3.5, -1.55))",
+            "display": {
+              "text-anchor": "left",
+              "text-size": 11,
+              "text-digits": 8
+            }
+          },
+          {
+            "value": "xs := [3, 4, 5, 6]"
+          },
+          {
+            "value": "names := ['A', 'B', 'C', 'D']"
+          },
+          {
+            "value": "text(names, (xs, 1.65))",
+            "display": {
+              "text-color": "#8ecae6"
+            }
+          },
+          {
+            "value": "{ text('digits 2', (2.4, -1.85)), text('digits 8', (3.5, -1.85)), text('default', (0, -1.85)) }",
+            "display": {
+              "text-anchor": "left",
+              "text-size": 9,
+              "text-opacity": 0.6
+            }
+          }
+        ]
+      }
+    },
+    {
+      "caption": "Halos over stripes",
+      "pins": "text-halo-width 0 to 8 px in the background color, a colored halo, a white text, a translucent text whose halo fades with it, a halo per member; every halo covers the stripes, a later cell drawn beneath. A halo wider than half the atlas's distance range once filled each glyph's box: the atlas's alpha carries the true outside distance.",
+      "guard": "2015",
+      "definition": {
+        "view": {
+          "x-range": [-3.8, 4.0],
+          "y-range": [-2.1, 2.7]
+        },
+        "style": {
+          "grid-major-visible": false,
+          "grid-minor-visible": false,
+          "axis-visible": false,
+          "tick-visible": false,
+          "label-visible": false
+        },
+        "cells": [
+          {
+            "value": "{ text('halo ${2 * k}', (-3.6, 2.2 - 0.9 * k)) : k in 0..4 }",
+            "display": {
+              "text-anchor": "left",
+              "text-size": 15,
+              "text-halo-width": "2 * k"
+            }
+          },
+          {
+            "value": "text('#f5b041 halo, 3 px', (0.4, 2.2))",
+            "display": {
+              "text-anchor": "left",
+              "text-size": 15,
+              "text-halo-width": 3,
+              "text-halo-color": "#f5b041",
+              "text-color": "#1d3557"
+            }
+          },
+          {
+            "value": "text('white text, 4 px halo', (0.4, 1.3))",
+            "display": {
+              "text-anchor": "left",
+              "text-size": 15,
+              "text-halo-width": 4,
+              "text-color": "#ffffff"
+            }
+          },
+          {
+            "value": "text('opacity 0.5, halo 4', (0.4, 0.4))",
+            "display": {
+              "text-anchor": "left",
+              "text-size": 15,
+              "text-halo-width": 4,
+              "text-opacity": 0.5
+            }
+          },
+          {
+            "value": "{ text('Aa', (0.6 + 0.8 * k, -0.9)) : k in 0..3 }",
+            "display": {
+              "text-size": 20,
+              "text-halo-width": "1.5 * k",
+              "text-halo-color": "#e63946"
+            }
+          },
+          {
+            "value": "{ text('halo 1.5k, red', (0.4, -1.7)) }",
+            "display": {
+              "text-anchor": "left",
+              "text-size": 11,
+              "text-halo-width": 2
+            }
+          },
+          {
+            "value": "{ y = 2 * x + k / 2 : k in -20..20 }",
+            "display": {
+              "line-width": 3,
+              "line-color": "#3d5a80"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "caption": "TeX layout",
+      "pins": "The outline renderer draws KaTeX's layout: fractions, roots, a sum and an integral with limits, a matrix, accents, blackboard and calligraphic letters, stretchy delimiters; and the same formula at three sizes.",
+      "definition": {
+        "view": {
+          "x-range": [-4, 4.4],
+          "y-range": [-3.1, 2.9]
+        },
+        "style": {
+          "grid-major-visible": false,
+          "grid-minor-visible": false,
+          "axis-visible": false,
+          "tick-visible": false,
+          "label-visible": false
+        },
+        "cells": [
+          {
+            "value": "tex('\\frac{a + b}{c} + \\sqrt{x^2 + 1} + \\sqrt[3]{y}', (-3.8, 2.3))",
+            "display": {
+              "text-anchor": "left",
+              "text-size": 18
+            }
+          },
+          {
+            "value": "tex('\\sum_{k=0}^{n} k^2 = \\frac{n(n+1)(2n+1)}{6}', (-3.8, 1.0))",
+            "display": {
+              "text-anchor": "left",
+              "text-size": 18
+            }
+          },
+          {
+            "value": "tex('\\int_0^\\infty e^{-x^2} \\, dx = \\frac{\\sqrt{\\pi}}{2}', (-3.8, -0.3))",
+            "display": {
+              "text-anchor": "left",
+              "text-size": 18
+            }
+          },
+          {
+            "value": "tex('\\begin{pmatrix} a & b \\cr c & d \\end{pmatrix} \\vec{v} = \\hat{u}', (-3.8, -1.6))",
+            "display": {
+              "text-anchor": "left",
+              "text-size": 18
+            }
+          },
+          {
+            "value": "tex('\\mathbb{R}, \\mathcal{F}, \\alpha\\beta\\gamma, \\left( \\frac{1}{2} \\right)', (-3.8, -2.6))",
+            "display": {
+              "text-anchor": "left",
+              "text-size": 18
+            }
+          },
+          {
+            "value": "tex('x^2', (2.8, 2.3))",
+            "display": {
+              "text-size": 10
+            }
+          },
+          {
+            "value": "tex('x^2', (3.3, 2.3))",
+            "display": {
+              "text-size": 16
+            }
+          },
+          {
+            "value": "tex('x^2', (3.9, 2.3))",
+            "display": {
+              "text-size": 26
+            }
+          },
+          {
+            "value": "{ text('10, 16, 26 px', (3.35, 1.7)) }",
+            "display": {
+              "text-anchor": "top",
+              "text-size": 11
+            }
+          }
+        ]
+      }
+    },
+    {
+      "caption": "TeX color, halos; a → −2",
+      "pins": "A formula is drawn in one color: text-color, else the theme's; \\textcolor, \\colorbox and \\fcolorbox are warnings and draw in that color (the box keeps its frame, not its background); halos in the background color and in a color; text-opacity; a formula with a placeholder rides the curve with its halo as a moves.",
+      "moves": {
+        "a": -2
+      },
+      "definition": {
+        "view": {
+          "x-range": [-4, 4],
+          "y-range": [-2.0, 2.6]
+        },
+        "style": {
+          "grid-major-visible": false,
+          "grid-minor-visible": false,
+          "axis-visible": false,
+          "tick-visible": false,
+          "label-visible": false
+        },
+        "cells": [
+          {
+            "value": "y = sin(x)",
+            "display": {
+              "line-color": "#2471a3"
+            }
+          },
+          {
+            "value": "tex('y = \\sin x', (-2.6, 2.05))",
+            "display": {
+              "text-size": 20,
+              "text-color": "#2471a3"
+            }
+          },
+          {
+            "value": "tex('\\textcolor{red}{\\sin} x + \\colorbox{yellow}{$\\cos x$} = \\fcolorbox{red}{yellow}{1}?', (1.3, 2.05))",
+            "display": {
+              "text-size": 20
+            }
+          },
+          {
+            "value": "a := 1",
+            "slider": {
+              "min": -3,
+              "max": 3
+            }
+          },
+          {
+            "value": "(a, sin(a))",
+            "display": {
+              "point-size": 7,
+              "point-color": "#c0392b"
+            }
+          },
+          {
+            "value": "tex('\\sin \\colorbox{yellow}{$a$} = ${sin(a)}', (a, sin(a)))",
+            "display": {
+              "text-anchor": "bottom",
+              "text-offset": [0, -12],
+              "text-size": 18,
+              "text-halo-width": 4
+            }
+          },
+          {
+            "value": "tex('\\int_0^1 f', (2.4, -0.6))",
+            "display": {
+              "text-size": 20,
+              "text-halo-width": 3,
+              "text-halo-color": "#f5b041",
+              "text-color": "#1d3557"
+            }
+          },
+          {
+            "value": "tex('e^{i\\pi} = -1', (2.4, -1.4))",
+            "display": {
+              "text-size": 18,
+              "text-opacity": 0.5
+            }
+          },
+          {
+            "value": "{ text('text-color', (-2.6, 1.5)), text('TeX colors: warnings, drawn in one color', (1.3, 1.5)), text('halo 3, #f5b041', (2.4, -0.15)), text('opacity 0.5', (2.4, -1.8)) }",
+            "display": {
+              "text-anchor": "center",
+              "text-size": 11
+            }
+          },
+          {
+            "value": "{ text('halo 4, follows a', (-3.9, -1.7)) }",
+            "display": {
+              "text-anchor": "left",
+              "text-size": 11
+            }
+          }
+        ]
+      }
+    },
+    {
+      "caption": "TeX boxes, strikes, tags; a → −2",
+      "pins": "The parts KaTeX lays out as lines: \\boxed and its \\tag, array rules (solid | and \\hline, dashed : and \\hdashline), \\cancel, \\xcancel, \\sout, \\newline, \\pmb; the boxed value rides the curve as a moves.",
+      "moves": {
+        "a": -2
+      },
+      "definition": {
+        "view": {
+          "x-range": [-4, 4],
+          "y-range": [-2.4, 2.8]
+        },
+        "style": {
+          "grid-major-visible": false,
+          "grid-minor-visible": false,
+          "axis-visible": false,
+          "tick-visible": false,
+          "label-visible": false
+        },
+        "cells": [
+          {
+            "value": "y = sin(x)"
+          },
+          {
+            "value": "tex('\\boxed{\\sin^2 x + \\cos^2 x = 1} \\tag{1}', (0, 2.25))",
+            "display": {
+              "text-size": 20
+            }
+          },
+          {
+            "value": "tex('\\begin{array}{c|c:c} x & \\sin x & \\cos x \\cr \\hline 0 & 0 & 1 \\cr \\hdashline \\tfrac{\\pi}{2} & 1 & 0 \\end{array}', (-2.4, -1.6))",
+            "display": {
+              "text-size": 19
+            }
+          },
+          {
+            "value": "tex('\\frac{\\cancel{2} \\sin x \\cos x}{\\cancel{2}} \\newline \\sout{\\sin x^2} \\quad \\xcancel{\\sin^{-1}} \\quad \\pmb{x}', (2.3, -1.6))",
+            "display": {
+              "text-size": 19
+            }
+          },
+          {
+            "value": "a := 1",
+            "slider": {
+              "min": -3,
+              "max": 3
+            }
+          },
+          {
+            "value": "(a, sin(a))",
+            "display": {
+              "point-size": 7,
+              "point-color": "#c0392b"
+            }
+          },
+          {
+            "value": "tex('\\boxed{\\sin a = ${sin(a)}}', (a, sin(a)))",
+            "display": {
+              "text-anchor": "bottom",
+              "text-offset": [0, -12],
+              "text-size": 18
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

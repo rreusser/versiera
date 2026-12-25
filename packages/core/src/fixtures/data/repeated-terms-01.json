@@ -1,0 +1,80 @@
+{
+  "skip": false,
+  "input": "a + a + b",
+  "tokens": [
+    {
+      "type": "Identifier",
+      "value": "a",
+      "range": [0, 1]
+    },
+    {
+      "type": "Punctuator",
+      "value": "+",
+      "range": [2, 3]
+    },
+    {
+      "type": "Identifier",
+      "value": "a",
+      "range": [4, 5]
+    },
+    {
+      "type": "Punctuator",
+      "value": "+",
+      "range": [6, 7]
+    },
+    {
+      "type": "Identifier",
+      "value": "b",
+      "range": [8, 9]
+    }
+  ],
+  "ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "Sum",
+      "terms": [
+        {
+          "type": "Identifier",
+          "name": "a"
+        },
+        {
+          "type": "Identifier",
+          "name": "a"
+        },
+        {
+          "type": "Identifier",
+          "name": "b"
+        }
+      ]
+    }
+  },
+  "output": "a + a + b",
+  "simplified_ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "Sum",
+      "terms": [
+        {
+          "type": "Product",
+          "factors": [
+            {
+              "type": "Value",
+              "value": {
+                "value": 2
+              }
+            },
+            {
+              "type": "Identifier",
+              "name": "a"
+            }
+          ]
+        },
+        {
+          "type": "Identifier",
+          "name": "b"
+        }
+      ]
+    }
+  },
+  "simplified_output": "2 * a + b"
+}

@@ -1,0 +1,230 @@
+{
+  "title": "Axes, grid and view",
+  "about": "The frame round the data: the grid's step ladder and fixed steps, minor lines and fading, tick labels far from 1, axis labels, the aspect, cells mapped to other axes, drawings anchored to the view, and device pixel ratio 2. Each tile is one configuration of the frame; the curves in it only give the frame something to hold.",
+  "covers": [
+    "packages/plot/src/render/axes/",
+    "packages/plot/src/render/webgpu/axes-renderer.ts",
+    "packages/plot/src/render/webgpu/faded-lines.ts",
+    "packages/plot/src/render/view.ts",
+    "packages/plot/src/render/viewport.ts",
+    "packages/plot/src/declarative/view-definition.ts",
+    "packages/plot/src/declarative/axes-layer.ts",
+    "packages/plot/src/declarative/grid-step.ts"
+  ],
+  "theme": "dark",
+  "columns": 3,
+  "tiles": [
+    {
+      "caption": "Defaults",
+      "pins": "With no style: the frame, ticks out of it, tick labels on the 1, 2, 5 ladder (about eight to an axis) and the major grid; no axis lines, no minor grid.",
+      "definition": {
+        "view": { "x-range": [-6.3, 6.3], "y-range": [-1.6, 1.6] },
+        "cells": [{ "value": "y = sin(x)" }]
+      }
+    },
+    {
+      "caption": "grid-step-x π/2",
+      "pins": "A fixed step: lines, ticks and labels at whole multiples of π/2, labeled −2π … π/2, π, 3π/2, 2π; y keeps the ladder.",
+      "definition": {
+        "view": { "x-range": ["-2 * pi", "2 * pi"], "y-range": [-1.5, 1.5] },
+        "style": { "grid-step-x": "pi/2" },
+        "cells": [{ "value": "y = sin(x)" }]
+      }
+    },
+    {
+      "caption": "grid-step-x π/2, zoomed out to ±60",
+      "pins": "Zoomed out, a fixed step is multiplied by the smallest of 2, 5, 10, 20 … that keeps its lines apart: still multiples of π, labeled with π.",
+      "definition": {
+        "view": { "x-range": [-60, 60], "y-range": [-1.5, 1.5] },
+        "style": { "grid-step-x": "pi/2" },
+        "cells": [{ "value": "y = sin(x / 6)" }]
+      }
+    },
+    {
+      "caption": "Minor grid, axes, ticks, halo, colors",
+      "pins": "Every frame part restyled: minor lines (4 to a step), axis lines 1.5 px, tick length 4, a label halo, and each part's color and width; in a view too wide for f32 along x and too small for it along y, where the lines once were missing.",
+      "definition": {
+        "view": { "x-range": [-6e38, 6e38], "y-range": [-1.75e-40, 1.75e-40] },
+        "style": {
+          "grid-minor-visible": true,
+          "grid-minor-subdivisions": 4,
+          "grid-minor-color": "#2c3f55",
+          "grid-major-color": "#3d6a99",
+          "grid-major-width": 1.5,
+          "axis-visible": true,
+          "axis-width": 1.5,
+          "axis-color": "#e6a23c",
+          "frame-color": "#c0392b",
+          "frame-width": 2,
+          "tick-length": 4,
+          "tick-color": "#e6a23c",
+          "label-color": "#9fd3a5",
+          "label-halo-width": 3,
+          "label-halo-color": "#5b2333"
+        },
+        "cells": [{ "value": "y = 1.5e-40 * sin(x / 1e38)" }]
+      }
+    },
+    {
+      "caption": "grid-fade, ±16 (the 2s half in)",
+      "pins": "grid-fade: at this zoom the x lines at the 2s and the y lines at the 1s are half way in, with their ticks and labels; the 10s stay solid.",
+      "definition": {
+        "view": { "x-range": [-16, 16], "y-range": [-6, 6] },
+        "style": { "grid-fade": true },
+        "cells": [{ "value": "y = 5 * sin(x / 3)" }]
+      }
+    },
+    {
+      "caption": "grid-fade with minor lines, ±80",
+      "pins": "grid-fade zoomed out with the minor grid on: minor lines fade out as they become major ones, and the 5s are never a fading family.",
+      "definition": {
+        "view": { "x-range": [-80, 80], "y-range": [-6, 6] },
+        "style": { "grid-fade": true, "grid-minor-visible": true },
+        "cells": [{ "value": "y = 5 * sin(x / 15)" }]
+      }
+    },
+    {
+      "caption": "Tick labels: wide, negative, decimals",
+      "pins": "Labels on an all-negative x range near −1000000 and a y range of hundred-thousandths: each label its exact value, with no float noise and no trailing zeros. The x step leaves room between the labels, the left margin grows to fit the y ones, and the last x label moves in from the edge.",
+      "definition": {
+        "view": { "x-range": [-1000004, -1000000], "y-range": [-0.00002, 0.00002] },
+        "cells": [{ "value": "y = 0.00001 * sin(3 * (x + 1000000))" }]
+      }
+    },
+    {
+      "caption": "Axis labels: view.axes, style labels",
+      "pins": "view.axes names the axes (t → at the right, ↑ at the top); axis-label-x and axis-label-y replace the text; the margins grow to fit.",
+      "definition": {
+        "view": { "x-range": [0, 12], "y-range": [-1.2, 1.2], "axes": ["t", "u"] },
+        "style": { "axis-label-x": "time (s)", "axis-label-y": "θ(t), rad" },
+        "cells": [{ "value": "u = exp(-t / 4) * cos(2 * t)" }]
+      }
+    },
+    {
+      "caption": "text-scale 2, label halo",
+      "pins": "text-scale scales tick labels and axis labels together and the margins with them, and the steps grow so that the larger labels stay apart; the label halo draws round both.",
+      "definition": {
+        "view": { "x-range": [0, 24], "y-range": [-3, 3], "axes": ["t", "u"] },
+        "style": { "text-scale": 2, "label-halo-color": "#d62728", "label-halo-width": 2 },
+        "cells": [{ "value": "u = 2.5 * exp(-t / 8) * cos(t)" }]
+      }
+    },
+    {
+      "caption": "aspect 1 in a wide plot",
+      "pins": "aspect 1 in a wide plot: the 5 × 5 square stays in view, the x range widens about its center and the circle r = 2 is round. The ellipse x²/3 + y² = 1 is drawn on the same scales, so it is wider than tall.",
+      "definition": {
+        "view": { "x-range": [-2.5, 2.5], "y-range": [-2.5, 2.5], "aspect": 1 },
+        "cells": [
+          { "value": "x^2 + y^2 = 4" },
+          { "value": "x^2 / 3 + y^2 = 1" },
+          { "value": "text('r = 2', (0, 2.2))" },
+          { "value": "text('x²/3 + y² = 1', (0, -0.6))" }
+        ]
+      }
+    },
+    {
+      "caption": "aspect \"sqrt(3)\" (an expression)",
+      "pins": "A view value written as an expression of constants is folded: with aspect √3 the ellipse x²/3 + y² = 1 is drawn round.",
+      "definition": {
+        "view": { "x-range": ["-2 * pi", "2 * pi"], "y-range": [-2, 2], "aspect": "sqrt(3)" },
+        "cells": [{ "value": "x^2 / 3 + y^2 = 1" }]
+      }
+    },
+    {
+      "caption": "display.axes: swapped, mapped; k → 2.5, a → 1.8",
+      "pins": "A cell's display.axes: [\"y\", \"x\"] reflects y = sin(k x) in y = x; [\"p\", \"q\"] maps its own names; a field drawn swapped turns its zero contour on its side. Moving k and a re-samples and redraws with no new shader.",
+      "moves": { "k": 2.5, "a": 1.8 },
+      "definition": {
+        "view": { "x-range": [-4, 4], "y-range": [-3, 3], "aspect": 1 },
+        "cells": [
+          { "value": "k := 1.5", "slider": { "min": 0.2, "max": 3 } },
+          { "value": "a := 1", "slider": { "min": 0.2, "max": 2 } },
+          { "value": "y = sin(k * x)", "display": { "line-color": "#3a86ff" } },
+          { "value": "y = sin(k * x)", "display": { "axes": ["y", "x"], "line-color": "#e63946" } },
+          {
+            "value": "q = a * cos(p) - 2",
+            "display": { "axes": ["p", "q"], "line-color": "#2a9d8f" }
+          },
+          {
+            "value": "x - a * y^2 / 2",
+            "display": {
+              "axes": ["y", "x"],
+              "scalar-field-color": "none",
+              "scalar-field-contour-step": 0,
+              "scalar-field-contour-levels": "[0]",
+              "scalar-field-contour-color": "#e6a23c",
+              "scalar-field-contour-opacity": 1,
+              "scalar-field-contour-width": 2,
+              "scalar-field-legend": false
+            }
+          },
+          { "value": "text('swapped', (2.6, -1.3))" },
+          { "value": "text('p, q', (-2.8, -2.4))" },
+          { "value": "text('field, swapped', (2.7, 2.1))" }
+        ]
+      }
+    },
+    {
+      "caption": "Polar grid from exp(u + v·i)",
+      "pins": "Two families of curves make a polar grid at aspect 1: eleven circles exp(u) for u stepped, eleven rays for v stepped by π/5.",
+      "definition": {
+        "view": { "x-range": [-3, 3], "y-range": [-3, 3], "aspect": 1 },
+        "cells": [
+          {
+            "value": "{ exp(u + v*i) : u in -1..1..0.2, -pi <= v <= pi }",
+            "display": { "line-color": "#3b8fe6", "line-width": 1.5 }
+          },
+          {
+            "value": "{ exp(u + v*i) : -1 <= u <= 1, v in -pi..pi..pi/5 }",
+            "display": { "line-color": "#3b8fe6", "line-width": 1.5 }
+          }
+        ]
+      }
+    },
+    {
+      "caption": "Anchored to the view: view(u, v)",
+      "pins": "view(u, v) places a drawing at a fraction of the plot (0 to 1 across and up), so the title stays top-left and the legend top-right whatever the ranges.",
+      "definition": {
+        "view": { "x-range": [-12, 12], "y-range": [-0.6, 1.2] },
+        "cells": [
+          {
+            "value": "text('y = sin(x) / x', view(0, 1))",
+            "display": { "text-anchor": "top-left", "text-offset": [12, 12], "text-size": 20 }
+          },
+          { "value": "entry(k, s) := text(s, view(0.66, 0.94 - 0.08 * k))" },
+          {
+            "value": "entry(0, 'sin x / x')",
+            "display": { "text-anchor": "left", "text-size": 15 }
+          },
+          {
+            "value": "entry(1, '(1 − cos x) / x')",
+            "display": { "text-anchor": "left", "text-size": 15 }
+          },
+          {
+            "value": "view(0.63, 0.94)",
+            "display": { "point-color": "#e67e00", "point-size": 9, "point-draggable": false }
+          },
+          {
+            "value": "view(0.63, 0.86)",
+            "display": { "point-color": "#17a2b8", "point-size": 9, "point-draggable": false }
+          },
+          { "value": "y = sin(x) / x", "display": { "line-color": "#e67e00", "line-width": 2.5 } },
+          {
+            "value": "y = (1 - cos(x)) / x",
+            "display": { "line-color": "#17a2b8", "line-width": 2.5 }
+          }
+        ]
+      }
+    },
+    {
+      "caption": "Device pixel ratio 2 (200 × 150 CSS px)",
+      "pins": "At device pixel ratio 2 the frame, grid, minor lines, ticks, tick labels and axis labels keep their CSS sizes, drawn at twice the pixels: crisp 1 px lines two device pixels wide, no blur. In so small a plot the automatic steps grow to keep the labels apart.",
+      "dpr": 2,
+      "definition": {
+        "view": { "x-range": [-0.6, 12.6], "y-range": [-0.1, 2.3], "axes": ["t", "u"] },
+        "style": { "grid-minor-visible": true, "axis-visible": true },
+        "cells": [{ "value": "u = 0.8 + 0.7 * sin(t)" }, { "value": "text('dpr 2', (6, 1.95))" }]
+      }
+    }
+  ]
+}

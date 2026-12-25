@@ -1,0 +1,61 @@
+{
+  "skip": false,
+  "input": "'a = ${a + 1}, \\${b}'",
+  "tokens": [
+    {
+      "type": "String",
+      "value": "'a = ${a + 1}, \\${b}'",
+      "range": [0, 21]
+    }
+  ],
+  "ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "Template",
+      "parts": ["a = ", ", ${b}"],
+      "holes": [
+        {
+          "type": "Sum",
+          "terms": [
+            {
+              "type": "Identifier",
+              "name": "a"
+            },
+            {
+              "type": "Value",
+              "value": {
+                "value": 1
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "output": "\"a = ${a + 1}, \\${b}\"",
+  "simplified_ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "Template",
+      "parts": ["a = ", ", ${b}"],
+      "holes": [
+        {
+          "type": "Sum",
+          "terms": [
+            {
+              "type": "Identifier",
+              "name": "a"
+            },
+            {
+              "type": "Value",
+              "value": {
+                "value": 1
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "simplified_output": "\"a = ${a + 1}, \\${b}\""
+}

@@ -1,0 +1,2786 @@
+/*
+ * The editor's styles (@versiera/editor/style.css).
+ *
+ * Its colors, type and corners are the custom properties below. A page
+ * that sets one on `:root`, or on any element around the editor, wins: the
+ * defaults have no specificity. Each default color has a light and a dark
+ * value, and the page's `color-scheme` picks between them.
+ */
+:where(:root) {
+  /* Text, and its quieter shades. */
+  --editor-text: light-dark(#1a1c21, #e3e5ea);
+  --editor-text-muted: light-dark(#565c6b, #a2a8b4);
+  --editor-text-faint: light-dark(#858a97, #6f7684);
+  /* Behind the rows, the fields and the panels. */
+  --editor-surface: light-dark(#ffffff, #16181d);
+  --editor-bg: light-dark(#ffffff, #0e1014);
+  --editor-bg-subtle: light-dark(#f6f7f9, #13161b);
+  /* Hairlines, and a field’s edge. */
+  --editor-border: light-dark(#e4e6eb, #252932);
+  --editor-border-strong: light-dark(#c9cdd6, #353a45);
+  /* The row edited, a control in use, a link. */
+  --editor-accent: light-dark(#3451c7, #8fa3ff);
+  --editor-accent-soft: light-dark(#eef1fc, #1b2140);
+  /* A problem: its text, its ground and the rule at its edge. */
+  --editor-danger: light-dark(#a3221a, #ffa198);
+  --editor-danger-bg: light-dark(#fdf2f1, #2a1416);
+  --editor-danger-line: light-dark(#e5483d, #e5534b);
+  --editor-warn: light-dark(#7a5200, #f2cc60);
+  --editor-warn-bg: light-dark(#fdf8e8, #2a2210);
+  --editor-warn-line: light-dark(#d69e00, #c69026);
+  --editor-info: light-dark(#2c4b9a, #a5b8ff);
+  --editor-info-bg: light-dark(#eef2fb, #161d33);
+  --editor-info-line: light-dark(#a9bbe6, #3a4f8f);
+  /* A handle, and a list or a tip over the page. */
+  --editor-shadow:
+    0 1px 2px light-dark(rgb(16 24 40 / 0.05), rgb(0 0 0 / 0.3)),
+    0 1px 3px light-dark(rgb(16 24 40 / 0.06), transparent);
+  --editor-shadow-hover:
+    0 4px 12px light-dark(rgb(16 24 40 / 0.08), rgb(0 0 0 / 0.45)),
+    0 1px 3px light-dark(rgb(16 24 40 / 0.06), transparent);
+  /* Corners, type and its sizes. */
+  --editor-radius-sm: 5px;
+  --editor-font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  --editor-font-mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace;
+  --editor-fs-xs: 0.8125rem;
+  --editor-fs-sm: 0.875rem;
+  --editor-fs-md: 0.9375rem;
+  --editor-fs-base: 1rem;
+  /* Code: a definition’s JSON and a property’s expression. */
+  --editor-hl-key: light-dark(#0b4f8a, #82bfff);
+  --editor-hl-string: light-dark(#17652f, #8fd6a0);
+  --editor-hl-number: light-dark(#8a4500, #f2b072);
+  --editor-hl-literal: light-dark(#8a4500, #f2b072);
+  --editor-hl-keyword: light-dark(#a32a4a, #ff8fa3);
+  --editor-hl-operator: light-dark(#a32a4a, #ff8fa3);
+  --editor-hl-function: light-dark(#6a3ab2, #c9a8ff);
+  --editor-hl-type: light-dark(#00606e, #6fd3dc);
+  --editor-hl-comment: light-dark(#5c6270, #9198a5);
+  --editor-hl-punctuation: light-dark(#5c6270, #9198a5);
+  --editor-hl-system: light-dark(#0b6b55, #5fd4b4);
+}
+
+/* What the editor's elements start from, so that it looks the same on a
+   page with no styles of its own. No specificity: a page's own styles
+   for a button or a field win, as they would anywhere else. */
+:where(.attached-editor, .cells-editor, .plot-settings, .time-bar, .json-text, .at-list),
+:where(.attached-editor, .cells-editor, .plot-settings, .time-bar, .json-text, .at-list)
+  :where(*, *::before, *::after) {
+  box-sizing: border-box;
+}
+:where(.attached-editor, .time-bar, .at-list) {
+  color: var(--editor-text);
+  font-family: var(--editor-font-sans);
+  line-height: 1.6;
+}
+:where(.attached-editor) {
+  background: var(--editor-surface);
+  font-size: var(--editor-fs-base);
+}
+:where(.attached-editor, .cells-editor, .plot-settings, .time-bar, .json-text, .at-list) :where(a) {
+  color: var(--editor-accent);
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
+}
+:where(.attached-editor, .cells-editor, .plot-settings, .time-bar, .json-text, .at-list) :where(p) {
+  margin: 0.7em 0;
+}
+:where(.attached-editor, .cells-editor, .plot-settings, .time-bar, .json-text, .at-list)
+  :where(code, pre, kbd) {
+  font-family: var(--editor-font-mono);
+}
+:where(.attached-editor, .cells-editor, .plot-settings, .time-bar, .json-text, .at-list)
+  :where(code) {
+  font-size: 0.88em;
+}
+:where(.attached-editor, .cells-editor, .plot-settings, .time-bar, .json-text, .at-list)
+  :where(button, input, select, textarea) {
+  font: inherit;
+  color: inherit;
+}
+:where(.attached-editor, .cells-editor, .plot-settings, .time-bar, .json-text, .at-list)
+  :where(button) {
+  font-size: var(--editor-fs-sm);
+  line-height: 1.4;
+  padding: 4px 11px;
+  border: 1px solid var(--editor-border-strong);
+  border-radius: 6px;
+  background: var(--editor-surface);
+  color: var(--editor-text);
+  cursor: pointer;
+  transition:
+    background-color 0.12s,
+    border-color 0.12s;
+}
+:where(.attached-editor, .cells-editor, .plot-settings, .time-bar, .json-text, .at-list)
+  :where(button:hover) {
+  background: var(--editor-bg-subtle);
+  border-color: var(--editor-text-faint);
+}
+:where(.attached-editor, .cells-editor, .plot-settings, .time-bar, .json-text, .at-list)
+  :where(button, a, input, textarea, select):where(:focus-visible) {
+  outline: 2px solid var(--editor-accent);
+  outline-offset: 2px;
+}
+:where(.attached-editor, .cells-editor, .plot-settings, .time-bar, .json-text, .at-list)
+  :where(input[type='number'], input[type='text'], select, textarea) {
+  background: var(--editor-surface);
+  border: 1px solid var(--editor-border-strong);
+  border-radius: var(--editor-radius-sm);
+  padding: 3px 6px;
+}
+:where(.attached-editor, .cells-editor, .plot-settings, .time-bar, .json-text, .at-list)
+  :where(input[type='range']) {
+  accent-color: var(--editor-accent);
+}
+
+/* `attachEditor`: a row with the Plot settings button over the cells. */
+.attached-bar {
+  display: flex;
+  justify-content: flex-end;
+  padding: 4px 8px;
+}
+.attached-bar > .plot-settings-button {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 26px;
+  padding: 0;
+  color: var(--editor-text-muted);
+}
+.attached-bar > .plot-settings-button[aria-pressed='true'] {
+  color: var(--editor-accent);
+  border-color: var(--editor-accent);
+}
+
+.json-input {
+  display: block;
+  width: 100%;
+  height: 24em;
+  font: var(--editor-fs-sm) / 1.55 var(--editor-font-mono);
+  padding: 10px;
+  background: var(--editor-bg-subtle);
+  border: 1px solid var(--editor-border);
+  border-radius: var(--editor-radius-sm);
+  resize: vertical;
+  tab-size: 2;
+}
+
+/* The JSON text box's colors (ticket 2128): the text area's glyphs are
+   transparent and a layer of the same text lies over its padding box,
+   placed, padded and scrolled by `json.ts`, colored by custom
+   highlights named for the `.hl-…` classes (the colors of a fenced
+   block). Its font is the text area's, here, so the reader's text size
+   moves both. The caret and the selection are the text area's, under
+   the layer's text. */
+.json-text {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.json-text > .json-input {
+  color: transparent;
+  caret-color: var(--editor-text);
+}
+.json-text > .json-input::selection {
+  color: transparent;
+}
+.json-layer {
+  position: absolute;
+  overflow: hidden;
+  pointer-events: none;
+}
+.json-layer pre {
+  font: var(--editor-fs-sm) / 1.55 var(--editor-font-mono);
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--editor-text);
+  white-space: pre;
+  overflow: visible;
+  max-width: none;
+  width: max-content;
+  min-width: 100%;
+  box-sizing: border-box;
+}
+::highlight(hl-key) {
+  color: var(--editor-hl-key);
+}
+::highlight(hl-string) {
+  color: var(--editor-hl-string);
+}
+::highlight(hl-number) {
+  color: var(--editor-hl-number);
+}
+::highlight(hl-literal) {
+  color: var(--editor-hl-literal);
+}
+::highlight(hl-keyword) {
+  color: var(--editor-hl-keyword);
+}
+::highlight(hl-operator) {
+  color: var(--editor-hl-operator);
+}
+::highlight(hl-function) {
+  color: var(--editor-hl-function);
+}
+::highlight(hl-type) {
+  color: var(--editor-hl-type);
+}
+::highlight(hl-comment) {
+  color: var(--editor-hl-comment);
+}
+::highlight(hl-punctuation) {
+  color: var(--editor-hl-punctuation);
+}
+::highlight(hl-system) {
+  color: var(--editor-hl-system);
+}
+
+/* Diagnostics: one callout per problem (ticket 0418), with a colored
+   rule by severity; text keeps contrast in both themes. A severity this
+   sheet doesn't know (from a newer plot) falls back to the error look. */
+.diagnostics:empty {
+  display: none;
+}
+.diagnostics {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.diagnostic {
+  margin: 0;
+  padding: 6px 10px;
+  color: var(--editor-danger);
+  background: var(--editor-danger-bg);
+  border-left: 3px solid var(--editor-danger-line);
+  border-radius: 0 var(--editor-radius-sm) var(--editor-radius-sm) 0;
+  font: var(--editor-fs-xs) / 1.45 var(--editor-font-mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.diagnostic.warning {
+  color: var(--editor-warn);
+  background: var(--editor-warn-bg);
+  border-left-color: var(--editor-warn-line);
+}
+.diagnostic.info {
+  color: var(--editor-info);
+  background: var(--editor-info-bg);
+  border-left-color: var(--editor-info-line);
+}
+/* A limit of the implementation, not a mistake (D55 §2, ticket 1336):
+   the message says "not supported yet"; drawn apart from an error. */
+.diagnostic.not-supported {
+  color: var(--editor-info);
+  background: var(--editor-info-bg);
+  border-left-color: var(--editor-info-line);
+  border-left-style: dashed;
+}
+/* Code in a message or a reason, at the size of the text around it,
+   set apart by its type alone: a box around each name made a message
+   hard to read (ticket 2548). */
+.diagnostic code:not(.excerpt),
+.style-note code,
+.cell-kind-tip code {
+  font-size: inherit;
+  background: none;
+  padding: 0;
+}
+/* What a person can act on (ticket 1431): the rule, and each fix. */
+.diagnostic-why {
+  color: inherit;
+  white-space: nowrap;
+}
+.diagnostic-fixes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+  margin-top: 5px;
+}
+.diagnostic-fix {
+  max-width: 100%;
+  padding: 2px 8px;
+  border: 1px solid currentcolor;
+  border-radius: var(--editor-radius-sm);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.diagnostic-fix:hover {
+  background: color-mix(in srgb, currentcolor 12%, transparent);
+}
+/* Where the problem is (`k`, `cell 2 display.lineWidth at 6`): the
+   message's subject, a shade stronger than the message. */
+.diagnostic-place {
+  font-weight: 600;
+}
+
+/*
+ * Cell editor (ticket 0046; row layout ticket 0420). Cells are flat rows
+ * that run edge to edge across the pane, split by hairlines. A row is a
+ * narrow gutter holding the cell's kind as an icon, and the statement,
+ * which fills the rest of the row with no box of its own until it is
+ * edited. The corner actions (Make slider, the style panel's place, and
+ * the × chip) float over the top-right of the row on hover and focus.
+ * The row being worked on gets a faint tint and an accent rule at its
+ * left edge; a row with an error gets a red rule and a red icon. The
+ * slider readout has a fixed width with tabular digits, so dragging
+ * never moves the track.
+ */
+.cells {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-top: 1px solid var(--editor-border);
+  border-bottom: 1px solid var(--editor-border);
+}
+.cell {
+  --row-bg: var(--editor-surface);
+  --gutter: 34px;
+  position: relative;
+  display: grid;
+  /* Gutter (kind icon), contents, actions (ticket 0543): the actions have
+     a column of their own, so they never cover the statement. */
+  grid-template-columns: var(--gutter) minmax(0, 1fr) auto;
+  padding: 5px 8px 5px 0;
+  background: var(--row-bg);
+  box-shadow: inset 2px 0 0 transparent;
+  transition:
+    background-color 0.12s,
+    box-shadow 0.12s;
+}
+.cells > li + li {
+  border-top: 1px solid var(--editor-border);
+}
+.cells > li[hidden] {
+  display: none;
+}
+/* The row the reader is on, and the cell of the drawing selected in the
+   plot (ticket 2316): one selection, with one look (ticket 2663). */
+.cell:focus-within,
+.folder-row:focus-within,
+.cell.is-selected {
+  --row-bg: var(--editor-accent-soft);
+  box-shadow: inset 4px 0 0 var(--editor-accent);
+}
+/* A selected folder's cells, up to the next folder (ticket 2682): its
+   background, and no bar, as the folder is the row selected. */
+.folder-row:focus-within ~ .cell.in-folder:not(.folder-row:focus-within ~ .folder-row ~ .cell) {
+  --row-bg: var(--editor-accent-soft);
+}
+/* A row with a problem keeps a bar in its color, edited or not, and so
+   does the folder it is in, open or closed (ticket 2861). The row the
+   reader is on keeps its wider bar, in the problem's color. */
+.cell.has-warning,
+.folder-row.has-warning {
+  box-shadow: inset 3px 0 0 var(--editor-warn-line);
+}
+.cell.has-error,
+.folder-row.has-error {
+  box-shadow: inset 3px 0 0 var(--editor-danger-line);
+}
+.cell.has-warning:focus-within,
+.cell.has-warning.is-selected,
+.folder-row.has-warning:focus-within {
+  box-shadow: inset 4px 0 0 var(--editor-warn-line);
+}
+.cell.has-error:focus-within,
+.cell.has-error.is-selected,
+.folder-row.has-error:focus-within {
+  box-shadow: inset 4px 0 0 var(--editor-danger-line);
+}
+.cell-body {
+  min-width: 0;
+}
+
+/* A folder (D61): a row with its title, its cells indented under it, and a
+   line that adds to it. Closed, it is the one row. */
+.folder-row,
+.folder-end {
+  --row-bg: var(--editor-surface);
+  position: relative;
+  background: var(--row-bg);
+}
+.folder-row {
+  padding: 5px 8px 5px 0;
+  box-shadow: inset 2px 0 0 transparent;
+}
+.folder-row.drop-into {
+  --row-bg: var(--editor-accent-soft);
+  box-shadow: inset 0 0 0 2px var(--editor-accent);
+}
+.folder-head {
+  display: flex;
+  align-items: center;
+}
+.folder-toggle {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 24px;
+  margin-left: 4px;
+  padding: 0;
+  color: var(--editor-text-muted);
+  background: none;
+  border: 0;
+  border-radius: 6px;
+}
+.folder-toggle svg {
+  display: block;
+  transition: transform 0.12s;
+}
+.folder-toggle svg .fill {
+  fill: currentColor;
+  stroke: none;
+}
+.folder-toggle[aria-expanded='true'] svg {
+  transform: rotate(90deg);
+}
+.folder-toggle:focus-visible,
+.folder-mark:focus-visible {
+  outline: 2px solid var(--editor-accent);
+  outline-offset: 1px;
+}
+.folder-head .folder-title {
+  flex: 1;
+  min-width: 3rem;
+  margin: 0 6px 0 2px;
+  padding: 4px 6px;
+  font: 600 var(--editor-fs-sm) / 1.45 var(--editor-font-sans);
+  color: var(--editor-text);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--editor-radius-sm);
+}
+.folder-head .folder-title:hover {
+  border-color: var(--editor-border);
+}
+.folder-head .folder-title:focus {
+  background: var(--editor-surface);
+  border-color: var(--editor-border-strong);
+}
+.folder-count {
+  flex: none;
+  font-size: var(--editor-fs-xs);
+  color: var(--editor-text-muted);
+  white-space: nowrap;
+}
+/* A closed folder's problems: how many of its cells have one. */
+.folder-mark {
+  flex: none;
+  min-width: 18px;
+  height: 18px;
+  margin-left: 6px;
+  padding: 0 5px;
+  font: 600 var(--editor-fs-xs) / 16px var(--editor-font-sans);
+  border: 1px solid;
+  border-radius: 9px;
+}
+.folder-mark.error {
+  color: var(--editor-danger);
+  background: var(--editor-danger-bg);
+  border-color: var(--editor-danger-line);
+}
+.folder-mark.warning {
+  color: var(--editor-text);
+  background: transparent;
+  border-color: var(--editor-warn-line);
+}
+.folder-mark[hidden] {
+  display: none;
+}
+.folder-problems,
+.folder-row > .cell-style {
+  margin-left: 34px;
+}
+.cell.in-folder {
+  padding-left: 18px;
+}
+.folder-end {
+  padding: 2px 8px 2px 48px;
+}
+.folder-row.dragging,
+.folder-end.dragging {
+  z-index: 10;
+}
+
+/* The gutter: the kind icon, centered on the statement's first line. */
+.cell-gutter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 5px;
+  gap: 2px;
+}
+.cell-kind-wrap {
+  position: relative;
+}
+.cell-kind {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  color: var(--editor-text-faint);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  /* The handle (ticket 0421): a finger on it drags the row, not the page. */
+  cursor: grab;
+  touch-action: none;
+}
+.cell-kind svg {
+  display: block;
+}
+.cell-kind svg .fill {
+  fill: currentColor;
+  stroke: none;
+}
+.cell-kind:hover,
+.cell.tip-open .cell-kind {
+  color: var(--editor-text);
+  background: var(--editor-surface);
+  border-color: var(--editor-border);
+}
+.cell-kind.not-drawn {
+  color: var(--editor-danger);
+}
+.cell-kind:focus-visible {
+  outline: 2px solid var(--editor-accent);
+  outline-offset: 1px;
+}
+/* The kind's tooltip: what the cell draws and why (describe()). It stays
+   open while the pointer is over it, and Escape closes it. */
+.cell-kind-tip {
+  display: none;
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 6px);
+  left: -4px;
+  width: max-content;
+  max-width: min(22rem, 72vw);
+  padding: 7px 10px;
+  font: var(--editor-fs-xs) / 1.45 var(--editor-font-sans);
+  color: var(--editor-text-muted);
+  background: var(--editor-surface);
+  border: 1px solid var(--editor-border-strong);
+  border-radius: var(--editor-radius-sm);
+  box-shadow: var(--editor-shadow-hover);
+  white-space: normal;
+}
+.cell.tip-open .cell-kind-tip {
+  display: block;
+}
+.cell-kind-tip strong {
+  display: block;
+  color: var(--editor-text);
+  font-weight: 600;
+}
+.cell-kind-tip .cell-kind-hint {
+  display: block;
+  margin-top: 4px;
+  font-size: var(--editor-fs-xs);
+  color: var(--editor-text-faint);
+}
+.cell-kind-tip strong::first-letter {
+  text-transform: uppercase;
+}
+/* Dragging a row (ticket 0421): it lifts and follows the pointer, a
+   line marks where it will land, and other rows' hover states rest. */
+.cells-editor {
+  position: relative;
+}
+.cell.dragging {
+  z-index: 10;
+  --row-bg: var(--editor-surface);
+  box-shadow:
+    inset 2px 0 0 var(--editor-accent),
+    var(--editor-shadow-hover);
+  transition: none;
+}
+.cell.dragging .cell-kind {
+  cursor: grabbing;
+  color: var(--editor-accent);
+}
+.cells-editor.is-dragging,
+.cells-editor.is-dragging * {
+  cursor: grabbing;
+  user-select: none;
+}
+/* A tall row moves as a strip of itself: the rest of its box, past the
+   list's end, must not make the pane scroll further. */
+.cells-editor.is-dragging {
+  overflow: clip;
+}
+/* An Option-drag copies (ticket 1395). */
+.cells-editor.is-copying,
+.cells-editor.is-copying * {
+  cursor: copy;
+}
+.cells-editor.is-dragging li:not(.dragging) .cell-actions {
+  visibility: hidden;
+}
+.cell-drop-indicator {
+  position: absolute;
+  z-index: 11;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--editor-accent);
+  border-radius: 1px;
+  pointer-events: none;
+}
+.cell-drop-indicator.in-folder {
+  left: 18px;
+}
+.cell-drop-indicator[hidden] {
+  display: none;
+}
+/* Between two rows, where the pointer is: a line at once, and after a
+   pause the buttons that add a cell or a note there. Only the buttons take the
+   pointer, so the rows under the line are still clicked. */
+.cell-inserter {
+  position: absolute;
+  z-index: 12;
+  left: 0;
+  right: 0;
+  height: 2px;
+  margin-top: -1px;
+  background: var(--editor-accent);
+  pointer-events: none;
+}
+.cell-inserter[hidden],
+.cells-editor.is-dragging .cell-inserter {
+  display: none;
+}
+.cell-inserter-buttons {
+  position: absolute;
+  top: 50%;
+  display: flex;
+  gap: 1px;
+  padding: 1px;
+  background: var(--row-bg, var(--editor-surface));
+  border: 1px solid var(--editor-accent);
+  border-radius: 999px;
+  box-shadow: var(--editor-shadow);
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+}
+.cell-inserter-buttons[hidden] {
+  display: none;
+}
+.cell-inserter-buttons button {
+  padding: 1px 8px;
+  font: var(--editor-fs-xs) / 1.4 var(--editor-font-sans);
+  color: var(--editor-text-muted);
+  white-space: nowrap;
+  background: transparent;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+}
+/* Opened with `o`: each button shows the key that chooses it. */
+.cell-inserter.by-key button::after {
+  content: attr(data-key);
+  margin-left: 5px;
+  padding: 0 4px;
+  font-family: var(--editor-font-mono);
+  color: var(--editor-text-faint);
+  border: 1px solid var(--editor-border);
+  border-radius: 3px;
+}
+.cell-inserter-buttons button:hover {
+  color: var(--editor-text);
+  background: var(--editor-surface);
+}
+/* Read by screen readers, not shown (the reorder announcements). */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* The row's actions (ticket 0543): make slider / make constant, or style;
+   put in a folder (ticket 2518); and delete. Icon buttons in a column of
+   their own on the statement's first line, in places that line up from
+   row to row. */
+.cell-actions {
+  grid-column: 3;
+  grid-row: 1;
+  align-self: start;
+  /* Three places. The slider toggle and the style icon share the first,
+     as a constant draws nothing; a row with both is one icon wider. */
+  display: flex;
+  justify-content: flex-end;
+  gap: 2px;
+  box-sizing: border-box;
+  min-width: 82px;
+  /* Centered on the statement's first line (the input's height). */
+  margin-top: calc((var(--editor-fs-md) * 1.45 + 14px - 24px) / 2);
+  padding-left: 6px;
+}
+.cell-actions.folder-actions {
+  flex: none;
+  align-self: center;
+  margin-top: 0;
+}
+/* A folder holds no folder: the place is kept, so the icons line up. */
+.cell.in-folder .cell-fold {
+  visibility: hidden;
+}
+/* Outranks `.cell-button.cell-action`'s `display: grid`. */
+.cell-actions > .cell-style-slot[hidden],
+.cell-actions > .cell-action[hidden] {
+  display: none;
+}
+.cell-button {
+  font-size: var(--editor-fs-xs);
+  padding: 1px 8px;
+  color: var(--editor-text-muted);
+  background: transparent;
+  border-color: transparent;
+}
+.cell-button.cell-action {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  color: var(--editor-text-muted);
+  background: transparent;
+}
+.cell-action svg {
+  display: block;
+}
+.cell-action svg .fill {
+  fill: currentColor;
+  stroke: none;
+}
+.cell-actions .cell-button:focus-visible {
+  outline: 2px solid var(--editor-accent);
+  outline-offset: 1px;
+}
+/* Shown when the row is hovered or has focus (so the keyboard reaches
+   them: tabbing in shows them). Touch screens have no hover, so there
+   they stay, faint, and are full in the focused row. A hidden row's eye
+   and an open style panel's toggle always show, as they say something
+   about the row. */
+.cell-actions > * {
+  transition: opacity 0.12s;
+}
+@media (hover: hover) {
+  .cell-actions > *,
+  .cell-actions > .cell-button:disabled {
+    opacity: 0;
+  }
+  .cells > li:hover .cell-actions > *,
+  .cells > li:focus-within .cell-actions > *,
+  .folder-actions > [data-state='hidden'] {
+    opacity: 1;
+  }
+}
+@media (hover: none) {
+  .cell-actions > * {
+    opacity: 0.6;
+  }
+  .cells > li:focus-within .cell-actions > * {
+    opacity: 1;
+  }
+}
+/* Where the pointer hovers (ticket 2744), the actions take no column:
+   the statement, its value, its slider and its messages have the row's
+   whole width, and the actions float as a chip on the row's top edge,
+   above the first line, as a note's do while it is edited, while the row
+   is hovered or focused. A touch screen has no hover: there the column
+   stays, as the actions show in every row. */
+@media (hover: hover) {
+  .cell:not(.is-note) {
+    grid-template-columns: var(--gutter) minmax(0, 1fr);
+  }
+  .cell:not(.is-note) > .cell-actions {
+    position: absolute;
+    z-index: 5;
+    /* High, over the row's top edge, so it covers as little of the
+       first line as it can: that line reaches the box's top while it is
+       typed in. The same place hovered and focused, so a press, which
+       takes the focus from the text, moves no button (ticket 2796). */
+    top: -18px;
+    right: 8px;
+    min-width: 0;
+    margin-top: 0;
+    padding: 1px;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    pointer-events: none;
+  }
+  .cells > li.cell:not(.is-note):hover > .cell-actions,
+  .cells > li.cell:not(.is-note):focus-within > .cell-actions,
+  .cells > li.cell.is-deleting > .cell-actions {
+    background: var(--row-bg);
+    border-color: var(--editor-border);
+    box-shadow: var(--editor-shadow);
+    pointer-events: auto;
+  }
+  /* Over the preview that floats down from a row being edited above. */
+  .cells > li.cell:not(.is-note):hover > .cell-actions {
+    z-index: 16;
+  }
+  /* Over the first row there may be less room above. */
+  .cells > li.cell:not(.is-note):first-child > .cell-actions {
+    top: -13px;
+  }
+  /* Nothing shown, no chip: a row of empty places is not drawn. */
+  .cells > li.cell:not(.is-note):hover > .cell-actions:not(:has(> :not([hidden]))),
+  .cells > li.cell:not(.is-note):focus-within > .cell-actions:not(:has(> :not([hidden]))) {
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+  }
+}
+/* A hidden row (ticket 0543): its contents and icon are dimmed; it can
+   still be edited. Its kind icon, which hides and shows it (ticket 0670),
+   gets a dashed outline, so a hidden row reads at a glance. */
+.cell.is-hidden .cell-body,
+.cell.is-hidden .cell-kind,
+.cell.folder-hidden .cell-body,
+.cell.folder-hidden .cell-kind,
+.folder-row.is-hidden .folder-handle {
+  opacity: 0.5;
+}
+.cell.is-hidden .cell-kind.hideable,
+.folder-row.is-hidden .folder-handle {
+  border-color: var(--editor-text-faint);
+  border-style: dashed;
+}
+.cell-button:hover:not(:disabled) {
+  color: var(--editor-text);
+  background: var(--editor-surface);
+  border-color: var(--editor-border);
+}
+/* Asks before a row is deleted (ticket 2692), under its ×. */
+.cells > li.is-deleting {
+  position: relative;
+  z-index: 25;
+}
+.delete-popup {
+  position: absolute;
+  z-index: 25;
+  top: 34px;
+  right: 8px;
+  max-width: calc(100% - 16px);
+  padding: 3px;
+  background: var(--row-bg, var(--editor-bg));
+  border: 1px solid var(--editor-danger-line);
+  border-radius: 8px;
+  box-shadow: var(--editor-shadow);
+}
+.delete-popup .cell-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 8px;
+  font-size: var(--editor-fs-sm);
+  color: var(--editor-danger);
+}
+.delete-popup .cell-button:hover:not(:disabled) {
+  color: var(--editor-danger);
+  background: var(--editor-danger-bg);
+  border-color: transparent;
+}
+.is-deleting .cell-actions > .cell-delete {
+  opacity: 1;
+  color: var(--editor-danger);
+}
+.cell-button.cell-delete:hover:not(:disabled) {
+  color: var(--editor-danger);
+  background: var(--editor-danger-bg);
+  border-color: var(--editor-danger-line);
+}
+.cells > li:hover .cell-actions > .cell-button:disabled,
+.cells > li:focus-within .cell-actions > .cell-button:disabled,
+.cell-button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.cell-field {
+  position: relative;
+  min-width: 0;
+  background: var(--editor-surface);
+  border-radius: var(--editor-radius-sm);
+}
+/* Under `.cell-field`, to outrank the site's `input[type='text']`, so
+   the input and its underline overlay share one box. */
+.cell-field .cell-input,
+.cell-field .cell-highlight,
+.cell-field .cell-shader,
+.cell-field .cell-note {
+  font: var(--editor-fs-md) / 1.45 var(--editor-font-mono);
+  padding: 6px;
+  border: 1px solid transparent;
+  border-radius: var(--editor-radius-sm);
+  width: 100%;
+  margin: 0;
+}
+.cell-field:hover .cell-input:not(:focus),
+.cell-field:hover .cell-shader:not(:focus) {
+  border-color: var(--editor-border);
+}
+.cell-field .cell-input {
+  position: relative;
+  display: block;
+  background: transparent;
+  color: var(--editor-text);
+  /* A statement wraps and its textarea grows with it (ticket 0543); the
+     underline overlay wraps the same way. */
+  resize: none;
+  overflow: hidden;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  /* The browser fits the height to the text where it can; elsewhere
+     `fitText` in cells.ts does. */
+  field-sizing: content;
+}
+.cell-input:focus,
+.cell-shader:focus {
+  border-color: var(--editor-accent);
+  outline: none;
+  background: var(--editor-surface);
+  box-shadow: 0 0 0 3px var(--editor-accent-soft);
+}
+/* A note when not being edited: its markdown, rendered (ticket 0376).
+   The textarea has the same box and type, below. */
+.cell-note-view {
+  font: var(--editor-fs-md) / 1.45 var(--editor-font-sans);
+  color: var(--editor-text-muted);
+  padding: 6px;
+  border: 1px solid transparent;
+  border-radius: var(--editor-radius-sm);
+  cursor: text;
+  /* The note never scrolls, either way: a scroller here would slide
+     the whole note under the row's border for a pixel of overhang, and
+     the few pixels KaTeX's struts reach below the last line would catch
+     the wheel. Only wide display math scrolls, in its own box. */
+  overflow: clip;
+  overflow-clip-margin: 2px;
+}
+.cell-note-view .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+.cell-note[hidden],
+.cell-note-view[hidden] {
+  display: none;
+}
+.cell-note-view:hover {
+  border-color: var(--editor-border);
+}
+.cell-note-view:focus-visible {
+  outline: none;
+}
+.cell-note-view > * {
+  margin: 0;
+}
+.cell-note-view > * + * {
+  margin-top: 6px;
+}
+.cell-note-view :is(h1, h2, h3, h4) {
+  padding: 0;
+  border: 0;
+  color: var(--editor-text);
+  font-family: var(--editor-font-sans);
+}
+.cell-note-view h1 {
+  font-size: 1.6rem;
+}
+.cell-note-view h2 {
+  font-size: 1.25rem;
+}
+.cell-note-view :is(h3, h4) {
+  font-size: 1.05rem;
+}
+.cell-note-view .math-display {
+  margin: 4px 0;
+}
+/*
+ * A note reads as prose (ticket 1420): its text spans the pane
+ * with `.example-intro`'s side padding, in the page's prose type, with
+ * no icon column and no action column. The handle (the kind icon) and
+ * delete float over the row's top-right corner while it is hovered or
+ * has focus, so showing them moves no text. Its text box takes the same
+ * place in the same type (ticket 2522), as tall as its text.
+ */
+.cell.is-note {
+  display: block;
+  padding: 10px 12px;
+}
+/* No box of its own: the text sits on the row, highlighted or not (ticket 2663). */
+.cell.is-note .cell-field {
+  background: transparent;
+}
+.cell.is-note .cell-note-view {
+  font: var(--editor-fs-base) / 1.6 var(--editor-font-sans);
+  color: var(--editor-text);
+  max-width: none;
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+}
+.cell.is-note .cell-note {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  font: var(--editor-fs-base) / 1.6 var(--editor-font-sans);
+  color: var(--editor-text);
+  background: transparent;
+  border: 0;
+  border-radius: 2px;
+  resize: none;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  field-sizing: content;
+}
+.cell.is-note .cell-note[hidden] {
+  display: none;
+}
+.cell.is-note .cell-note::placeholder {
+  color: var(--editor-text-faint);
+}
+.cell.is-note .cell-note:focus {
+  outline: 2px solid var(--editor-accent);
+  outline-offset: 4px;
+}
+/* The chip's corner is kept free (ticket 2020): the first line wraps
+   short of it, so the chip never covers text and showing it moves
+   nothing. 36px (the chip's span from the row's right edge) less the
+   row's 12px padding, plus 4px of air. */
+.cell.is-note .cell-note-view::before {
+  content: '';
+  float: right;
+  width: 28px;
+  height: 1.6em;
+}
+.cell.is-note .cell-note-view > * + * {
+  margin-top: 0.7em;
+}
+.cell.is-note .cell-note-view .math-display {
+  margin: 0.7em 0;
+}
+.cell.is-note .cell-note-view > .math-display:first-child {
+  margin-top: 0;
+}
+.cell.is-note .cell-note-view > .math-display:last-child {
+  margin-bottom: 0;
+}
+.cell.is-note .cell-actions {
+  position: absolute;
+  z-index: 5;
+  top: 6px;
+  right: 8px;
+  display: flex;
+  min-width: 0;
+  margin: 0;
+  padding: 1px;
+  background: var(--row-bg);
+  border: 1px solid var(--editor-border);
+  border-radius: 8px;
+  box-shadow: var(--editor-shadow);
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+/* A text box cannot keep a corner free: while it is edited the chip sits
+   on the row's top edge, above its first line. */
+.cell.is-note.note-editing .cell-actions {
+  top: -20px;
+}
+/* A note's handle is a grip in its left margin, on the side every other
+   row has its handle. A note has no gutter column, so the grip is as
+   narrow as the row's 12px padding and takes no room of its own (the
+   negative margins). It stays in view while a note taller than the
+   pane scrolls under the pointer. */
+.cell.is-note .cell-gutter {
+  position: sticky;
+  z-index: 5;
+  top: 4px;
+  display: block;
+  width: 12px;
+  height: 24px;
+  /* 2px down: level with the middle of a first line of text or a heading. */
+  margin: 2px 0 -26px -12px;
+  padding: 0;
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+.cell.is-note .cell-kind {
+  width: 12px;
+  color: var(--editor-text-muted);
+  border: 0;
+  border-radius: 3px;
+}
+/* Drawn at its own size, two columns 4px apart, with air on both sides
+   of them: 2px from the row's edge and 3px from the text. */
+.cell.is-note .cell-kind svg {
+  margin-left: -2px;
+}
+.cell.is-note .cell-kind-tip {
+  left: 2px;
+}
+.cell.is-note:hover .cell-gutter,
+.cell.is-note:hover .cell-actions,
+.cell.is-note:focus-within .cell-gutter,
+.cell.is-note:focus-within .cell-actions,
+.cell.is-note.tip-open .cell-gutter,
+.cell.is-note.dragging .cell-gutter,
+.cell.is-note.dragging .cell-actions {
+  opacity: 1;
+}
+/* No hover on a touch screen: the controls show only in the focused
+   row, and until then a tap on the corner reaches the note. */
+@media (hover: none) {
+  .cell.is-note:not(:focus-within) .cell-gutter,
+  .cell.is-note:not(:focus-within) .cell-actions {
+    pointer-events: none;
+  }
+  .cell.is-note:hover:not(:focus-within) .cell-gutter,
+  .cell.is-note:hover:not(:focus-within) .cell-actions {
+    opacity: 0;
+  }
+}
+.cell.has-statement-error .cell-input:focus,
+.cell.has-statement-error .cell-shader:focus {
+  border-color: var(--editor-danger-line);
+}
+.cell-highlight {
+  position: absolute;
+  inset: 0;
+  color: transparent;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  overflow: hidden;
+  border-color: transparent;
+  pointer-events: none;
+}
+/* A shader cell (ticket 0336): WGSL in a textarea that grows with its
+   lines and scrolls sideways, under the same underline overlay. */
+.cell-field .cell-shader {
+  position: relative;
+  display: block;
+  font-size: var(--editor-fs-sm);
+  background: transparent;
+  color: var(--editor-text);
+  white-space: pre;
+  overflow-x: auto;
+  overflow-y: hidden;
+  resize: none;
+  tab-size: 2;
+}
+.cell-field.shader .cell-highlight {
+  font-size: var(--editor-fs-sm);
+  white-space: pre;
+  overflow-wrap: normal;
+  tab-size: 2;
+}
+mark.range {
+  color: transparent;
+  background: none;
+  text-decoration: underline wavy var(--editor-danger-line);
+  text-decoration-skip-ink: none;
+  text-underline-offset: 3px;
+}
+mark.range.warning {
+  text-decoration-color: var(--editor-warn-line);
+}
+.excerpt mark.range {
+  color: inherit;
+  background: color-mix(in srgb, var(--editor-danger-line) 25%, transparent);
+}
+/* A statement's formula, typeset under its input (ticket 0352): small
+   and muted, a reading of the source rather than a second editor. */
+.cell-formula {
+  margin-top: 5px;
+  padding: 0 7px;
+  font-size: var(--editor-fs-sm);
+  color: var(--editor-text-muted);
+  /* Typeset inline, so it wraps at relations and operators (ticket 0543);
+     a single term too long for the row still scrolls. */
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+}
+.cell-formula[hidden] {
+  display: none;
+}
+/* What a cell that draws nothing works out to (ticket 1390). One line,
+   which scrolls sideways where it is longer than the row (ticket 2863):
+   wrapped, the rows below moved whenever a live value gained a digit. */
+.cell-value {
+  margin-top: 2px;
+  padding: 0 7px;
+  font-size: var(--editor-fs-sm);
+  font-variant-numeric: tabular-nums;
+  color: var(--editor-text-muted);
+  white-space: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  text-overflow: ellipsis;
+  user-select: text;
+}
+.cell-value[hidden] {
+  display: none;
+}
+/* A statement when not being edited: its formula in place of the source
+   (ticket 0393). The input's box and height, so switching does not
+   shift the list. */
+.cell-formula.rendered {
+  margin-top: 0;
+  /* The input's height, one 1.45 line of --editor-fs-md, padding and
+     border, and its lines', so that a row is as tall typeset as typed in. */
+  min-height: calc(var(--editor-fs-md) * 1.45 + 14px);
+  padding: 6px;
+  font-size: var(--editor-fs-base);
+  line-height: calc(var(--editor-fs-md) * 1.45);
+  color: var(--editor-text);
+  border: 1px solid transparent;
+  border-radius: var(--editor-radius-sm);
+  cursor: text;
+}
+.cell-formula.rendered[hidden] {
+  display: none;
+}
+/* A string prints as \texttt (ticket 2080); monospace reads a size
+   larger than the math beside it, so set it a little smaller. */
+.cell-formula.rendered .katex .texttt {
+  font-size: 0.88em;
+}
+.cell-formula.rendered:hover {
+  border-color: var(--editor-border);
+}
+.cell-formula.rendered:focus-visible {
+  outline: none;
+}
+.cell-field[hidden] {
+  display: none;
+}
+/* A statement left with Escape while it has an error (ticket 1392): its
+   source, closed and read-only in the text box's place, opened again by a
+   click or Enter like a rendered formula. */
+.cell-field.closed {
+  cursor: pointer;
+}
+.cell-field.closed .cell-input {
+  pointer-events: none;
+}
+.cell-field.closed:focus-visible {
+  outline: none;
+}
+/* A closed source is a plain constant as often as an error: it is marked
+   red only when its statement has one. Selected, it has no ring of its own:
+   the row's highlight says it is selected, and a ring would read as the
+   text box still being open (ticket 2553). */
+.cell.has-statement-error .cell-field.closed .cell-input {
+  border-color: var(--editor-danger-line);
+}
+/* A shader or an empty note selected and not open (ticket 2523). */
+.cell-field[role='group']:focus {
+  outline: none;
+}
+
+.cell-formula .katex {
+  font-size: 1em;
+}
+.cell-slider:empty {
+  display: none;
+}
+.cell-slider {
+  margin: 4px 0 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.cell-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  cursor: pointer;
+}
+.cell-checkbox-input {
+  width: 1.1em;
+  height: 1.1em;
+  margin: 0;
+  accent-color: var(--editor-accent);
+  cursor: pointer;
+}
+.cell-checkbox-input:disabled {
+  cursor: not-allowed;
+}
+.cell-checkbox-name {
+  font-family: var(--editor-font-mono);
+  font-size: 0.9em;
+}
+.slider-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 7.5ch;
+  align-items: center;
+  gap: 12px;
+}
+/* The range: a thin track filled to the thumb (--fill, set by the
+   editor), a round thumb, and a focus ring on the thumb. */
+.slider-range {
+  --track: 4px;
+  --thumb: 14px;
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  height: var(--thumb);
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.slider-range:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+.slider-range::-webkit-slider-runnable-track {
+  height: var(--track);
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    var(--editor-accent) var(--fill, 0%),
+    var(--editor-border-strong) var(--fill, 0%)
+  );
+}
+.slider-range::-moz-range-track {
+  height: var(--track);
+  border-radius: 999px;
+  background: var(--editor-border-strong);
+}
+.slider-range::-moz-range-progress {
+  height: var(--track);
+  border-radius: 999px;
+  background: var(--editor-accent);
+}
+.slider-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: var(--thumb);
+  height: var(--thumb);
+  margin-top: calc((var(--track) - var(--thumb)) / 2);
+  border-radius: 50%;
+  background: var(--editor-surface);
+  border: 2px solid var(--editor-accent);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.2);
+}
+.slider-range::-moz-range-thumb {
+  width: var(--thumb);
+  height: var(--thumb);
+  box-sizing: border-box;
+  border-radius: 50%;
+  background: var(--editor-surface);
+  border: 2px solid var(--editor-accent);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.2);
+}
+.slider-range:focus-visible {
+  outline: none;
+}
+.slider-range:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--editor-accent) 30%, transparent);
+}
+.slider-range:focus-visible::-moz-range-thumb {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--editor-accent) 30%, transparent);
+}
+.slider-readout {
+  font: 500 var(--editor-fs-sm) var(--editor-font-mono);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--editor-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* The editor's slider has no readout: the statement shows the value
+   (ticket 2235). */
+.slider-main.no-readout {
+  grid-template-columns: minmax(0, 1fr);
+}
+/* A slider's fields in its row's settings panel (ticket 2861). A number
+   field has no spin buttons, which would cover its digits: the arrow
+   keys step the value. */
+.settings-panel .slider-bound {
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+.settings-panel .slider-bound::-webkit-inner-spin-button,
+.settings-panel .slider-bound::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+/* What the cell is, over the panel of what that has: on a row's own
+   columns (`.style-panel .style-row`), so its name and its menu line up
+   with the rows under it. */
+/* Its names are short, so their column is as wide as the longest:
+   a narrow editor then still shows a field's seven digits. */
+.settings-type,
+.cell-settings .settings-panel .style-row {
+  grid-template-columns: 3.7rem minmax(0, 1fr) 0 1.6rem;
+}
+/* A number's field has no ƒ, and takes its place too. */
+.settings-panel .style-row:not(:has(.style-fx)) .style-control {
+  grid-column: control / fx;
+}
+.settings-type {
+  display: grid;
+  column-gap: 8px;
+  align-items: center;
+  padding: 0 11px;
+  margin-bottom: 6px;
+  font-size: var(--editor-fs-sm);
+}
+.settings-type .style-select {
+  width: 100%;
+  font: var(--editor-fs-xs) var(--editor-font-mono);
+  padding: 2px 6px;
+  color: var(--editor-text);
+  background: var(--editor-surface);
+  border: 1px solid var(--editor-border);
+  border-radius: var(--editor-radius-sm);
+}
+.settings-panel .style-fx {
+  grid-area: fx;
+}
+.settings-panel .style-row[hidden] {
+  display: none;
+}
+.settings-panel [hidden] {
+  display: none;
+}
+.cell-problems:empty {
+  display: none;
+}
+/* A statement's preview and problems (ticket 0618). In flow normally;
+   while the row is typed in, `.floating` keeps the height they had when
+   focus arrived and lays them over the rows below, so a problem that
+   comes and goes with each key moves nothing. flow-root keeps their
+   margins inside, so the height kept is the height they took. */
+.cell-under,
+.cell-under-box {
+  display: flow-root;
+}
+.cell-under {
+  position: relative;
+}
+.cell-under.floating > .cell-under-box {
+  position: absolute;
+  z-index: 15;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding-bottom: 6px;
+  background: var(--row-bg);
+  border-radius: 0 0 var(--editor-radius-sm) var(--editor-radius-sm);
+  box-shadow: var(--editor-shadow-hover);
+}
+.cell-under.floating.empty > .cell-under-box {
+  display: none;
+}
+.cell-problems {
+  margin-top: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+/*
+ * The style panel (ticket 0416): a cell's display properties, and the
+ * plot's above the cells. One row per property: its name (with an f(x)
+ * mark where it may vary along the curve), the control, and where the
+ * value comes from (cell, plot or default). A setting that is kept but
+ * does not apply now is dimmed and says why; it is not an error, so it
+ * is not red. Rules are under `.style-row` to outrank the site's
+ * `input[type='text']`.
+ */
+.cell-style-toggle[aria-expanded='true'] {
+  color: var(--editor-accent);
+  border-color: var(--editor-accent);
+  background: var(--editor-accent-soft);
+}
+/* A dot when a setting is kept but not applied. */
+.cell-style-toggle.has-notes::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--editor-warn-line);
+}
+.cell-style-toggle.has-notes::after {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+}
+/* An open panel keeps its toggle in view, so it can be closed again. */
+.cells-editor .cell.style-open .cell-actions > .cell-style-slot,
+.cells-editor .folder-row.style-open .cell-actions > .cell-style-toggle {
+  opacity: 1;
+}
+.cell-style[hidden] {
+  display: none;
+}
+.cell-style {
+  /* The panel below stacks by its own width (ticket 0451). */
+  container-type: inline-size;
+}
+.cell-style {
+  grid-column: 2 / -1;
+  margin-top: 8px;
+}
+.style-panel {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr) max-content;
+  align-items: center;
+  column-gap: 10px;
+  row-gap: 4px;
+  padding: 8px 10px;
+  background: var(--editor-bg-subtle);
+  border: 1px solid var(--editor-border);
+  border-radius: var(--editor-radius-sm);
+  font-size: var(--editor-fs-sm);
+}
+.style-row {
+  display: contents;
+}
+/* A group's heading (D47 N5, ticket 1095), across the panel's columns. */
+.style-group {
+  grid-column: 1 / -1;
+  margin-top: 6px;
+  font-size: var(--editor-fs-xs);
+  font-weight: 600;
+  color: var(--editor-text-muted);
+}
+.style-group:first-child {
+  margin-top: 0;
+}
+.style-name {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  color: var(--editor-text);
+  white-space: nowrap;
+}
+.style-name code {
+  font: var(--editor-fs-xs) var(--editor-font-mono);
+  background: none;
+  padding: 0;
+}
+.style-fx {
+  font: italic var(--editor-fs-xs) var(--editor-font-mono);
+  padding: 0 4px;
+  border-radius: 3px;
+  color: var(--editor-text-faint);
+  border: 1px dashed var(--editor-border-strong);
+}
+.style-fx.active,
+.style-fx[aria-pressed='true'] {
+  color: var(--editor-accent);
+  border: 1px solid var(--editor-accent);
+  background: var(--editor-accent-soft);
+}
+.style-control {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.style-row .style-input,
+.style-row .style-select {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
+  font: var(--editor-fs-xs) var(--editor-font-mono);
+  padding: 2px 6px;
+  background: var(--editor-surface);
+  border: 1px solid var(--editor-border);
+  border-radius: var(--editor-radius-sm);
+}
+.style-row .style-input::placeholder {
+  color: var(--editor-text-faint);
+}
+.style-row .style-check {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--editor-accent);
+  cursor: pointer;
+}
+.style-row .style-check:focus-visible {
+  outline: 2px solid var(--editor-accent);
+  outline-offset: 2px;
+}
+.style-row .style-input:hover,
+.style-row .style-select:hover {
+  border-color: var(--editor-border-strong);
+}
+.style-row .style-input:focus,
+.style-row .style-select:focus {
+  border-color: var(--editor-accent);
+  outline: none;
+  box-shadow: 0 0 0 3px var(--editor-accent-soft);
+}
+.style-swatch {
+  flex: none;
+  width: 26px;
+  height: 22px;
+  padding: 1px;
+  border: 1px solid var(--editor-border-strong);
+  border-radius: var(--editor-radius-sm);
+  background: var(--editor-surface);
+  cursor: pointer;
+}
+.style-swatch::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+.style-swatch::-webkit-color-swatch {
+  border: none;
+  border-radius: 3px;
+}
+/* A color's opacity in percent, beside its swatch (ticket 2051). */
+.style-row .style-alpha {
+  flex: 0 0 auto;
+  width: 3.6em;
+  font: var(--editor-fs-xs) var(--editor-font-mono);
+  padding: 2px 2px 2px 4px;
+  background: var(--editor-surface);
+  border: 1px solid var(--editor-border);
+  border-radius: var(--editor-radius-sm);
+}
+.style-row .style-alpha::placeholder {
+  color: var(--editor-text-faint);
+}
+.style-row .style-alpha:hover {
+  border-color: var(--editor-border-strong);
+}
+.style-row .style-alpha:focus {
+  border-color: var(--editor-accent);
+  outline: none;
+  box-shadow: 0 0 0 3px var(--editor-accent-soft);
+}
+.style-alpha-unit {
+  flex: none;
+  margin-left: -4px;
+  font: var(--editor-fs-xs) var(--editor-font-mono);
+  color: var(--editor-text-muted);
+}
+/* A color property set to a keyword (`auto`, `none`, ticket 0529): no color to show. */
+.style-swatch.no-color {
+  opacity: 0.3;
+}
+.style-swatch::-moz-color-swatch {
+  border: none;
+  border-radius: 3px;
+}
+.style-gradient {
+  flex: 0 0 56px;
+  height: 14px;
+  border-radius: 3px;
+  border: 1px solid var(--editor-border);
+}
+.style-gradient[hidden] {
+  display: none;
+}
+/* The dash row's preview stroke (ticket 0711), in the text color. */
+.style-dash {
+  flex: 0 0 56px;
+  height: 14px;
+  stroke: var(--editor-text);
+}
+.style-dash.invalid {
+  opacity: 0.3;
+}
+.style-row .style-select + .style-input[hidden] {
+  display: none;
+}
+/* "custom…" chosen: the select shrinks to its text, the list field takes the rest. */
+.style-row .style-control.dash-custom > .style-select {
+  flex: none;
+  width: auto;
+  field-sizing: content;
+}
+.style-row .style-control.dash-custom > .style-dash {
+  flex-basis: 40px;
+}
+.style-row .style-control.dash-custom > .style-input {
+  flex: 1 1 0;
+}
+/* The anchor picker (ticket 0470): a label's nine anchors on its box. */
+.style-anchor {
+  flex: none;
+  display: grid;
+  grid-template-columns: repeat(3, 14px);
+  grid-template-rows: repeat(3, 14px);
+  gap: 1px;
+  padding: 2px;
+  border: 1px solid var(--editor-border);
+  border-radius: var(--editor-radius-sm);
+  background: var(--editor-surface);
+}
+.style-anchor-cell {
+  display: grid;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+  padding: 0;
+  border: none;
+  border-radius: 2px;
+  background: transparent;
+  cursor: pointer;
+}
+.style-anchor-cell::before {
+  content: '';
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--editor-text-faint);
+}
+.style-anchor-cell:hover {
+  background: var(--editor-accent-soft);
+}
+.style-anchor-cell:focus-visible {
+  outline: 2px solid var(--editor-accent);
+  outline-offset: -1px;
+}
+.style-anchor-cell.inherited::before {
+  width: 6px;
+  height: 6px;
+  background: transparent;
+  border: 1.5px solid var(--editor-text-muted);
+}
+.style-anchor-cell[aria-checked='true']::before {
+  width: 8px;
+  height: 8px;
+  background: var(--editor-accent);
+}
+.style-anchor-value {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: var(--editor-fs-xs) var(--editor-font-mono);
+  color: var(--editor-text);
+}
+.style-anchor-value.inherited {
+  color: var(--editor-text-faint);
+}
+.style-keyword {
+  flex: none;
+  font: var(--editor-fs-xs) var(--editor-font-mono);
+  padding: 1px 7px;
+  color: var(--editor-text-muted);
+  background: transparent;
+  border: 1px solid var(--editor-border);
+  border-radius: 999px;
+}
+.style-keyword[aria-pressed='true'] {
+  color: var(--editor-accent);
+  border-color: var(--editor-accent);
+  background: var(--editor-accent-soft);
+}
+.style-source {
+  font-size: var(--editor-fs-xs);
+  text-align: right;
+  color: var(--editor-text-faint);
+}
+.style-source[data-source='cell'],
+.style-source[data-source='set'] {
+  color: var(--editor-accent);
+  font-weight: 600;
+}
+.style-source[data-source='plot'] {
+  color: var(--editor-text-muted);
+}
+.style-note {
+  grid-column: 1 / -1;
+  margin: -1px 0 4px;
+  font-size: var(--editor-fs-xs);
+  line-height: 1.4;
+  color: var(--editor-text-muted);
+}
+.style-note[hidden] {
+  display: none;
+}
+/* Kept but not applied (ticket 0417's codes): faded, never red. */
+.style-row.not-applying > .style-name,
+.style-row.not-applying > .style-control,
+.style-row.not-applying > .style-source {
+  opacity: 0.5;
+}
+.style-row.not-applying > .style-name code {
+  text-decoration: line-through;
+  text-decoration-color: var(--editor-text-faint);
+}
+.style-row.invalid .style-input,
+.style-row.invalid .style-select {
+  border-color: var(--editor-danger-line);
+}
+.style-row.invalid > .style-note {
+  color: var(--editor-danger);
+}
+.style-hint {
+  margin: 4px 0 6px;
+  font-size: var(--editor-fs-xs);
+  color: var(--editor-text-faint);
+}
+/*
+ * Plot settings (ticket 2524 §3): one panel in place of the cell list.
+ * Its head is a back button and the title; then two sections of the
+ * part cards a cell's style uses (ticket 2515), listed bare.
+ */
+.cells-view[hidden],
+.plot-settings[hidden] {
+  display: none;
+}
+.plot-settings {
+  container-type: inline-size;
+  padding: 0 12px 8px;
+}
+.plot-settings-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 2px 0 10px;
+}
+.plot-settings-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 10px 2px 8px;
+  font-size: var(--editor-fs-sm);
+}
+.plot-settings-back::before {
+  content: '‹';
+  font-size: 1.25em;
+  line-height: 1;
+}
+
+.plot-settings-close::before {
+  content: none;
+}
+.plot-settings-close {
+  order: 2;
+  margin-left: auto;
+}
+.plot-settings-title {
+  margin: 0;
+  font-size: var(--editor-fs-md);
+  font-weight: 600;
+}
+.plot-settings-section + .plot-settings-section {
+  margin-top: 16px;
+}
+.plot-settings-heading {
+  margin: 0 0 8px;
+  font-size: var(--editor-fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--editor-text-muted);
+}
+.plot-settings-sub {
+  margin-left: 8px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--editor-text-faint);
+}
+.plot-settings-lead:empty {
+  display: none;
+}
+.plot-settings-lead {
+  margin-bottom: 8px;
+}
+/* The theme picker (D62 T6): one row per theme, its name beside a strip
+   of its ground with its cycle colors on it. */
+.theme-picker {
+  display: grid;
+  gap: 4px;
+}
+.theme-choice {
+  display: grid;
+  grid-template-columns: 6.5em minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 4px 6px;
+  font: inherit;
+  font-size: var(--editor-fs-sm);
+  color: var(--editor-text);
+  text-align: left;
+  background: var(--editor-surface);
+  border: 1px solid var(--editor-border);
+  border-radius: var(--editor-radius-sm);
+  cursor: pointer;
+}
+.theme-choice:hover {
+  border-color: var(--editor-border-strong);
+}
+.theme-choice[aria-checked='true'] {
+  border-color: var(--editor-accent);
+  box-shadow: inset 0 0 0 1px var(--editor-accent);
+}
+.theme-choice:focus-visible {
+  outline: 2px solid var(--editor-accent);
+  outline-offset: 1px;
+}
+.theme-strip-ground {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 1px rgb(127 127 127 / 0.35);
+}
+.theme-strip-color {
+  width: 14px;
+  height: 4px;
+  border-radius: 2px;
+}
+.theme-strip {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+/* A theme map row's ramp, before its list. */
+.style-ramp {
+  flex: none;
+  width: 28px;
+  height: 18px;
+  margin-right: 6px;
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 1px rgb(127 127 127 / 0.35);
+}
+/* A theme's sequential, diverging and cyclic maps, after its colors. */
+.theme-strip-ramp {
+  width: 22px;
+  height: 22px;
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 1px rgb(127 127 127 / 0.35);
+}
+.theme-picker-note {
+  margin: 6px 0 0;
+}
+/* The cards stand in the panel itself: no box around them. */
+.plot-settings .style-panel {
+  padding: 0;
+  background: none;
+  border: 0;
+}
+.plot-settings-section > .style-card,
+.plot-settings-kinds > .style-card {
+  margin-bottom: 8px;
+}
+.plot-settings-card-body {
+  padding: 2px 8px 10px;
+}
+.plot-settings-card-body[hidden] {
+  display: none;
+}
+.plot-settings-kind .plot-settings-card-body > .style-hint {
+  margin-top: 0;
+}
+.style-card.has-notes .style-card-summary::after {
+  content: ' · with a problem';
+  color: var(--editor-danger);
+}
+.plot-settings-use {
+  margin-top: 8px;
+  font-size: var(--editor-fs-sm);
+  padding: 2px 10px;
+}
+.style-range-to {
+  flex: none;
+  font-size: var(--editor-fs-xs);
+  color: var(--editor-text-faint);
+}
+.style-reset {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  line-height: 1;
+  font-size: var(--editor-fs-sm);
+  color: var(--editor-text-muted);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 50%;
+}
+.style-reset:hover {
+  color: var(--editor-accent);
+  border-color: var(--editor-border);
+}
+.style-reset[hidden] {
+  display: none;
+}
+/* A property's expression (ticket 1319): under its row at the panel's
+   full width, typeset at rest and its source while edited, as a cell's
+   statement is; the row's swatch and one-line field step aside. */
+.style-expr {
+  position: relative;
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.style-expr[hidden],
+.style-expr-menu[hidden] {
+  display: none;
+}
+.style-row.expr-mode .style-control > :not(.style-reset) {
+  display: none;
+}
+.style-row .style-expr-source {
+  display: block;
+  box-sizing: border-box;
+  min-height: calc(var(--editor-fs-xs) * 1.7 + 14px);
+  font: var(--editor-fs-xs) / 1.7 var(--editor-font-mono);
+  padding: 6px 2px 6px 6px;
+  color: var(--editor-text);
+  background: var(--editor-surface);
+  border: 1px solid var(--editor-border);
+  border-radius: var(--editor-radius-sm);
+  white-space: pre-wrap;
+  /* Code reads from the left, whatever the page around it aligns. */
+  text-align: left;
+  /* `code.ts` breaks the lines; what is still too long wraps. */
+  overflow-wrap: anywhere;
+  cursor: text;
+}
+.style-expr-source:empty::before {
+  content: attr(data-placeholder);
+  color: var(--editor-text-faint);
+}
+.style-expr.inherited .style-expr-source:not(:focus) {
+  border-style: dashed;
+  opacity: 0.75;
+}
+.style-row .style-expr-source:hover {
+  border-color: var(--editor-border-strong);
+}
+/* The color chips' input: the browser opens its picker by it. */
+.style-expr-picker {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.style-row .style-expr-source:focus {
+  border-color: var(--editor-accent);
+  outline: none;
+  box-shadow: 0 0 0 3px var(--editor-accent-soft);
+}
+button.style-fx {
+  cursor: pointer;
+  background: none;
+  line-height: inherit;
+}
+/* A chip before each color map and each constant color of the expression
+   (tickets 1319, 2520): the map's ramp, whose menu picks another, or the
+   color, which opens the color picker. A pick rewrites that call in the
+   text. A chip holds no text, so the field's text is the expression
+   alone. `style.ts` lays lines out by the widths here. */
+.style-chip {
+  display: inline-block;
+  box-sizing: border-box;
+  width: 26px;
+  height: 14px;
+  margin: 0 5px 0 1px;
+  padding: 0;
+  vertical-align: -2px;
+  border: 1px solid rgb(0 0 0 / 0.3);
+  border-radius: 3px;
+  cursor: pointer;
+  position: relative;
+  user-select: none;
+}
+.style-color-chip {
+  width: 13px;
+  height: 13px;
+  margin: 0 4px 0 1px;
+  background:
+    linear-gradient(var(--chip), var(--chip)),
+    repeating-conic-gradient(#c4c4c4 0 25%, #fff 0 50%) 0 0 / 6px 6px;
+}
+[data-theme='dark'] .style-chip {
+  border-color: rgb(255 255 255 / 0.4);
+}
+/* The mark that it opens: a small caret on a tab at its right end. */
+.style-map-chip::after {
+  content: '';
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  bottom: -1px;
+  width: 9px;
+  border-radius: 0 3px 3px 0;
+  background:
+    linear-gradient(45deg, transparent 50%, var(--editor-text) 50%) 1.5px 5px / 3px 3px no-repeat,
+    linear-gradient(-45deg, transparent 50%, var(--editor-text) 50%) 4.5px 5px / 3px 3px no-repeat,
+    var(--editor-surface);
+  border-left: 1px solid rgb(0 0 0 / 0.3);
+}
+.style-chip:hover,
+.style-chip:focus-visible,
+.style-map-chip[aria-expanded='true'] {
+  outline: 2px solid var(--editor-accent);
+  outline-offset: 1px;
+}
+.style-map-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: var(--editor-fs-xs) var(--editor-font-sans);
+  color: var(--editor-text);
+  background: var(--editor-surface);
+  cursor: pointer;
+}
+.style-map-ramp {
+  flex: none;
+  width: 56px;
+  height: 12px;
+  border-radius: 2px;
+  border: 1px solid rgb(0 0 0 / 0.2);
+}
+.style-expr-menu {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+  gap: 1px 6px;
+  padding: 6px;
+  background: var(--editor-surface);
+  border: 1px solid var(--editor-border-strong);
+  border-radius: var(--editor-radius-sm);
+  box-shadow: var(--editor-shadow-hover);
+}
+.style-map-kind {
+  grid-column: 1 / -1;
+  padding: 4px 4px 1px;
+  font-size: var(--editor-fs-xs);
+  font-weight: 600;
+  color: var(--editor-text-muted);
+}
+.style-map-option {
+  padding: 3px 4px;
+  border: 0;
+  border-radius: 3px;
+  text-align: left;
+}
+.style-map-option:hover {
+  background: var(--editor-bg-subtle);
+}
+.style-map-option[aria-selected='true'] {
+  background: var(--editor-accent-soft);
+  font-weight: 600;
+}
+@container (max-width: 23rem) {
+  /* Narrow: each row is its own grid, the name and source on one line
+     and the control under them at full width. In rem, so a larger text
+     size (ticket 0451) stacks it sooner rather than overlapping. */
+  .style-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .style-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) max-content;
+    grid-template-areas: 'name source' 'control control' 'expr expr' 'note note';
+    row-gap: 3px;
+  }
+  .style-name {
+    grid-area: name;
+  }
+  .style-source {
+    grid-area: source;
+  }
+  .style-control {
+    grid-area: control;
+  }
+  .style-expr {
+    grid-area: expr;
+  }
+  .style-note {
+    grid-area: note;
+    margin: 0;
+  }
+}
+/* Part cards (ticket 2515): each group of rows is a card whose header
+   names it, says in a line what is set in it, and opens and closes it.
+   Its rows are one line each, below. */
+.style-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+}
+.style-card {
+  background: var(--editor-surface);
+  border: 1px solid var(--editor-border);
+  border-radius: var(--editor-radius-sm);
+}
+.style-card-toggle {
+  width: 100%;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: var(--editor-radius-sm);
+  background: none;
+  font: inherit;
+  color: var(--editor-text);
+  text-align: left;
+  cursor: pointer;
+}
+.style-card-toggle::before {
+  content: '';
+  flex: none;
+  align-self: center;
+  width: 0;
+  height: 0;
+  border-left: 5px solid var(--editor-text-muted);
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
+  transition: transform 0.12s;
+}
+.style-card-toggle[aria-expanded='true']::before {
+  transform: rotate(90deg);
+}
+.style-card-title {
+  flex: none;
+  font-size: var(--editor-fs-sm);
+  font-weight: 600;
+}
+.style-card.off .style-card-title {
+  color: var(--editor-text-muted);
+  font-weight: 400;
+}
+.style-card-summary {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--editor-fs-xs);
+  color: var(--editor-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.style-card-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px 10px;
+  align-items: start;
+}
+.style-card > .style-card-body {
+  padding: 2px 8px 10px;
+}
+.style-card-body[hidden] {
+  display: none;
+}
+/* One line per property: its label, its control, where its value comes
+   from, and the `ƒ` toggle. An expression opens under the line at the
+   row's width and grows down; nothing beside a row moves when it does,
+   nor when a problem is shown. A row is its own container, so a narrow
+   one (a twin's column, a phone) drops its slider and keeps its field. */
+.style-panel .style-row {
+  display: grid;
+  grid-template-columns: minmax(4.5rem, 32%) minmax(0, 1fr) 8px 1.6rem;
+  grid-template-areas: 'name control source fx' 'expr expr expr expr' 'note note note note';
+  column-gap: 8px;
+  row-gap: 4px;
+  align-items: center;
+  min-width: 0;
+  container-type: inline-size;
+}
+.style-panel .style-fx {
+  grid-area: fx;
+  justify-self: end;
+}
+.style-panel .style-fx.locked {
+  cursor: default;
+}
+.style-row[data-control='number'] .style-input {
+  flex: none;
+  width: 5.5em;
+}
+.style-row .style-slider {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  accent-color: var(--editor-accent);
+}
+@container (max-width: 17rem) {
+  .style-row .style-slider {
+    display: none;
+  }
+}
+.style-panel .style-name {
+  grid-area: name;
+  flex-wrap: wrap;
+  white-space: normal;
+  min-width: 0;
+  font-size: var(--editor-fs-xs);
+  color: var(--editor-text-muted);
+}
+.style-panel .style-control {
+  grid-area: control;
+}
+.style-panel .style-expr {
+  grid-area: expr;
+}
+.style-panel .style-note {
+  grid-area: note;
+  margin: 0;
+}
+/* While its row has focus a note moves nothing (`showNote`): a new one
+   floats over the rows below, and one that cleared keeps its space. */
+.style-panel .style-row {
+  position: relative;
+}
+.style-panel .style-note.floating {
+  position: absolute;
+  top: calc(100% + 2px);
+  left: 0;
+  right: 0;
+  z-index: 3;
+  padding: 4px 8px;
+  background: var(--editor-surface);
+  border: 1px solid var(--editor-border);
+  border-radius: var(--editor-radius-sm);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.12);
+}
+.style-panel .style-note.held {
+  visibility: hidden;
+}
+/* Where a value comes from is a mark by the label, not a word: filled,
+   set here; hollow, from the plot; nothing, the default. Its words stay
+   for a screen reader and as its title. */
+.style-panel .style-source {
+  grid-area: source;
+  align-self: center;
+  box-sizing: border-box;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  font-size: 0;
+}
+.style-panel .style-source[data-source='cell'],
+.style-panel .style-source[data-source='set'] {
+  background: var(--editor-accent);
+}
+.style-panel .style-source[data-source='plot'] {
+  border: 1.5px solid var(--editor-accent);
+}
+/* Several cells that differ (D61 F6): half filled. */
+.style-panel .style-source[data-source='mixed'] {
+  border: 1.5px solid var(--editor-accent);
+  background: linear-gradient(90deg, var(--editor-accent) 50%, transparent 50%);
+}
+.style-row.mixed .style-swatch {
+  background: repeating-linear-gradient(
+    45deg,
+    var(--editor-border-strong) 0 2px,
+    var(--editor-surface) 2px 6px
+  );
+}
+.style-row.mixed .style-swatch::-webkit-color-swatch {
+  background: transparent !important;
+}
+.style-row.mixed .style-swatch::-moz-color-swatch {
+  background: transparent !important;
+}
+/* A panel over several drawing types: one section each, under its heading. */
+.style-section + .style-section {
+  margin-top: 10px;
+}
+.style-section-title {
+  margin: 0 0 4px;
+  font: 600 var(--editor-fs-sm) / 1.45 var(--editor-font-sans);
+  color: var(--editor-text);
+}
+.style-section-title[hidden] {
+  display: none;
+}
+/* A card's switch (ticket 2515): beside its header, or over a twin's column. */
+.style-card-heading {
+  display: flex;
+  align-items: center;
+}
+.style-card-toggle {
+  flex: 1;
+  min-width: 0;
+}
+.style-switch {
+  flex: none;
+  position: relative;
+  box-sizing: border-box;
+  width: 26px;
+  height: 15px;
+  margin: 0 8px 0 4px;
+  padding: 0;
+  border: 1px solid var(--editor-border);
+  border-radius: 8px;
+  background: var(--editor-border);
+  cursor: pointer;
+}
+.style-switch[hidden] {
+  display: none;
+}
+.style-switch::before {
+  content: '';
+  position: absolute;
+  top: 1px;
+  left: 1px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--editor-surface);
+  box-shadow: 0 0 0 1px var(--editor-border);
+  transition: transform 0.12s;
+}
+.style-switch[aria-checked='true'] {
+  background: var(--editor-accent);
+  border-color: var(--editor-accent);
+}
+.style-switch[aria-checked='true']::before {
+  transform: translateX(11px);
+  box-shadow: none;
+}
+.style-switch[aria-checked='mixed'] {
+  border-color: var(--editor-accent);
+  background: var(--editor-accent-soft);
+}
+.style-switch[aria-checked='mixed']::before {
+  transform: translateX(5.5px);
+}
+.style-switch:focus-visible {
+  outline: 2px solid var(--editor-accent);
+  outline-offset: 2px;
+}
+.style-twin-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.style-twin-head .style-switch {
+  margin: 0;
+}
+/* Twins (ticket 2515): groups with the same rows share a card, a column
+   each under its name, a row of the card one property of each. */
+.style-card-body.style-twins {
+  grid-template-columns: repeat(var(--twins), minmax(0, 1fr));
+}
+.style-twin-head {
+  padding-bottom: 2px;
+  border-bottom: 1px solid var(--editor-border);
+  font-size: var(--editor-fs-xs);
+  font-weight: 600;
+  color: var(--editor-text-muted);
+}
+/* A twin's column is half the card: its labels take only their words. */
+.style-panel .style-twins .style-row {
+  grid-template-columns: max-content minmax(0, 1fr) 8px 1.6rem;
+  column-gap: 6px;
+}
+/* A column is too narrow for a color's opacity field; its text takes #rrggbbaa. */
+.style-twins .style-alpha,
+.style-twins .style-alpha-unit {
+  display: none;
+}
+/* Placement (ticket 2515): the picker is a label's box, wider than tall,
+   and says the anchor itself; beside it, the offset. */
+.style-panel .style-row[data-control='anchor'] {
+  grid-template-columns: minmax(0, 1fr) 8px;
+  grid-template-areas: 'control source' 'note note';
+  align-items: start;
+}
+.style-panel .style-row[data-control='anchor'] .style-name {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.style-panel .style-anchor {
+  grid-template-columns: repeat(3, 22px);
+}
+.style-panel .style-anchor-cell {
+  width: 22px;
+}
+.style-anchor-value[hidden] {
+  display: none;
+}
+.cell-adders {
+  margin-top: 6px;
+  padding: 0 4px;
+  display: flex;
+  gap: 2px;
+}
+/* "Deleted k. Undo" (ticket 0420), under the adders until the next edit. */
+.cell-undo:has(.cell-undo-text:empty) {
+  display: none;
+}
+.cell-undo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 12px 0;
+  font-size: var(--editor-fs-sm);
+  color: var(--editor-text-muted);
+}
+.cell-button.cell-undo-button {
+  color: var(--editor-accent);
+  font-weight: 600;
+  padding: 1px 6px;
+}
+.cells-editor > .diagnostics {
+  margin: 8px 12px 0;
+}
+/* Adding is a text action, not another box. */
+.cell-button.add-cell {
+  color: var(--editor-text-muted);
+  padding: 3px 8px;
+}
+.cell-button.add-cell:hover {
+  color: var(--editor-accent);
+  background: transparent;
+  border-color: transparent;
+}
+/* The time bar under the plot (ticket 2763). Nothing in it changes size
+   as the time runs: the time has room for the most it prints. */
+.time-bar {
+  position: relative;
+  z-index: 6;
+  flex: none;
+  background: var(--editor-surface);
+  border-top: 1px solid var(--editor-border);
+}
+.time-bar.collapsed {
+  border-top: 0;
+}
+.time-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 30px;
+  padding: 0 8px;
+  font-size: var(--editor-fs-xs);
+}
+.time-row[hidden] {
+  display: none;
+}
+.time-row :is(.time-rewind, .time-play, .time-loop, .record) {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 24px;
+  padding: 0;
+  color: var(--editor-text-muted);
+  background: transparent;
+  border-color: transparent;
+}
+.time-row :is(.time-rewind, .time-play, .time-loop, .record):hover:enabled {
+  color: var(--editor-text);
+  background: var(--editor-bg-subtle);
+}
+.time-row .time-loop[aria-pressed='true'],
+.time-row .time-loop[aria-pressed='true']:hover:enabled {
+  color: var(--editor-accent);
+  border-color: var(--editor-accent);
+  background: var(--editor-accent-soft);
+}
+.time-row button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.time-now {
+  flex: none;
+  width: 8ch;
+  overflow: hidden;
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.time-track {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+.time-row :is(.time-start, .time-length) {
+  flex: none;
+  width: 4.5rem;
+  padding: 1px 4px;
+  font-size: var(--editor-fs-xs);
+  font-variant-numeric: tabular-nums;
+}
+.time-row :is(.time-track, .time-start, .time-length):disabled {
+  opacity: 0.5;
+}
+/* Its tab, on the plot's bottom edge, as the editor's is on the divider:
+   at the left, in the corner below the y axis, where no tick label is. */
+.time-collapse {
+  position: absolute;
+  left: 10px;
+  bottom: 100%;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 16px;
+  padding: 0;
+  color: var(--editor-text-muted);
+  background: var(--editor-surface);
+  border: 1px solid var(--editor-border);
+  border-bottom: 0;
+  border-radius: var(--editor-radius-sm) var(--editor-radius-sm) 0 0;
+}
+.time-collapse:hover,
+.time-collapse:focus-visible {
+  color: var(--editor-accent);
+  border-color: var(--editor-accent);
+}
+.hl-key {
+  color: var(--editor-hl-key);
+}
+.hl-string {
+  color: var(--editor-hl-string);
+}
+.hl-number {
+  color: var(--editor-hl-number);
+}
+.hl-literal {
+  color: var(--editor-hl-literal);
+}
+.hl-keyword {
+  color: var(--editor-hl-keyword);
+}
+.hl-operator {
+  color: var(--editor-hl-operator);
+}
+.hl-function {
+  color: var(--editor-hl-function);
+}
+.hl-type {
+  color: var(--editor-hl-type);
+}
+.hl-comment {
+  color: var(--editor-hl-comment);
+  font-style: italic;
+}
+.hl-punctuation {
+  color: var(--editor-hl-punctuation);
+}
+.hl-system {
+  color: var(--editor-hl-system);
+}
+
+/* The list typing a name opens in an expression field (D63 S5). */
+.at-list {
+  position: absolute;
+  z-index: 50;
+  width: min(34rem, calc(100vw - 1rem));
+  padding: 0.25rem 0;
+  background: var(--editor-surface);
+  border: 1px solid var(--editor-border);
+  border-radius: 8px;
+  box-shadow: var(--editor-shadow-hover);
+  font-size: 0.875rem;
+}
+.at-rows {
+  max-height: 17rem;
+  overflow-y: auto;
+}
+.at-group {
+  padding: 0.4rem 0.75rem 0.15rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--editor-text-muted);
+}
+.at-item {
+  display: grid;
+  grid-template-columns: 8.5rem 1fr auto;
+  gap: 0.75rem;
+  align-items: baseline;
+  padding: 0.2rem 0.75rem;
+  cursor: pointer;
+}
+.at-item.chosen {
+  background: var(--editor-accent-soft);
+}
+.at-name {
+  font-family: var(--editor-font-mono);
+  background: none;
+  padding: 0;
+}
+.at-description {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.at-value {
+  font-family: var(--editor-font-mono);
+  color: var(--editor-text-muted);
+}
+.at-detail {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
+  margin-top: 0.25rem;
+  padding: 0.45rem 0.75rem 0.2rem;
+  border-top: 1px solid var(--editor-border);
+}
+.at-call {
+  font-family: var(--editor-font-mono);
+  background: none;
+  padding: 0;
+}
+.at-detail p {
+  margin: 0.15rem 0 0;
+  color: var(--editor-text-muted);
+  line-height: 1.4;
+}
+.at-link {
+  font-size: 0.8125rem;
+}
+.at-foot {
+  margin-top: 0.25rem;
+  padding: 0.35rem 0.75rem 0.15rem;
+  border-top: 1px solid var(--editor-border);
+  font-size: 0.75rem;
+  color: var(--editor-text-muted);
+  white-space: pre;
+}

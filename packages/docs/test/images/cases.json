@@ -1,0 +1,1712 @@
+{
+  "about": "The docs’ share of the pixel suite (D23 A4, tickets 2424, 2429): the integration cases below, in the dark theme; the `light` list and `states` add cases of those. The rest of the pixel suite is the plot’s test sheets (packages/plot/test/sheets/); `npm run test:images` runs both. `fixtures` lists every fixture with the test that reads it: no fixture is drawn here. `smoke` lists the slider moves of the gallery and the guide, which `npm run test:smoke` makes with no picture. The integration cases are a fixed budget (image-cases.test.ts): a new behavior to pin is a variant in a sheet’s tile, not a case here.",
+  "defaults": {
+    "threshold": 0.02,
+    "maxDiffPixels": 20
+  },
+  "integration": {
+    "sine-wave": "The plainest plot: one adaptive curve (cpu-sample-curve, data-lines) over the axes; its light copy checks the theme.",
+    "complex-power-slider": "A complex field alone (gpu-field: domain-coloring, oklab, adaptive-lines); its light copy checks the theme.",
+    "colormaps": "Text labels and every built-in color map along curves; its light copy checks the theme of text.",
+    "normal-distribution": "A filled region over two intervals (mesh-fill) whose end reads a slider, beside one given by a condition (gpu-field, condition-region), under an adaptive curve, with points and TeX; the state moves the slider, which rebuilds the region's lattice and builds nothing on the GPU.",
+    "circular-motion": "Shapes, points and TeX that move with time and a slider (cpu-drawings, cpu-points, cpu-uniforms; shapes, outline-renderer).",
+    "lookup-table": "The one cpu-bake-1d stage, read by a scalar field (range-fit); a guide figure, as no gallery example bakes a table.",
+    "shader-cell": "A shader cell (gpu-shader, shader-renderer) under a curve drawn in front of it; a guide figure, as no gallery example draws with a shader cell. The shaders sheet moves a shader's slider uniforms.",
+    "lotka-volterra": "Trajectories, an implicit curve and a scalar field in one plot (cpu-contour, gpu-field, data-lines, scalar-field).",
+    "damped-pendulum": "A phase portrait: trajectories over a scalar field, with implicit curves; the slider moves the start.",
+    "kronig-penney": "Most stage kinds in one plot: curves, sweeps, contours, a field, points and TeX.",
+    "joukowski-airfoil": "A complex field and a scalar field together, with polygons, circles and TeX.",
+    "three-body-choreographies": "Animated trajectories, polygons and text labels; the sliders pick a choreography and nudge it."
+  },
+  "light": ["sine-wave", "complex-power-slider", "colormaps"],
+  "states": [
+    {
+      "name": "drag-k-2-5",
+      "example": "lookup-table",
+      "values": {
+        "k": 2.5
+      },
+      "steps": 2
+    },
+    {
+      "name": "drag-a-1-96",
+      "example": "normal-distribution",
+      "values": {
+        "a": 1.96
+      },
+      "steps": 2
+    },
+    {
+      "name": "drag-rates",
+      "example": "lotka-volterra",
+      "values": {
+        "alpha": 1.6,
+        "gamma": 1.2,
+        "delta": 0.5
+      },
+      "steps": 2
+    },
+    {
+      "name": "thick-and-cambered",
+      "example": "joukowski-airfoil",
+      "values": {
+        "thickness": 0.18,
+        "camber": 0.22
+      },
+      "steps": 2
+    },
+    {
+      "name": "drag-w-1-6",
+      "example": "circular-motion",
+      "values": {
+        "w": 1.6
+      },
+      "steps": 2
+    },
+    {
+      "name": "drag-start-captured",
+      "example": "damped-pendulum",
+      "values": {
+        "a": -6,
+        "b": 2.4
+      },
+      "steps": 2
+    },
+    {
+      "name": "three-body-moth-nudged",
+      "example": "three-body-choreographies",
+      "values": {
+        "n": 6,
+        "dp1": 0.01,
+        "dp2": 0.005
+      },
+      "steps": 2
+    },
+    {
+      "name": "kronig-penney-gap",
+      "example": "kronig-penney",
+      "values": {
+        "P": 8,
+        "E0": 5
+      },
+      "steps": 2
+    }
+  ],
+  "smoke": [
+    {
+      "name": "tall-stack",
+      "example": "leaning-books",
+      "values": {
+        "books": 31,
+        "reach": 1.05
+      },
+      "steps": 2
+    },
+    {
+      "name": "raise-the-load",
+      "example": "floating-ship",
+      "values": {
+        "tilt": 0.2,
+        "load": 0.95
+      },
+      "steps": 2
+    },
+    {
+      "name": "few-bounces",
+      "example": "elliptic-billiards",
+      "values": {
+        "bounces": 12
+      },
+      "steps": 2
+    },
+    {
+      "name": "fatter-lens",
+      "example": "candle-and-lens",
+      "values": {
+        "f": 1
+      },
+      "steps": 2
+    },
+    {
+      "name": "nearly-square",
+      "example": "haberdasher-puzzle",
+      "values": {
+        "swing": 2.6
+      },
+      "steps": 2
+    },
+    {
+      "name": "tilt-the-wing",
+      "example": "supersonic-wing",
+      "values": {
+        "alpha": -0.15,
+        "mach": 3,
+        "lines": 20
+      },
+      "steps": 2
+    },
+    {
+      "name": "next-stroke",
+      "example": "wankel-engine",
+      "values": {
+        "turn": 2.4
+      },
+      "steps": 2
+    },
+    {
+      "name": "longer-chain",
+      "example": "hanging-chain",
+      "values": {
+        "L": 9,
+        "arch": true
+      },
+      "steps": 2
+    },
+    {
+      "name": "lean-over",
+      "example": "pythagoras-tree",
+      "values": {
+        "lean": 0.6,
+        "levels": 11
+      },
+      "steps": 2
+    },
+    {
+      "name": "slower-than-sound",
+      "example": "sonic-boom",
+      "values": {
+        "mach": 0.7,
+        "X": 3
+      },
+      "steps": 2
+    },
+    {
+      "name": "start-lower",
+      "example": "double-pendulum",
+      "values": {
+        "first": 1,
+        "gap": 0.0001
+      },
+      "steps": 2
+    },
+    {
+      "name": "lower-the-ray",
+      "example": "rainbow-raindrop",
+      "values": {
+        "h": 0.3,
+        "second": true,
+        "h2": 0.7
+      },
+      "steps": 2
+    },
+    {
+      "name": "triangle",
+      "example": "square-wheel",
+      "values": {
+        "n": 3
+      },
+      "steps": 2
+    },
+    {
+      "name": "short-crank",
+      "example": "strandbeest-leg",
+      "values": {
+        "crank": 9
+      },
+      "steps": 2
+    },
+    {
+      "name": "few-teeth",
+      "example": "involute-gears",
+      "values": {
+        "Na": 10,
+        "tilt": 25
+      },
+      "steps": 2
+    },
+    {
+      "name": "turn-the-line",
+      "example": "region-condition",
+      "values": {
+        "m": -1.5
+      },
+      "steps": 2
+    },
+    {
+      "name": "drag-c-dendrite",
+      "example": "julia-set",
+      "values": {
+        "c": [-0.8, 0.156],
+        "N": 120
+      },
+      "steps": 2
+    },
+    {
+      "name": "wave",
+      "example": "selected-drawing",
+      "select": {
+        "cell": "wave"
+      }
+    },
+    {
+      "name": "dot",
+      "example": "selected-drawing",
+      "select": {
+        "cell": "dots",
+        "member": 1
+      }
+    },
+    {
+      "name": "drag-a-3-5",
+      "example": "first-plot-point",
+      "values": {
+        "a": 3.5
+      },
+      "steps": 2
+    },
+    {
+      "name": "drag-n-0",
+      "example": "conditional-slider",
+      "values": {
+        "n": 0
+      },
+      "steps": 2
+    },
+    {
+      "name": "drag-a-m1-5",
+      "example": "complex-heatmap",
+      "values": {
+        "a": -1.5
+      },
+      "steps": 2
+    },
+    {
+      "name": "drag-a-1-7",
+      "example": "display-expressions",
+      "values": {
+        "a": 1.7
+      },
+      "steps": 2
+    },
+    {
+      "name": "drag-a-0-3",
+      "example": "plot-level-expression",
+      "values": {
+        "a": 0.3
+      },
+      "steps": 2
+    },
+    {
+      "name": "drag-r-3",
+      "example": "field-opacity",
+      "values": {
+        "r": 3
+      },
+      "steps": 2
+    },
+    {
+      "name": "drag-a-4-5",
+      "example": "labeled-point",
+      "values": {
+        "a": 4.5
+      },
+      "steps": 2
+    },
+    {
+      "name": "drag-a-minus-0-4",
+      "example": "complex-field-default",
+      "values": {
+        "a": -0.4
+      },
+      "steps": 2
+    },
+    {
+      "name": "drag-a-0-6",
+      "example": "complex-color-slider",
+      "values": {
+        "a": 0.6
+      },
+      "steps": 2
+    },
+    {
+      "name": "drag-a-0-1",
+      "example": "display-fill-expression",
+      "values": {
+        "a": 0.1
+      },
+      "steps": 2
+    },
+    {
+      "name": "drag-a-1-4",
+      "example": "per-sample-display",
+      "values": {
+        "a": 1.4
+      },
+      "steps": 2
+    },
+    {
+      "name": "drag-a-m2",
+      "example": "point-tracer",
+      "values": {
+        "a": -2
+      },
+      "steps": 2
+    },
+    {
+      "name": "drag-t-5-5",
+      "example": "animate-scrub",
+      "values": {
+        "T": 5.5
+      },
+      "steps": 2
+    },
+    {
+      "name": "drag-k-2-5",
+      "example": "swapped-axes",
+      "values": {
+        "k": 2.5
+      },
+      "steps": 2
+    },
+    {
+      "name": "hide-show-0",
+      "example": "omit-slider",
+      "values": {
+        "show": 0
+      },
+      "steps": 1
+    },
+    {
+      "name": "drag-a-0-3",
+      "example": "omit-slider",
+      "values": {
+        "a": 0.3
+      },
+      "steps": 10
+    },
+    {
+      "name": "drag-n-4",
+      "example": "visible-condition",
+      "values": {
+        "n": 4
+      },
+      "steps": 2
+    },
+    {
+      "name": "drag-r-1-5",
+      "example": "points-line-polygon",
+      "values": {
+        "n": 9
+      },
+      "steps": 2
+    },
+    {
+      "name": "drag-a-m1-5",
+      "example": "slider-arrow",
+      "values": {
+        "a": -1.5
+      },
+      "steps": 2
+    },
+    {
+      "name": "drag-c-0",
+      "example": "trajectory-heads",
+      "values": {
+        "c": 0
+      },
+      "steps": 2
+    },
+    {
+      "name": "drag-a-m0-5",
+      "example": "hidden-cells",
+      "values": {
+        "a": -0.5
+      },
+      "steps": 2
+    },
+    {
+      "name": "drag-r-2",
+      "example": "omit-field",
+      "values": {
+        "r": 2
+      },
+      "steps": 2
+    },
+    {
+      "name": "drag-a-1-6",
+      "example": "omit-polygon",
+      "values": {
+        "a": 1.6
+      },
+      "steps": 2
+    },
+    {
+      "name": "drag-a-1-6",
+      "example": "polygon-distance",
+      "values": {
+        "a": 1.6
+      },
+      "steps": 2
+    },
+    {
+      "name": "drag-a-2",
+      "example": "per-point-display",
+      "values": {
+        "a": 2
+      },
+      "steps": 2
+    },
+    {
+      "name": "drag-a-3-6",
+      "example": "interpolated-labels",
+      "values": {
+        "a": 3.6
+      },
+      "steps": 2
+    },
+    {
+      "name": "drag-a-m0-3",
+      "example": "conformal-grid-one-pass",
+      "values": {
+        "a": -0.3
+      },
+      "steps": 2
+    },
+    {
+      "name": "drag-s-40",
+      "example": "complex-grid-style",
+      "values": {
+        "s": 40
+      },
+      "steps": 2
+    },
+    {
+      "name": "drag-n-1",
+      "example": "complex-grid-style",
+      "values": {
+        "n": 1
+      },
+      "steps": 2
+    },
+    {
+      "name": "drag-n-8",
+      "example": "complex-grid-style",
+      "values": {
+        "n": 8
+      },
+      "steps": 2
+    },
+    {
+      "name": "drag-theta-2-5",
+      "example": "witch-of-agnesi",
+      "values": {
+        "theta": 2.5
+      },
+      "steps": 2
+    },
+    {
+      "name": "drag-a-m0-4",
+      "example": "field-contour-levels",
+      "values": {
+        "a": -0.4
+      },
+      "steps": 2
+    },
+    {
+      "name": "drag-h-0",
+      "example": "field-contour-step",
+      "values": {
+        "h": 0
+      },
+      "steps": 2
+    },
+    {
+      "name": "drag-a-m2",
+      "example": "complex-fitted-modulus",
+      "values": {
+        "a": -2
+      },
+      "steps": 2
+    },
+    {
+      "name": "drag-o-0",
+      "example": "field-contour-style",
+      "values": {
+        "o": 0
+      },
+      "steps": 2
+    },
+    {
+      "name": "drag-s-0",
+      "example": "complex-part-shaded",
+      "values": {
+        "s": 0
+      },
+      "steps": 2
+    },
+    {
+      "name": "drag-s-3",
+      "example": "complex-part-shaded",
+      "values": {
+        "s": 3
+      },
+      "steps": 2
+    },
+    {
+      "name": "drag-k-1",
+      "example": "complex-part-shaded",
+      "values": {
+        "k": 1
+      },
+      "steps": 2
+    },
+    {
+      "name": "drag-rtab",
+      "example": "draggable-computed-points",
+      "values": {
+        "r": 2.2,
+        "t": 2.6,
+        "a": 0.6,
+        "b": 0.5
+      },
+      "steps": 2
+    },
+    {
+      "name": "drag-a-m1",
+      "example": "line-dashes",
+      "values": {
+        "a": -1
+      },
+      "steps": 2
+    },
+    {
+      "name": "drag-c-0",
+      "example": "damped-pendulum",
+      "values": {
+        "c": 0
+      },
+      "steps": 2
+    },
+    {
+      "name": "drag-n-1",
+      "example": "fourier-gibbs",
+      "values": {
+        "N": 1
+      },
+      "steps": 2
+    },
+    {
+      "name": "drag-n-1",
+      "example": "taylor-radius",
+      "values": {
+        "n": 1
+      },
+      "steps": 2
+    },
+    {
+      "name": "drag-n-15",
+      "example": "taylor-radius",
+      "values": {
+        "n": 15
+      },
+      "steps": 10
+    },
+    {
+      "name": "drag-a-wire-out",
+      "example": "solenoid-field-lines",
+      "values": {
+        "Out": [
+          [-1.35, 0.6],
+          [-1.05, 0.6],
+          [-0.75, 0.6],
+          [-0.45, 0.6],
+          [-0.15, 1.4],
+          [0.15, 0.6],
+          [0.45, 0.6],
+          [0.75, 0.6],
+          [1.05, 0.6],
+          [1.35, 0.6]
+        ]
+      },
+      "steps": 2
+    },
+    {
+      "name": "drag-m-5",
+      "example": "cardioid-caustic",
+      "values": {
+        "m": 5
+      },
+      "steps": 2
+    },
+    {
+      "name": "drag-a-1-4",
+      "example": "newton-fractal",
+      "values": {
+        "a": 1.4
+      },
+      "steps": 2
+    },
+    {
+      "name": "drag-k-3",
+      "example": "newton-fractal",
+      "values": {
+        "K": 3
+      },
+      "steps": 2
+    },
+    {
+      "name": "drag-l-8",
+      "example": "cornu-spiral",
+      "values": {
+        "L": 8
+      },
+      "steps": 2
+    },
+    {
+      "name": "drag-n-7-d-3",
+      "example": "rose-curves",
+      "values": {
+        "n": 7,
+        "d": 3
+      },
+      "steps": 2
+    },
+    {
+      "name": "drag-s-2-5",
+      "example": "wave-interference",
+      "values": {
+        "s": 2.5
+      },
+      "steps": 2
+    },
+    {
+      "name": "drag-alpha-m0-1",
+      "example": "joukowski-airfoil",
+      "values": {
+        "alpha": -0.1
+      },
+      "steps": 2
+    },
+    {
+      "name": "drag-r-0-75",
+      "example": "spirograph",
+      "values": {
+        "r": 0.75,
+        "d": 0.75
+      },
+      "steps": 2
+    },
+    {
+      "name": "drag-n-5",
+      "example": "standing-waves",
+      "values": {
+        "n": 5
+      },
+      "steps": 2
+    },
+    {
+      "name": "drag-a-0-5",
+      "example": "tautochrone",
+      "values": {
+        "A": 0.5
+      },
+      "steps": 2
+    },
+    {
+      "name": "rays",
+      "example": "pearcey-integral",
+      "values": {
+        "rays": 0.5
+      },
+      "steps": 2
+    },
+    {
+      "name": "real-line",
+      "example": "pearcey-integral",
+      "values": {
+        "r": 0
+      },
+      "steps": 2
+    },
+    {
+      "name": "drag-g-m1-5",
+      "example": "swallowtail",
+      "values": {
+        "g": -1.5
+      },
+      "steps": 2
+    },
+    {
+      "name": "near-field",
+      "example": "slit-diffraction",
+      "values": {
+        "a": -2.5,
+        "b": 2.5,
+        "d": 3
+      },
+      "steps": 2
+    },
+    {
+      "name": "tight-waist",
+      "example": "gaussian-beam",
+      "values": {
+        "w0": 0.6,
+        "lambda": 1.6
+      },
+      "steps": 2
+    },
+    {
+      "name": "double-knot",
+      "example": "nurbs-curve",
+      "values": {
+        "k2": 2.5,
+        "w3": 2
+      },
+      "steps": 2
+    },
+    {
+      "name": "level-1",
+      "example": "oscillator-wkb",
+      "values": {
+        "n": 1
+      },
+      "steps": 2
+    },
+    {
+      "name": "drag-a-1-2",
+      "example": "kelvin-wake",
+      "values": {
+        "a": 1.2
+      },
+      "steps": 2
+    },
+    {
+      "name": "drag-n-2-m-7",
+      "example": "chladni-figures",
+      "values": {
+        "n": 2,
+        "m": 7
+      },
+      "steps": 2
+    },
+    {
+      "name": "drag-dk-0-8",
+      "example": "beats",
+      "values": {
+        "dk": 0.8
+      },
+      "steps": 2
+    },
+    {
+      "name": "drag-ecc-1-6",
+      "example": "conic-sections",
+      "values": {
+        "ecc": 1.6
+      },
+      "steps": 2
+    },
+    {
+      "name": "drag-p-parabola",
+      "example": "conic-sections",
+      "values": {
+        "ecc": 1,
+        "theta": -0.9
+      },
+      "steps": 2
+    },
+    {
+      "name": "drag-p-to-the-lemniscate",
+      "example": "cassini-ovals",
+      "values": {
+        "P": [0.866, 0.5]
+      },
+      "steps": 2
+    },
+    {
+      "name": "drag-p-near-a-focus",
+      "example": "cassini-ovals",
+      "values": {
+        "P": [0.8, 0.25]
+      },
+      "steps": 2
+    },
+    {
+      "name": "drag-v-6",
+      "example": "projectile-envelope",
+      "values": {
+        "v": 6
+      },
+      "steps": 2
+    },
+    {
+      "name": "drag-ab-close",
+      "example": "mobius-transformation",
+      "values": {
+        "A": [0.6, -0.3],
+        "B": [-0.3, 0.3]
+      },
+      "steps": 2
+    },
+    {
+      "name": "drag-a-1-3",
+      "example": "grid-color-by-parameter",
+      "values": {
+        "a": 1.3
+      },
+      "steps": 2
+    },
+    {
+      "name": "drag-p-0-5",
+      "example": "complex-power-slider",
+      "values": {
+        "p": 0.5
+      },
+      "steps": 2
+    },
+    {
+      "name": "drag-d-1-22",
+      "example": "airy-disc",
+      "values": {
+        "d": 1.22
+      },
+      "steps": 2
+    },
+    {
+      "name": "drag-n-3",
+      "example": "corner-flow",
+      "values": {
+        "n": 3
+      },
+      "steps": 2
+    },
+    {
+      "name": "drag-n-1-2",
+      "example": "corner-flow",
+      "values": {
+        "n": 1.2
+      },
+      "steps": 2
+    },
+    {
+      "name": "drag-n-100",
+      "example": "fourier-gibbs",
+      "values": {
+        "N": 100
+      },
+      "steps": 10
+    },
+    {
+      "name": "drag-r-1-7",
+      "example": "polygon-with-a-hole",
+      "values": {
+        "r": 1.7
+      },
+      "steps": 2
+    },
+    {
+      "name": "drag-b-6-28",
+      "example": "region-between",
+      "values": {
+        "b": 6.28
+      },
+      "steps": 2
+    },
+    {
+      "name": "drag-ab",
+      "example": "complex-point-square",
+      "values": {
+        "w": [-0.6, 1.3]
+      },
+      "steps": 2
+    },
+    {
+      "name": "drag-lambda-0-9",
+      "example": "knife-edge-diffraction",
+      "values": {
+        "lambda": 0.9,
+        "d": 3
+      },
+      "steps": 2
+    },
+    {
+      "name": "drag-d-2",
+      "example": "knife-edge-diffraction",
+      "values": {
+        "d": 2
+      },
+      "steps": 2
+    },
+    {
+      "name": "drag-n-6",
+      "example": "quantum-bouncer",
+      "values": {
+        "n": 6
+      },
+      "steps": 5
+    },
+    {
+      "name": "drag-b-3",
+      "example": "beta-poles-and-zeros",
+      "values": {
+        "b": 3
+      },
+      "steps": 2
+    },
+    {
+      "name": "drag-m-0-9",
+      "example": "jacobi-lattice",
+      "values": {
+        "m": 0.9
+      },
+      "steps": 2
+    },
+    {
+      "name": "drag-p-8",
+      "example": "cnoidal-wave",
+      "values": {
+        "p": 8
+      },
+      "steps": 2
+    },
+    {
+      "name": "drag-eps-0-005",
+      "example": "lambert-w-settling-time",
+      "values": {
+        "eps": 0.005
+      },
+      "steps": 2
+    },
+    {
+      "name": "drag-m-n",
+      "example": "bessel-drum",
+      "values": {
+        "m": 4,
+        "n": 3
+      },
+      "steps": 2
+    },
+    {
+      "name": "drag-m-k",
+      "example": "rotating-source",
+      "values": {
+        "m": 6,
+        "k": 2.5
+      },
+      "steps": 2
+    },
+    {
+      "name": "drag-l",
+      "example": "partial-waves",
+      "values": {
+        "L": 12
+      },
+      "steps": 3
+    },
+    {
+      "name": "drag-n-120",
+      "example": "escape-time-count",
+      "values": {
+        "N": 120
+      },
+      "steps": 2
+    },
+    {
+      "name": "drag-a-0-15",
+      "example": "orbit-spiral",
+      "values": {
+        "a": 0.15,
+        "n": 80
+      },
+      "steps": 2
+    },
+    {
+      "name": "drag-w-0-9",
+      "example": "forced-oscillator",
+      "values": {
+        "w": 0.9
+      },
+      "steps": 2
+    },
+    {
+      "name": "drag-r-0-1",
+      "example": "lotka-volterra",
+      "values": {
+        "r": 0.1
+      },
+      "steps": 2
+    },
+    {
+      "name": "drag-a-0",
+      "example": "voigt-line-shape",
+      "values": {
+        "a": 0
+      },
+      "steps": 2
+    },
+    {
+      "name": "ticked",
+      "example": "checkbox-switch",
+      "values": {
+        "rectify": true
+      },
+      "steps": 1
+    },
+    {
+      "name": "drag-ka-hard",
+      "example": "cylinder-scattering",
+      "values": {
+        "ka": 5,
+        "hard": true
+      },
+      "steps": 3
+    },
+    {
+      "name": "drag-a-2",
+      "example": "curve-color-centered",
+      "values": {
+        "a": 2
+      },
+      "steps": 2
+    },
+    {
+      "name": "drag-a-0-5",
+      "example": "set-color-drawings",
+      "values": {
+        "a": 0.5
+      },
+      "steps": 2
+    },
+    {
+      "name": "near-equilateral",
+      "example": "marden-theorem",
+      "values": {
+        "a": [-1.5, -0.9],
+        "b": [1.5, -0.9],
+        "c": [0, 1.7]
+      },
+      "steps": 2
+    },
+    {
+      "name": "fuss-quadrilateral",
+      "example": "poncelet-porism",
+      "values": {
+        "n": 4,
+        "d": 0.8,
+        "r": 1.102974
+      },
+      "steps": 2
+    },
+    {
+      "name": "drag-n-20",
+      "example": "poncelet-porism",
+      "values": {
+        "n": 20,
+        "d": 0.6
+      },
+      "steps": 2
+    },
+    {
+      "name": "drag-n-12",
+      "example": "steiner-chain",
+      "values": {
+        "n": 12,
+        "w_r": 0.5408,
+        "w_t": 2.5536
+      },
+      "steps": 2
+    },
+    {
+      "name": "pole-frame",
+      "example": "pole-in-barn",
+      "values": {
+        "f": 1
+      },
+      "steps": 2
+    },
+    {
+      "name": "drag-n-q",
+      "example": "whispering-gallery",
+      "values": {
+        "n": 8,
+        "q": 3
+      },
+      "steps": 2
+    },
+    {
+      "name": "long-wave",
+      "example": "fold-caustic",
+      "values": {
+        "lambda": 1,
+        "px": 1.5,
+        "py": -3
+      },
+      "steps": 2
+    },
+    {
+      "name": "rigid-from-below",
+      "example": "half-plane-diffraction",
+      "values": {
+        "alpha": 4,
+        "hard": true
+      },
+      "steps": 2
+    },
+    {
+      "name": "microscope",
+      "example": "quantum-corral",
+      "values": {
+        "tip": 1
+      },
+      "steps": 2
+    },
+    {
+      "name": "lagrange-points-jupiter-mass",
+      "example": "lagrange-points",
+      "values": {
+        "mu": 0.001
+      },
+      "steps": 2
+    },
+    {
+      "name": "gravitational-lensing-ring",
+      "example": "gravitational-lensing",
+      "values": {
+        "q": 0,
+        "source": [-0.55, 0.05]
+      },
+      "steps": 2
+    },
+    {
+      "name": "smith-chart-quarter-wave",
+      "example": "smith-chart",
+      "values": {
+        "rL": 2,
+        "xL": -1.5,
+        "l": 0.25
+      },
+      "steps": 2
+    },
+    {
+      "name": "fourier-epicycles-24",
+      "example": "fourier-epicycles",
+      "values": {
+        "N": 24
+      },
+      "steps": 2
+    },
+    {
+      "name": "de-casteljau-quintic",
+      "example": "de-casteljau",
+      "values": {
+        "n": 5,
+        "s": 0.7
+      },
+      "steps": 2
+    },
+    {
+      "name": "nine-point-circle-obtuse",
+      "example": "nine-point-circle",
+      "values": {
+        "C": [-1, 0.5]
+      },
+      "steps": 2
+    },
+    {
+      "name": "van-der-pol-relaxation",
+      "example": "van-der-pol",
+      "values": {
+        "mu": 5
+      },
+      "steps": 2
+    },
+    {
+      "name": "argument-principle-pole-only",
+      "example": "argument-principle",
+      "values": {
+        "o": [-0.2, -1.6],
+        "R": 0.5
+      },
+      "steps": 2
+    },
+    {
+      "name": "runge-n19",
+      "example": "runge-phenomenon",
+      "values": {
+        "n": 19
+      },
+      "steps": 2
+    },
+    {
+      "name": "irwin-hall-12",
+      "example": "irwin-hall",
+      "values": {
+        "n": 12,
+        "c": 3
+      },
+      "steps": 2
+    },
+    {
+      "name": "logistic-period3",
+      "example": "logistic-cobweb",
+      "values": {
+        "r": 3.83
+      },
+      "steps": 2
+    },
+    {
+      "name": "lorenz-attractor-settled",
+      "example": "lorenz-attractor",
+      "values": {
+        "rho": 22,
+        "T": 50
+      },
+      "steps": 2
+    },
+    {
+      "name": "pursuit-curves-hexagon",
+      "example": "pursuit-curves",
+      "values": {
+        "n": 6,
+        "T": 1.2
+      },
+      "steps": 2
+    },
+    {
+      "name": "steepest-descent-wide-ring",
+      "example": "steepest-descent",
+      "values": {
+        "rr": 0.3
+      },
+      "steps": 2
+    },
+    {
+      "name": "poincare-disk-diameter",
+      "example": "poincare-disk",
+      "values": {
+        "a_r": 0.671,
+        "a_t": -2.678,
+        "b_r": 0.559,
+        "b_t": 0.464
+      },
+      "steps": 2
+    },
+    {
+      "name": "loop-around-all-branch-points",
+      "example": "quintic-monodromy",
+      "values": {
+        "h": [2.79, 0.05],
+        "rho": 0.72
+      },
+      "steps": 2
+    },
+    {
+      "name": "a-zero-onto-a-pole",
+      "example": "aaa-zeros-and-poles",
+      "values": {
+        "c": [1, 0]
+      },
+      "steps": 3
+    },
+    {
+      "name": "past-the-flutter-speed",
+      "example": "wing-flutter",
+      "values": {
+        "V": 2.2,
+        "zeta": 0
+      },
+      "steps": 2
+    },
+    {
+      "name": "below-the-bed-cutoff",
+      "example": "beam-guided-waves",
+      "values": {
+        "W": 0.12,
+        "bed": 0.09
+      },
+      "steps": 2
+    },
+    {
+      "name": "blaschke-zero-outside",
+      "example": "blaschke-product",
+      "values": {
+        "Z": [
+          [1.1, 0.2],
+          [-0.5, 0.45],
+          [-0.1, -0.6]
+        ]
+      },
+      "steps": 2
+    },
+    {
+      "name": "snell-fermat-critical",
+      "example": "snell-fermat",
+      "values": {
+        "v2": 1.6
+      },
+      "steps": 2
+    },
+    {
+      "name": "sliding-ladder-steep",
+      "example": "sliding-ladder",
+      "values": {
+        "theta": 1.266,
+        "f": 0.7
+      },
+      "steps": 2
+    },
+    {
+      "name": "no-spin",
+      "example": "kerr-photon-orbits",
+      "values": {
+        "a": 0,
+        "b": 7
+      },
+      "steps": 2
+    },
+    {
+      "name": "no-spin-below",
+      "example": "kerr-photon-orbits",
+      "values": {
+        "a": 0,
+        "b": -7
+      },
+      "steps": 2
+    },
+    {
+      "name": "retrograde",
+      "example": "kerr-photon-orbits",
+      "values": {
+        "b": 7.5
+      },
+      "steps": 2
+    },
+    {
+      "name": "spin-zero",
+      "example": "kerr-orbit-radii",
+      "values": {
+        "spin": 0
+      },
+      "steps": 2
+    },
+    {
+      "name": "spin-extremal",
+      "example": "kerr-orbit-radii",
+      "values": {
+        "spin": 1
+      },
+      "steps": 2
+    },
+    {
+      "name": "period-4",
+      "example": "duffing-poincare-section",
+      "values": {
+        "g": 0.29
+      },
+      "steps": 2
+    },
+    {
+      "name": "ten-and-ten",
+      "example": "gravitational-wave-chirp",
+      "values": {
+        "m1": 10,
+        "m2": 10
+      },
+      "steps": 2
+    },
+    {
+      "name": "near-merger",
+      "example": "graphene-dirac-cones",
+      "values": {
+        "t3": 1.9
+      },
+      "steps": 2
+    },
+    {
+      "name": "eightfold-phason",
+      "example": "quasicrystal-interference",
+      "values": {
+        "n": 8,
+        "ph1": 1.5,
+        "ph2": 0.8
+      },
+      "steps": 2
+    },
+    {
+      "name": "centered",
+      "example": "crystal-diffraction",
+      "values": {
+        "xB": 0.5,
+        "yB": 0.5
+      },
+      "steps": 2
+    },
+    {
+      "name": "propagated",
+      "example": "optical-vortex-beams",
+      "values": {
+        "z": 1.5,
+        "l": 4
+      },
+      "steps": 2
+    },
+    {
+      "name": "odd-decohering",
+      "example": "wigner-cat-state",
+      "values": {
+        "theta": 3.1416,
+        "D": 0.5
+      },
+      "steps": 2
+    },
+    {
+      "name": "exchange",
+      "example": "kdv-two-soliton",
+      "values": {
+        "k1": 1.2,
+        "k2": 0.9
+      },
+      "steps": 2
+    },
+    {
+      "name": "cold",
+      "example": "lee-yang-zeros",
+      "values": {
+        "N": 40,
+        "K": 1.2
+      },
+      "steps": 2
+    },
+    {
+      "name": "deep",
+      "example": "modular-forms",
+      "values": {
+        "tx": -0.18,
+        "ty": 0.22
+      },
+      "steps": 2
+    },
+    {
+      "name": "stable",
+      "example": "karman-vortex-street",
+      "values": {
+        "h1": 0.1403,
+        "h2": -0.1403,
+        "s": 0.5
+      },
+      "steps": 2
+    },
+    {
+      "name": "grazing",
+      "example": "exoplanet-transit",
+      "values": {
+        "b": 1.05,
+        "p": 0.2
+      },
+      "steps": 2
+    },
+    {
+      "name": "two-components",
+      "example": "elliptic-curve-addition",
+      "values": {
+        "P": [-1, 1],
+        "Q": [2, 2],
+        "n": 8
+      },
+      "steps": 2
+    },
+    {
+      "name": "loop",
+      "example": "persistent-homology",
+      "values": {
+        "r": 1
+      },
+      "steps": 2
+    },
+    {
+      "name": "few",
+      "example": "quasirandom-sequences",
+      "values": {
+        "N": 50
+      },
+      "steps": 2
+    },
+    {
+      "name": "many",
+      "example": "quasirandom-sequences",
+      "values": {
+        "N": 1500
+      },
+      "steps": 2
+    },
+    {
+      "name": "fit-17-kt",
+      "example": "trinity-blast-wave",
+      "values": {
+        "E": 17.3,
+        "t": 53
+      },
+      "steps": 2
+    },
+    {
+      "name": "dedispersed",
+      "example": "fast-radio-burst",
+      "values": {
+        "trial": 375
+      },
+      "steps": 2
+    },
+    {
+      "name": "rosette",
+      "example": "s2-galactic-center",
+      "values": {
+        "boost": 50,
+        "T": 2018.73
+      },
+      "steps": 2
+    },
+    {
+      "name": "faster-core",
+      "example": "seismic-shadow-zone",
+      "values": {
+        "vc": 11
+      },
+      "steps": 2
+    },
+    {
+      "name": "loss-cone",
+      "example": "radiation-belts",
+      "values": {
+        "alpha": 5
+      },
+      "steps": 2
+    },
+    {
+      "name": "deep-channel-from-the-surface",
+      "example": "sofar-channel",
+      "values": {
+        "depth": 0.1
+      },
+      "steps": 2
+    },
+    {
+      "name": "a-thousand-rays",
+      "example": "sofar-channel",
+      "values": {
+        "N": 1000
+      },
+      "steps": 2
+    },
+    {
+      "name": "spread-charge",
+      "example": "rutherford-scattering",
+      "values": {
+        "R": 60
+      },
+      "steps": 2
+    },
+    {
+      "name": "annular",
+      "example": "solar-eclipse",
+      "values": {
+        "distance": 406700
+      },
+      "steps": 2
+    },
+    {
+      "name": "pass-ahead",
+      "example": "gravity-assist",
+      "values": {
+        "aim": -12
+      },
+      "steps": 2
+    },
+    {
+      "name": "five-four",
+      "example": "hyperbolic-tiling",
+      "values": {
+        "p": 5,
+        "q": 4
+      },
+      "steps": 2
+    },
+    {
+      "name": "chaos",
+      "example": "standard-map",
+      "values": {
+        "K": 1.2
+      },
+      "steps": 2
+    },
+    {
+      "name": "young-head",
+      "example": "sunflower",
+      "values": {
+        "N": 300
+      },
+      "steps": 2
+    },
+    {
+      "name": "denominators-to-30",
+      "example": "ford-circles",
+      "values": {
+        "N": 30
+      },
+      "steps": 2
+    },
+    {
+      "name": "drag-n-12",
+      "example": "repeated-cosine",
+      "values": {
+        "n": 12
+      },
+      "steps": 2
+    },
+    {
+      "name": "drag-h-5",
+      "example": "line-corners",
+      "values": {
+        "h": 5
+      },
+      "steps": 2
+    },
+    {
+      "name": "drag-zero-three-octaves",
+      "example": "domain-coloring-by-hand",
+      "values": {
+        "A": [0.6, 0.5],
+        "N": 3
+      },
+      "steps": 2
+    },
+    {
+      "name": "sun-high-plastic",
+      "example": "ray-traced-sphere",
+      "values": {
+        "az": 1.2,
+        "el": 0.6,
+        "gloss": 0.2
+      },
+      "steps": 2
+    }
+  ],
+  "fixtures": {
+    "list-type-errors": "Its picture is an ordinary plot; it is here for its diagnostics, which the docs test checks headless (ticket 1384).",
+    "drawing-type-errors": "Its picture is an ordinary plot; it is here for its diagnostics, which the docs test checks headless (ticket 1384).",
+    "comprehension-clause-errors": "Its picture is an ordinary plot; it is here for its diagnostics, which the docs test checks headless (ticket 1384).",
+    "flow-type-errors": "Its picture is an ordinary plot; it is here for its diagnostics, which the docs test checks headless (ticket 1384).",
+    "pick-drawings": "Its picture is ordinary drawings; it is here for `npm run test:pick`, which picks it at known points (ticket 2312).",
+    "pick-fields": "Its picture is ordinary fields; it is here for `npm run test:pick`, which picks it at known points (ticket 2312). The shaders sheet draws it (ticket 2428).",
+    "implicit-slider": "Kept as a perf scenario (perf-scenarios.json); its picture is in the contours test sheet (ticket 2427).",
+    "stepped-sum-slider": "Kept as a perf scenario (perf-scenarios.json); its picture is in the complex test sheet (ticket 2427).",
+    "complex-field-slider": "Kept for the headless equivalence tests (recorded/), which pack its slider uniforms; its picture is in the complex test sheet (ticket 2427).",
+    "complex-field-negative-slider": "Kept for the headless equivalence tests (recorded/), which pack its slider uniforms; its picture is in the complex test sheet (ticket 2427).",
+    "integer-power-slider": "Kept for the headless equivalence tests (recorded/), which pack its slider uniforms; its picture is in the complex test sheet (ticket 2427).",
+    "conditional-type-errors": "Its picture is an ordinary plot; it is here for its diagnostics, which the docs test checks headless (ticket 1384). Its square-wave curve is in the lines test sheet (ticket 2429).",
+    "definitions-across-cells": "Kept for the headless equivalence tests (recorded/) and the editor layout check when its page left (ticket 2740).",
+    "function-definition": "Kept for the headless equivalence tests (recorded/) and the editor layout check when its page left (ticket 2740).",
+    "notes": "Kept for the headless equivalence tests (recorded/) when its page left (ticket 2740).",
+    "poles": "Kept for the headless equivalence tests (recorded/) when its page left (ticket 2740).",
+    "step-function": "Kept for the headless equivalence tests (recorded/) when its page left (ticket 2740).",
+    "folder-of-labels": "Kept for the editor layout check (`npm run test:editor-layout`) when its page left (ticket 2740)."
+  }
+}

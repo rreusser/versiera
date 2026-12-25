@@ -1,0 +1,73 @@
+{
+  "skip": false,
+  "input": "true && false || true",
+  "tokens": [
+    {
+      "type": "Boolean",
+      "value": "true",
+      "range": [0, 4]
+    },
+    {
+      "type": "Punctuator",
+      "value": "&&",
+      "range": [5, 7]
+    },
+    {
+      "type": "Boolean",
+      "value": "false",
+      "range": [8, 13]
+    },
+    {
+      "type": "Punctuator",
+      "value": "||",
+      "range": [14, 16]
+    },
+    {
+      "type": "Boolean",
+      "value": "true",
+      "range": [17, 21]
+    }
+  ],
+  "ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "LogicalOr",
+      "terms": [
+        {
+          "type": "LogicalAnd",
+          "terms": [
+            {
+              "type": "Value",
+              "value": {
+                "value": true
+              }
+            },
+            {
+              "type": "Value",
+              "value": {
+                "value": false
+              }
+            }
+          ]
+        },
+        {
+          "type": "Value",
+          "value": {
+            "value": true
+          }
+        }
+      ]
+    }
+  },
+  "output": "true && false || true",
+  "simplified_ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "Value",
+      "value": {
+        "value": true
+      }
+    }
+  },
+  "simplified_output": "true"
+}

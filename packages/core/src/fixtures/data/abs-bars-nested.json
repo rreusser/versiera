@@ -1,0 +1,128 @@
+{
+  "skip": false,
+  "input": "|x - |y||",
+  "tokens": [
+    {
+      "type": "Punctuator",
+      "value": "|",
+      "range": [0, 1]
+    },
+    {
+      "type": "Identifier",
+      "value": "x",
+      "range": [1, 2]
+    },
+    {
+      "type": "Punctuator",
+      "value": "-",
+      "range": [3, 4]
+    },
+    {
+      "type": "Punctuator",
+      "value": "|",
+      "range": [5, 6]
+    },
+    {
+      "type": "Identifier",
+      "value": "y",
+      "range": [6, 7]
+    },
+    {
+      "type": "Punctuator",
+      "value": "||",
+      "range": [7, 9]
+    }
+  ],
+  "ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "CallExpression",
+      "callee": {
+        "type": "Identifier",
+        "name": "abs"
+      },
+      "args": [
+        {
+          "type": "Sum",
+          "terms": [
+            {
+              "type": "Identifier",
+              "name": "x"
+            },
+            {
+              "type": "Product",
+              "factors": [
+                {
+                  "type": "Value",
+                  "value": {
+                    "value": -1
+                  }
+                },
+                {
+                  "type": "CallExpression",
+                  "callee": {
+                    "type": "Identifier",
+                    "name": "abs"
+                  },
+                  "args": [
+                    {
+                      "type": "Identifier",
+                      "name": "y"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "output": "abs(x - abs(y))",
+  "simplified_ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "CallExpression",
+      "callee": {
+        "type": "Identifier",
+        "name": "abs"
+      },
+      "args": [
+        {
+          "type": "Sum",
+          "terms": [
+            {
+              "type": "Identifier",
+              "name": "x"
+            },
+            {
+              "type": "Product",
+              "factors": [
+                {
+                  "type": "Value",
+                  "value": {
+                    "value": -1
+                  }
+                },
+                {
+                  "type": "CallExpression",
+                  "callee": {
+                    "type": "Identifier",
+                    "name": "abs"
+                  },
+                  "args": [
+                    {
+                      "type": "Identifier",
+                      "name": "y"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "simplified_output": "abs(x - abs(y))"
+}

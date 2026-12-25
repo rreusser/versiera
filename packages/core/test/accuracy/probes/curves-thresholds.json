@@ -1,0 +1,849 @@
+[
+ {
+  "name": "alias-k020",
+  "definition": {
+   "cells": [
+    {
+     "value": "y = sin(20*x)",
+     "display": {
+      "line-color": "#ff0000"
+     }
+    }
+   ]
+  },
+  "ref": {
+   "kind": "explicit",
+   "f": "x => Math.sin(20*x)"
+  },
+  "views": [
+   {
+    "name": "w",
+    "x-range": [
+     -10,
+     10
+    ],
+    "y-range": [
+     -7.5,
+     7.5
+    ]
+   }
+  ]
+ },
+ {
+  "name": "alias-k050",
+  "definition": {
+   "cells": [
+    {
+     "value": "y = sin(50*x)",
+     "display": {
+      "line-color": "#ff0000"
+     }
+    }
+   ]
+  },
+  "ref": {
+   "kind": "explicit",
+   "f": "x => Math.sin(50*x)"
+  },
+  "views": [
+   {
+    "name": "w",
+    "x-range": [
+     -10,
+     10
+    ],
+    "y-range": [
+     -7.5,
+     7.5
+    ]
+   }
+  ]
+ },
+ {
+  "name": "alias-k100",
+  "definition": {
+   "cells": [
+    {
+     "value": "y = sin(100*x)",
+     "display": {
+      "line-color": "#ff0000"
+     }
+    }
+   ]
+  },
+  "ref": {
+   "kind": "explicit",
+   "f": "x => Math.sin(100*x)"
+  },
+  "views": [
+   {
+    "name": "w",
+    "x-range": [
+     -10,
+     10
+    ],
+    "y-range": [
+     -7.5,
+     7.5
+    ]
+   }
+  ]
+ },
+ {
+  "name": "alias-k150",
+  "definition": {
+   "cells": [
+    {
+     "value": "y = sin(150*x)",
+     "display": {
+      "line-color": "#ff0000"
+     }
+    }
+   ]
+  },
+  "ref": {
+   "kind": "explicit",
+   "f": "x => Math.sin(150*x)"
+  },
+  "views": [
+   {
+    "name": "w",
+    "x-range": [
+     -10,
+     10
+    ],
+    "y-range": [
+     -7.5,
+     7.5
+    ]
+   }
+  ]
+ },
+ {
+  "name": "alias-k200",
+  "definition": {
+   "cells": [
+    {
+     "value": "y = sin(200*x)",
+     "display": {
+      "line-color": "#ff0000"
+     }
+    }
+   ]
+  },
+  "ref": {
+   "kind": "explicit",
+   "f": "x => Math.sin(200*x)"
+  },
+  "views": [
+   {
+    "name": "w",
+    "x-range": [
+     -10,
+     10
+    ],
+    "y-range": [
+     -7.5,
+     7.5
+    ]
+   }
+  ]
+ },
+ {
+  "name": "alias-k300",
+  "definition": {
+   "cells": [
+    {
+     "value": "y = sin(300*x)",
+     "display": {
+      "line-color": "#ff0000"
+     }
+    }
+   ]
+  },
+  "ref": {
+   "kind": "explicit",
+   "f": "x => Math.sin(300*x)"
+  },
+  "views": [
+   {
+    "name": "w",
+    "x-range": [
+     -10,
+     10
+    ],
+    "y-range": [
+     -7.5,
+     7.5
+    ]
+   }
+  ]
+ },
+ {
+  "name": "alias-k400",
+  "definition": {
+   "cells": [
+    {
+     "value": "y = sin(400*x)",
+     "display": {
+      "line-color": "#ff0000"
+     }
+    }
+   ]
+  },
+  "ref": {
+   "kind": "explicit",
+   "f": "x => Math.sin(400*x)"
+  },
+  "views": [
+   {
+    "name": "w",
+    "x-range": [
+     -10,
+     10
+    ],
+    "y-range": [
+     -7.5,
+     7.5
+    ]
+   }
+  ]
+ },
+ {
+  "name": "alias-k500",
+  "definition": {
+   "cells": [
+    {
+     "value": "y = sin(500*x)",
+     "display": {
+      "line-color": "#ff0000"
+     }
+    }
+   ]
+  },
+  "ref": {
+   "kind": "explicit",
+   "f": "x => Math.sin(500*x)"
+  },
+  "views": [
+   {
+    "name": "w",
+    "x-range": [
+     -10,
+     10
+    ],
+    "y-range": [
+     -7.5,
+     7.5
+    ]
+   }
+  ]
+ },
+ {
+  "name": "alias-k700",
+  "definition": {
+   "cells": [
+    {
+     "value": "y = sin(700*x)",
+     "display": {
+      "line-color": "#ff0000"
+     }
+    }
+   ]
+  },
+  "ref": {
+   "kind": "explicit",
+   "f": "x => Math.sin(700*x)"
+  },
+  "views": [
+   {
+    "name": "w",
+    "x-range": [
+     -10,
+     10
+    ],
+    "y-range": [
+     -7.5,
+     7.5
+    ]
+   }
+  ]
+ },
+ {
+  "name": "big-1e33",
+  "definition": {
+   "cells": [
+    {
+     "value": "y = 1e33*sin(x)",
+     "display": {
+      "line-color": "#ff0000"
+     }
+    }
+   ]
+  },
+  "views": [
+   {
+    "name": "a",
+    "x-range": [
+     -7,
+     7
+    ],
+    "y-range": [
+     -2e+33,
+     2e+33
+    ]
+   }
+  ]
+ },
+ {
+  "name": "big-1e35",
+  "definition": {
+   "cells": [
+    {
+     "value": "y = 1e35*sin(x)",
+     "display": {
+      "line-color": "#ff0000"
+     }
+    }
+   ]
+  },
+  "views": [
+   {
+    "name": "a",
+    "x-range": [
+     -7,
+     7
+    ],
+    "y-range": [
+     -2e+35,
+     2e+35
+    ]
+   }
+  ]
+ },
+ {
+  "name": "big-1e36",
+  "definition": {
+   "cells": [
+    {
+     "value": "y = 1e36*sin(x)",
+     "display": {
+      "line-color": "#ff0000"
+     }
+    }
+   ]
+  },
+  "views": [
+   {
+    "name": "a",
+    "x-range": [
+     -7,
+     7
+    ],
+    "y-range": [
+     -1.9999999999999998e+36,
+     1.9999999999999998e+36
+    ]
+   }
+  ]
+ },
+ {
+  "name": "big-1e37",
+  "definition": {
+   "cells": [
+    {
+     "value": "y = 1e37*sin(x)",
+     "display": {
+      "line-color": "#ff0000"
+     }
+    }
+   ]
+  },
+  "views": [
+   {
+    "name": "a",
+    "x-range": [
+     -7,
+     7
+    ],
+    "y-range": [
+     -2e+37,
+     2e+37
+    ]
+   }
+  ]
+ },
+ {
+  "name": "small-1e-30",
+  "definition": {
+   "cells": [
+    {
+     "value": "y = 1e-30*sin(x)",
+     "display": {
+      "line-color": "#ff0000"
+     }
+    }
+   ]
+  },
+  "views": [
+   {
+    "name": "a",
+    "x-range": [
+     -7,
+     7
+    ],
+    "y-range": [
+     -2e-30,
+     2e-30
+    ]
+   }
+  ]
+ },
+ {
+  "name": "small-1e-33",
+  "definition": {
+   "cells": [
+    {
+     "value": "y = 1e-33*sin(x)",
+     "display": {
+      "line-color": "#ff0000"
+     }
+    }
+   ]
+  },
+  "views": [
+   {
+    "name": "a",
+    "x-range": [
+     -7,
+     7
+    ],
+    "y-range": [
+     -2e-33,
+     2e-33
+    ]
+   }
+  ]
+ },
+ {
+  "name": "small-1e-35",
+  "definition": {
+   "cells": [
+    {
+     "value": "y = 1e-35*sin(x)",
+     "display": {
+      "line-color": "#ff0000"
+     }
+    }
+   ]
+  },
+  "views": [
+   {
+    "name": "a",
+    "x-range": [
+     -7,
+     7
+    ],
+    "y-range": [
+     -2e-35,
+     2e-35
+    ]
+   }
+  ]
+ },
+ {
+  "name": "small-1e-36",
+  "definition": {
+   "cells": [
+    {
+     "value": "y = 1e-36*sin(x)",
+     "display": {
+      "line-color": "#ff0000"
+     }
+    }
+   ]
+  },
+  "views": [
+   {
+    "name": "a",
+    "x-range": [
+     -7,
+     7
+    ],
+    "y-range": [
+     -2e-36,
+     2e-36
+    ]
+   }
+  ]
+ },
+ {
+  "name": "wide-sin30",
+  "definition": {
+   "cells": [
+    {
+     "value": "y = sin(30*x)",
+     "display": {
+      "line-color": "#ff0000"
+     }
+    }
+   ]
+  },
+  "ref": {
+   "kind": "explicit",
+   "f": "x => Math.sin(30*x)"
+  },
+  "views": [
+   {
+    "name": "w",
+    "x-range": [
+     -10,
+     10
+    ],
+    "y-range": [
+     -7.5,
+     7.5
+    ]
+   }
+  ],
+  "width": 2400,
+  "height": 500
+ },
+ {
+  "name": "wide-sin100",
+  "definition": {
+   "cells": [
+    {
+     "value": "y = sin(100*x)",
+     "display": {
+      "line-color": "#ff0000"
+     }
+    }
+   ]
+  },
+  "ref": {
+   "kind": "explicit",
+   "f": "x => Math.sin(100*x)"
+  },
+  "views": [
+   {
+    "name": "w",
+    "x-range": [
+     -10,
+     10
+    ],
+    "y-range": [
+     -7.5,
+     7.5
+    ]
+   }
+  ],
+  "width": 2400,
+  "height": 500
+ },
+ {
+  "name": "wide-x2",
+  "definition": {
+   "cells": [
+    {
+     "value": "y = x^2",
+     "display": {
+      "line-color": "#ff0000"
+     }
+    }
+   ]
+  },
+  "ref": {
+   "kind": "explicit",
+   "f": "x => x*x"
+  },
+  "views": [
+   {
+    "name": "w",
+    "x-range": [
+     -10,
+     10
+    ],
+    "y-range": [
+     -7.5,
+     7.5
+    ]
+   }
+  ],
+  "width": 2400,
+  "height": 500
+ },
+ {
+  "name": "dpr2-sin100",
+  "definition": {
+   "cells": [
+    {
+     "value": "y = sin(100*x)",
+     "display": {
+      "line-color": "#ff0000"
+     }
+    }
+   ]
+  },
+  "ref": {
+   "kind": "explicit",
+   "f": "x => Math.sin(100*x)"
+  },
+  "views": [
+   {
+    "name": "w",
+    "x-range": [
+     -10,
+     10
+    ],
+    "y-range": [
+     -7.5,
+     7.5
+    ]
+   }
+  ],
+  "dpr": 2
+ },
+ {
+  "name": "pair-parabola",
+  "definition": {
+   "cells": [
+    {
+     "value": "(y - x^2)*(y - x^2 - 0.004) = 0",
+     "display": {
+      "line-color": "#ff0000"
+     }
+    }
+   ]
+  },
+  "ref": {
+   "kind": "implicit",
+   "f": "(x,y) => (y-x*x)*(y-x*x-0.004)",
+   "sub": 8
+  },
+  "views": [
+   {
+    "name": "u",
+    "x-range": [
+     -2,
+     2
+    ],
+    "y-range": [
+     -1.5,
+     1.5
+    ]
+   }
+  ]
+ },
+ {
+  "name": "pair-lines",
+  "definition": {
+   "cells": [
+    {
+     "value": "(y - x)*(y - x - 0.003) = 0",
+     "display": {
+      "line-color": "#ff0000"
+     }
+    }
+   ]
+  },
+  "ref": {
+   "kind": "implicit",
+   "f": "(x,y) => (y-x)*(y-x-0.003)",
+   "sub": 8
+  },
+  "views": [
+   {
+    "name": "u",
+    "x-range": [
+     -2,
+     2
+    ],
+    "y-range": [
+     -1.5,
+     1.5
+    ]
+   }
+  ]
+ },
+ {
+  "name": "annulus",
+  "definition": {
+   "cells": [
+    {
+     "value": "abs(x^2 + y^2 - 1) = 0.002",
+     "display": {
+      "line-color": "#ff0000"
+     }
+    }
+   ]
+  },
+  "ref": {
+   "kind": "implicit",
+   "f": "(x,y) => Math.abs(x*x+y*y-1)-0.002",
+   "sub": 8
+  },
+  "views": [
+   {
+    "name": "u",
+    "x-range": [
+     -2,
+     2
+    ],
+    "y-range": [
+     -1.5,
+     1.5
+    ]
+   }
+  ]
+ },
+ {
+  "name": "two-circles-10",
+  "definition": {
+   "cells": [
+    {
+     "value": "(x^2 + y^2 - 1)*(x^2 + y^2 - 1.01) = 0",
+     "display": {
+      "line-color": "#ff0000"
+     }
+    }
+   ]
+  },
+  "ref": {
+   "kind": "implicit",
+   "f": "(x,y) => (x*x+y*y-1)*(x*x+y*y-1.01)",
+   "sub": 8
+  },
+  "views": [
+   {
+    "name": "a",
+    "x-range": [
+     -5,
+     5
+    ],
+    "y-range": [
+     -3.75,
+     3.75
+    ]
+   },
+   {
+    "name": "b",
+    "x-range": [
+     -20,
+     20
+    ],
+    "y-range": [
+     -15,
+     15
+    ]
+   }
+  ]
+ },
+ {
+  "name": "thin-lens",
+  "definition": {
+   "cells": [
+    {
+     "value": "x^2 + 100000000*y^2 = 1",
+     "display": {
+      "line-color": "#ff0000"
+     }
+    }
+   ]
+  },
+  "ref": {
+   "kind": "implicit",
+   "f": "(x,y) => x*x+1e8*y*y-1",
+   "sub": 8
+  },
+  "views": [
+   {
+    "name": "u",
+    "x-range": [
+     -2,
+     2
+    ],
+    "y-range": [
+     -1.5,
+     1.5
+    ]
+   }
+  ]
+ },
+ {
+  "name": "many-small",
+  "definition": {
+   "cells": [
+    {
+     "value": "sin(40*x)^2 + sin(40*y)^2 = 0.02",
+     "display": {
+      "line-color": "#ff0000"
+     }
+    }
+   ]
+  },
+  "ref": {
+   "kind": "implicit",
+   "f": "(x,y) => Math.sin(40*x)**2+Math.sin(40*y)**2-0.02",
+   "sub": 6
+  },
+  "views": [
+   {
+    "name": "u",
+    "x-range": [
+     -2,
+     2
+    ],
+    "y-range": [
+     -1.5,
+     1.5
+    ]
+   },
+   {
+    "name": "w",
+    "x-range": [
+     -10,
+     10
+    ],
+    "y-range": [
+     -7.5,
+     7.5
+    ]
+   }
+  ]
+ },
+ {
+  "name": "xofy",
+  "definition": {
+   "cells": [
+    {
+     "value": "x = sin(1/y)",
+     "display": {
+      "line-color": "#ff0000"
+     }
+    }
+   ]
+  },
+  "ref": {
+   "kind": "parametric",
+   "f": "y => [Math.sin(1/y), y]",
+   "t": [
+    -1.5,
+    1.5
+   ]
+  },
+  "views": [
+   {
+    "name": "u",
+    "x-range": [
+     -2,
+     2
+    ],
+    "y-range": [
+     -1.5,
+     1.5
+    ]
+   }
+  ]
+ }
+]

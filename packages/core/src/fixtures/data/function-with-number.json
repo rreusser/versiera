@@ -1,0 +1,55 @@
+{
+  "skip": false,
+  "input": "cos(5)",
+  "tokens": [
+    {
+      "type": "Identifier",
+      "value": "cos",
+      "range": [0, 3]
+    },
+    {
+      "type": "Punctuator",
+      "value": "(",
+      "range": [3, 4]
+    },
+    {
+      "type": "Numeric",
+      "value": "5",
+      "range": [4, 5]
+    },
+    {
+      "type": "Punctuator",
+      "value": ")",
+      "range": [5, 6]
+    }
+  ],
+  "ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "CallExpression",
+      "callee": {
+        "type": "Identifier",
+        "name": "cos"
+      },
+      "args": [
+        {
+          "type": "Value",
+          "value": {
+            "value": 5
+          }
+        }
+      ]
+    }
+  },
+  "output": "cos(5)",
+  "simplified_ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "Value",
+      "value": {
+        "value": 0.28366218546322625
+      }
+    }
+  },
+  "simplified_output": "0.28366218546322625"
+}

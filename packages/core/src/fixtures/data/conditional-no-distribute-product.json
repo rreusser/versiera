@@ -1,0 +1,162 @@
+{
+  "skip": false,
+  "input": "2 * if(x > 0, y, 1)",
+  "tokens": [
+    {
+      "type": "Numeric",
+      "value": "2",
+      "range": [0, 1]
+    },
+    {
+      "type": "Punctuator",
+      "value": "*",
+      "range": [2, 3]
+    },
+    {
+      "type": "Identifier",
+      "value": "if",
+      "range": [4, 6]
+    },
+    {
+      "type": "Punctuator",
+      "value": "(",
+      "range": [6, 7]
+    },
+    {
+      "type": "Identifier",
+      "value": "x",
+      "range": [7, 8]
+    },
+    {
+      "type": "Punctuator",
+      "value": ">",
+      "range": [9, 10]
+    },
+    {
+      "type": "Numeric",
+      "value": "0",
+      "range": [11, 12]
+    },
+    {
+      "type": "Punctuator",
+      "value": ",",
+      "range": [12, 13]
+    },
+    {
+      "type": "Identifier",
+      "value": "y",
+      "range": [14, 15]
+    },
+    {
+      "type": "Punctuator",
+      "value": ",",
+      "range": [15, 16]
+    },
+    {
+      "type": "Numeric",
+      "value": "1",
+      "range": [17, 18]
+    },
+    {
+      "type": "Punctuator",
+      "value": ")",
+      "range": [18, 19]
+    }
+  ],
+  "ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "Product",
+      "factors": [
+        {
+          "type": "Value",
+          "value": {
+            "value": 2
+          }
+        },
+        {
+          "type": "CallExpression",
+          "callee": {
+            "type": "Identifier",
+            "name": "if"
+          },
+          "args": [
+            {
+              "type": "Comparison",
+              "operator": ">",
+              "left": {
+                "type": "Identifier",
+                "name": "x"
+              },
+              "right": {
+                "type": "Value",
+                "value": {
+                  "value": 0
+                }
+              }
+            },
+            {
+              "type": "Identifier",
+              "name": "y"
+            },
+            {
+              "type": "Value",
+              "value": {
+                "value": 1
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "output": "2 * if(x > 0, y, 1)",
+  "simplified_ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "Product",
+      "factors": [
+        {
+          "type": "Value",
+          "value": {
+            "value": 2
+          }
+        },
+        {
+          "type": "CallExpression",
+          "callee": {
+            "type": "Identifier",
+            "name": "if"
+          },
+          "args": [
+            {
+              "type": "Comparison",
+              "operator": ">",
+              "left": {
+                "type": "Identifier",
+                "name": "x"
+              },
+              "right": {
+                "type": "Value",
+                "value": {
+                  "value": 0
+                }
+              }
+            },
+            {
+              "type": "Identifier",
+              "name": "y"
+            },
+            {
+              "type": "Value",
+              "value": {
+                "value": 1
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "simplified_output": "2 * if(x > 0, y, 1)"
+}

@@ -1,0 +1,777 @@
+[
+  {
+    "code": "not-supported",
+    "limit": "pick-member",
+    "definition": {
+      "cells": [
+        {
+          "value": "k := 1"
+        },
+        {
+          "value": "[{ (t, t) : 0 <= t <= 1 }, { (t, 0) : 0 <= t <= 1, t != 0.5 }][k]"
+        }
+      ]
+    },
+    "message": "choosing one of these by a computed index is not supported yet (`[{ (t, t) : 0 <= t <= 1 }, { (t, 0) : 0 <= t <= 1, t != 0.5 }][k]`); write the index as a number, such as `[0]`",
+    "marks": "[{ (t, t) : 0 <= t <= 1 }, { (t, 0) : 0 <= t <= 1, t != 0.5 }][k]"
+  },
+  {
+    "code": "not-supported",
+    "limit": "drawing-choice-in-list",
+    "definition": {
+      "cells": [
+        {
+          "value": "[if(@time > 1, circle((0, 0), 1), polygon([(0, 0), (1, 0), (0, 1)]))]"
+        }
+      ]
+    },
+    "message": "a list or a set member that is one of several kinds of drawing is not supported yet; give the choice a cell of its own",
+    "marks": "[if(@time > 1, circle((0, 0), 1), polygon([(0, 0), (1, 0), (0, 1)]))]"
+  },
+  {
+    "code": "not-supported",
+    "limit": "if-value",
+    "definition": {
+      "cells": [
+        {
+          "value": "if(@time > 1, { (t, t) : 0 <= t <= 1 }, { (t, 0) : 0 < t <= 1 })"
+        }
+      ]
+    },
+    "message": "choosing between these curves with `if` is not supported yet (`if(@time > 1, { (t, t) : 0 <= t <= 1 }, { (t, 0) : 0 < t <= 1 })`); put the `if` inside, in a coordinate, such as `(t, if(c, t, 0))`",
+    "marks": "if(@time > 1, { (t, t) : 0 <= t <= 1 }, { (t, 0) : 0 < t <= 1 })"
+  },
+  {
+    "code": "not-supported",
+    "limit": "if-missing-value",
+    "definition": {
+      "cells": [
+        {
+          "value": "if(x > 0, polygon([ (t, t^2) : t in 0..3 ]))"
+        }
+      ]
+    },
+    "message": "leaving out the last value of an `if` that gives this polygon is not supported yet (`if(x > 0, polygon([ (t, t^2) : t in 0..3 ]))`); write its vertices out, `polygon([(0, 0), (1, 0), (1, 1)])`",
+    "marks": "if(x > 0, polygon([ (t, t^2) : t in 0..3 ]))"
+  },
+  {
+    "code": "not-supported",
+    "limit": "shader-collection",
+    "definition": {
+      "cells": [
+        {
+          "value": "L := [1, 2]"
+        },
+        {
+          "shader": "fn mainImage(fragCoord: vec2f, p: vec2f) -> vec4f { return vec4f(u.L); }"
+        }
+      ]
+    },
+    "message": "reading a list or a set in a shader is not supported yet (`L` is a list of 2 numbers); name the number the shader needs, `a := L[0]`, and read `u.a`",
+    "marks": "u.L"
+  },
+  {
+    "code": "not-supported",
+    "limit": "family-of-fields",
+    "definition": {
+      "cells": [
+        {
+          "value": "a := {1, 2, 3}"
+        },
+        {
+          "value": "a * x + y"
+        }
+      ]
+    },
+    "message": "a list or a set of fields or regions is not supported yet (each member is a real expression in both x and y); draw one member as a cell of its own, or draw their curves: `a * x + y = 0`"
+  },
+  {
+    "code": "not-supported",
+    "limit": "lift-size",
+    "definition": {
+      "cells": [
+        {
+          "value": "a := { k : k in 1..100 }"
+        },
+        {
+          "value": "b := { k : k in 1..100 }"
+        },
+        {
+          "value": "c := { k : k in 1..100 }"
+        },
+        {
+          "value": "(a, b + c)"
+        }
+      ]
+    },
+    "message": "a value with this many members is not supported yet (it has 1000000 members, more than 65536); use smaller lists or sets",
+    "marks": "(a, b + c)"
+  },
+  {
+    "code": "not-supported",
+    "limit": "lifted-display",
+    "definition": {
+      "cells": [
+        {
+          "value": "L := [[1, 2], [3, 4]]"
+        },
+        {
+          "value": "(L, 1)",
+          "display": {
+            "point-size": "L"
+          }
+        }
+      ]
+    },
+    "message": "this way of reading a collection in a display expression is not supported yet (`L` is a list of 2 lists, whose members are read one by one); read a flat list of numbers that the cell's value reads too",
+    "marks": "L"
+  },
+  {
+    "code": "not-supported",
+    "limit": "continuous-value",
+    "definition": {
+      "cells": [
+        {
+          "value": "{ { (s, t) : 0 <= s <= 1 } : 0 <= t <= 1 }"
+        }
+      ]
+    },
+    "message": "a set of curves over an interval is not supported yet; write one set with both intervals, `{ (s, t) : 0 <= s <= 1, 0 <= t <= 1 }`",
+    "marks": "{ { (s, t) : 0 <= s <= 1 } : 0 <= t <= 1 }"
+  },
+  {
+    "code": "not-supported",
+    "limit": "recursion",
+    "definition": {
+      "cells": [
+        {
+          "value": "a := 0.5"
+        },
+        {
+          "value": "X(k) := if(k == 0, a, 2 * X(k - 1))"
+        },
+        {
+          "value": "X(3)"
+        }
+      ]
+    },
+    "message": "a function or a list that reads itself is not supported yet (X reads itself); repeat a step with `iterate(f, x, n)` or `orbit(f, x, n)`, or run along a list with `fold(f, x, L)`"
+  },
+  {
+    "code": "not-supported",
+    "limit": "iterate-state",
+    "definition": {
+      "cells": [
+        {
+          "value": "f(L) := join(L, [1])"
+        },
+        {
+          "value": "iterate(f, [1, 2], 65)"
+        }
+      ]
+    },
+    "message": "starting `iterate`, `orbit` or `fold` from this value is not supported yet (`[1, 2]` is a list of 2 numbers, and there are 65 steps); take at most 64 steps, or start from a tuple, such as `(a, b, c)`",
+    "marks": "[1, 2]"
+  },
+  {
+    "code": "not-supported",
+    "limit": "derivative-rule",
+    "definition": {
+      "cells": [
+        {
+          "value": "g := diff(factorial)"
+        }
+      ]
+    },
+    "message": "the derivative of this function is not supported yet (`factorial`); write the difference, such as `(f(x + 0.01) - f(x - 0.01)) / 0.02`",
+    "marks": "diff(factorial)"
+  },
+  {
+    "code": "not-supported",
+    "limit": "derivative-loop",
+    "definition": {
+      "cells": [
+        {
+          "value": "f(t) := iterate(cos, t, 3)"
+        },
+        {
+          "value": "g := diff(f)"
+        }
+      ]
+    },
+    "message": "this derivative through a loop or a flow is not supported yet (f has `iterate`); write the difference, such as `(f(x + 0.01) - f(x - 0.01)) / 0.02`",
+    "marks": "diff(f)"
+  },
+  {
+    "code": "not-supported",
+    "limit": "derivative-value",
+    "definition": {
+      "cells": [
+        {
+          "value": "f(t) := [t, 2]"
+        },
+        {
+          "value": "g := diff(f)"
+        }
+      ]
+    },
+    "message": "`diff` or `grad` of a function of other things than numbers is not supported yet (f returns a list of 2 numbers); define a function for each number, and take the derivative of that",
+    "marks": "diff(f)"
+  },
+  {
+    "code": "not-supported",
+    "limit": "derivative-field",
+    "definition": {
+      "cells": [
+        {
+          "value": "G := grad(x * y)"
+        },
+        {
+          "value": "G(1, 2)"
+        }
+      ]
+    },
+    "message": "the derivative of an expression written in the axes, such as `grad(x * y)` is not supported yet; name a function, `V(u, v) := u * v`, and pass its name, `grad(V)`",
+    "marks": "grad(x * y)"
+  },
+  {
+    "code": "not-supported",
+    "limit": "language-function-argument",
+    "definition": {
+      "cells": [
+        {
+          "value": "each(g, p) := g(p, 1)"
+        },
+        {
+          "value": "each(circle, (0, 0))"
+        }
+      ]
+    },
+    "message": "this function passed as an argument is not supported yet (`circle`); define a function that calls it, such as `dot(p) := circle(p, 0.1)`, and pass its name",
+    "marks": "circle"
+  },
+  {
+    "code": "not-supported",
+    "limit": "recursion",
+    "definition": {
+      "cells": [
+        {
+          "value": "r(g, t) := g(g, t)"
+        },
+        {
+          "value": "y = r(r, x)"
+        }
+      ]
+    },
+    "message": "a function or a list that reads itself is not supported yet (r, through an argument); repeat a step with `iterate(f, x, n)` or `orbit(f, x, n)`, or run along a list with `fold(f, x, L)` (in r)",
+    "marks": "r(r, x)"
+  },
+  {
+    "code": "not-supported",
+    "limit": "long-iterate",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = iterate(cos, x, 70000)"
+        }
+      ]
+    },
+    "message": "an `iterate`, `orbit` or `fold` of more than 65536 steps computed at every point of a drawing, or of more than 1048576 steps, is not supported yet (this `iterate` takes 70000 steps)",
+    "marks": "iterate(cos, x, 70000)"
+  },
+  {
+    "code": "not-supported",
+    "limit": "style-across-drawing",
+    "definition": {
+      "cells": [
+        {
+          "value": "{ circle((k, 0), 1) : k in 1..3 }",
+          "display": {
+            "circle-line-width": "1 + x^2"
+          }
+        }
+      ]
+    },
+    "message": "`circle-line-width` can't vary across a circle yet, so it can't use x",
+    "marks": "1 + x^2"
+  },
+  {
+    "code": "not-supported",
+    "limit": "readout-varies",
+    "severity": "warning",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = sin(x)",
+          "display": {
+            "readout": "x > 0"
+          }
+        }
+      ]
+    },
+    "message": "a `readout` that differs from point to point is not supported yet (this one reads x); write a condition of sliders, of host values or of `selected`",
+    "marks": "x > 0"
+  },
+  {
+    "code": "not-supported",
+    "limit": "family-over-list",
+    "definition": {
+      "cells": [
+        {
+          "value": "S := { (t, s) : 0 <= t <= 1, 0 <= s <= 1 }"
+        },
+        {
+          "value": "C := { (t, t) : 0 <= t <= 1 }"
+        },
+        {
+          "value": "[S, C]"
+        }
+      ]
+    },
+    "message": "this list of curves or regions is not supported yet; give each member a cell of its own",
+    "marks": "[S, C]"
+  },
+  {
+    "code": "not-supported",
+    "limit": "field-beside-drawing",
+    "definition": {
+      "cells": [
+        {
+          "value": "[z^2, circle(0, 1)]"
+        }
+      ]
+    },
+    "message": "a graph, a field, a condition or a trajectory beside a drawing in one list is not supported yet; give each a cell of its own",
+    "marks": "[z^2, circle(0, 1)]"
+  },
+  {
+    "code": "not-supported",
+    "limit": "equality-condition",
+    "definition": {
+      "cells": [
+        {
+          "value": "{ (t, 0) : 0 <= t <= 4, sin(t) == 0 }"
+        }
+      ]
+    },
+    "message": "keeping only the points where an equality holds is not supported yet; draw both sides as curves and read where they cross",
+    "marks": "sin(t) == 0"
+  },
+  {
+    "code": "not-supported",
+    "limit": "drawing-kinds-mixed",
+    "definition": {
+      "cells": [
+        {
+          "value": "[ circle((0, 0), 1), polygon([ (k, k^2) : k in 0..3 ]) ]"
+        }
+      ]
+    },
+    "message": "this polygon beside other kinds of drawing in one list is not supported yet; give that polygon a cell of its own"
+  },
+  {
+    "code": "not-supported",
+    "limit": "style-over-list",
+    "definition": {
+      "cells": [
+        {
+          "value": "{ circle((length(C), 0), 1) : C in [[{ (t, t) : 0 <= t <= 1 }, { (t, 0) : 0 <= t <= 1, t != 0.5 }], [{ (t, t) : 0 <= t <= 1 }, { (t, 0) : 0 <= t <= 1, t != 0.5 }]] }",
+          "display": {
+            "circle-opacity": "length(C) / 2"
+          }
+        }
+      ]
+    },
+    "message": "a style that reads a member that is itself a list is not supported yet (`C`); give each drawing its own cell",
+    "marks": "C"
+  },
+  {
+    "code": "not-supported",
+    "limit": "index-over-kinds",
+    "definition": {
+      "cells": [
+        {
+          "value": "[circle((0, 0), 1), segment((0, 0), (1, 1))]",
+          "display": {
+            "circle-opacity": "@index / 2"
+          }
+        }
+      ]
+    },
+    "message": "`@index` in a style of drawings of several kinds is not supported yet; draw each kind in a cell of its own",
+    "marks": "@index"
+  },
+  {
+    "code": "not-supported",
+    "limit": "drawings-continuous",
+    "definition": {
+      "cells": [
+        {
+          "value": "{ circle((t, 0), 1) : 0 <= t <= 1 }"
+        }
+      ]
+    },
+    "message": "a set of drawings over a continuous parameter is not supported yet; step the parameter: `k in a..b..h`",
+    "marks": "{ circle((t, 0), 1) : 0 <= t <= 1 }"
+  },
+  {
+    "code": "not-supported",
+    "limit": "string-compare-per-pixel",
+    "definition": {
+      "cells": [
+        {
+          "value": "a := 1"
+        },
+        {
+          "value": "sum(if('${k}${a}' == '${a}${k}', x * y, x), k in 1..3)"
+        }
+      ]
+    },
+    "message": "comparing these two strings at every point of a field is not supported yet; put a character that is not part of a number between the placeholders: `'${a}, ${b}'`",
+    "marks": "'${k}${a}' == '${a}${k}'"
+  },
+  {
+    "code": "not-supported",
+    "limit": "range-reads-interval",
+    "definition": {
+      "cells": [
+        {
+          "value": "{ (t, k) : 0 <= t <= 1, k in 0..floor(3*t) }"
+        }
+      ]
+    },
+    "message": "a range or a list whose length reads the name of an interval is not supported yet (it reads `t`, which runs over an interval); use fixed ends and a condition, `k in 0..3, k <= 3*t`",
+    "marks": "0..floor(3*t)"
+  },
+  {
+    "code": "not-supported",
+    "limit": "range-reads-later-binding",
+    "definition": {
+      "cells": [
+        {
+          "value": "[ (j, k) : k in j..3, j in 1..3 ]"
+        }
+      ]
+    },
+    "message": "a list whose range reads a name written after it is not supported yet (`k` reads `j`); write the binding it reads first, `[ (j, k) : j in 1..3, k in j..3 ]`, or build a set",
+    "marks": "j..3"
+  },
+  {
+    "code": "not-supported",
+    "limit": "field-of-points",
+    "definition": {
+      "cells": [
+        {
+          "value": "(x, 1)"
+        }
+      ]
+    },
+    "message": "a point, a set or a drawing whose position reads the axes is not supported yet (this point reads x); use a set over an interval `{ … : a <= t <= b }` or an equation `y = …`",
+    "marks": "x",
+    "fixes": [
+      {
+        "title": "Draw it for `x` from 0 to 1",
+        "after": {
+          "cells": [
+            {
+              "value": "{ (x, 1) : 0 <= x <= 1 }"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "not-supported",
+    "limit": "three-parameter-patch",
+    "definition": {
+      "cells": [
+        {
+          "value": "{ (t, s) : 0 <= t <= 1, 0 <= s <= 1, u in 0..1..0.5 }"
+        }
+      ]
+    },
+    "message": "a set with two continuous parameters and a third is not supported yet; write one cell per value of the third parameter",
+    "marks": "{ (t, s) : 0 <= t <= 1, 0 <= s <= 1, u in 0..1..0.5 }"
+  },
+  {
+    "code": "not-supported",
+    "limit": "long-sum",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = sum(sin(k * x), k in 1..65537)"
+        }
+      ]
+    },
+    "message": "a sum or product of this many terms is not supported yet (this sum runs 65537 terms); use fewer terms",
+    "marks": "sum(sin(k * x), k in 1..65537)"
+  },
+  {
+    "code": "not-supported",
+    "limit": "flow-reads-axes",
+    "definition": {
+      "cells": [
+        {
+          "value": "flow((y, -x), (x, 0), 1)"
+        }
+      ]
+    },
+    "message": "a `flow` that starts at, or runs for, a value that reads the axes is not supported yet (it reads x); start from a fixed point, such as `(1, 0)`",
+    "marks": "flow((y, -x), (x, 0), 1)"
+  },
+  {
+    "code": "not-supported",
+    "limit": "list-function-per-sample",
+    "definition": {
+      "cells": [
+        {
+          "value": "fft([sin(k * x) : k in 0..7])[1] * y"
+        }
+      ]
+    },
+    "message": "this list, given to `fft`, `ifft`, `zeros` or `poles`, is not supported yet (its members vary from point to point); give it a list of a fixed length, of numbers that are the same for the whole drawing",
+    "marks": "fft([sin(k * x) : k in 0..7])"
+  },
+  {
+    "code": "not-supported",
+    "limit": "roots-degree",
+    "definition": {
+      "cells": [
+        {
+          "value": "roots(x^300)"
+        }
+      ]
+    },
+    "message": "`roots` of a polynomial of degree more than 256 is not supported yet (`roots(x^300)` has degree at least 300)",
+    "marks": "roots(x^300)"
+  },
+  {
+    "code": "not-supported",
+    "limit": "roots-continuous",
+    "definition": {
+      "cells": [
+        {
+          "value": "g := y"
+        },
+        {
+          "value": "sum(abs(roots(z^2 + g)))"
+        }
+      ]
+    },
+    "message": "solving for roots that move over the drawing is not supported yet (its coefficients vary from point to point); step a parameter, as in `{ p : t in 0..1..0.01, p in roots(z^2 + t) }`",
+    "marks": "roots(z^2 + g)"
+  },
+  {
+    "code": "not-supported",
+    "limit": "region-function",
+    "definition": {
+      "cells": [
+        {
+          "value": "am(x, y) < 1"
+        }
+      ]
+    },
+    "message": "a region whose condition calls a function with no GPU form of both axes, such as `am(x, y) < 1` is not supported yet (`am` can't run on the GPU yet); draw its boundary as an equation, `am(x, y) = 1`",
+    "marks": "am(x, y)"
+  },
+  {
+    "code": "not-supported",
+    "limit": "color-picture",
+    "definition": {
+      "cells": [
+        {
+          "value": "colormap(x, 'viridis')"
+        }
+      ]
+    },
+    "message": "a color that reads the axes, drawn as a cell, such as `colormap(x)` is not supported yet (it reads `x`); name it, `c := colormap(x)`, and read it in a color property",
+    "marks": "colormap(x, 'viridis')"
+  },
+  {
+    "code": "not-supported",
+    "limit": "color-string-placeholder",
+    "definition": {
+      "cells": [
+        {
+          "value": "h := 30"
+        },
+        {
+          "value": "c := color('hwb(${h} 10% 10%)')"
+        }
+      ]
+    },
+    "message": "this placeholder in a color string is not supported yet (a placeholder in `hwb()`); write it as a whole channel of `rgb()`, `hsl()` or `oklch()`, such as `color('hsl(${h} 50% 50%)')`",
+    "marks": "'hwb(${h} 10% 10%)'"
+  },
+  {
+    "code": "not-supported",
+    "limit": "format-chosen",
+    "definition": {
+      "cells": [
+        {
+          "value": "n := 2",
+          "slider": {
+            "min": 0,
+            "max": 4
+          }
+        },
+        {
+          "value": "text(format(pi, '.${n}f'), (0, 0))"
+        }
+      ]
+    },
+    "message": "a number format chosen when it runs is not supported yet; choose between the strings, `if(n == 1, format(a, '.1f'), format(a, '.2f'))`",
+    "marks": "'.${n}f'"
+  },
+  {
+    "code": "not-supported",
+    "limit": "formatted-string-use",
+    "definition": {
+      "cells": [
+        {
+          "value": "text(if(format(@time, '.1f') == '1.0', 'one', ''), (0, 0))"
+        }
+      ]
+    },
+    "message": "this use of a string made with `format` is not supported yet; compare the numbers themselves, or put the number in the color, `rgb(${r} 0 0)`",
+    "marks": "format(@time, '.1f') == '1.0'"
+  },
+  {
+    "code": "not-supported",
+    "limit": "editable-string-use",
+    "definition": {
+      "cells": [
+        {
+          "value": "s := 'viridis'",
+          "editable": true
+        },
+        {
+          "value": "x * y",
+          "display": {
+            "scalar-field-color": "colormap(@value, s)"
+          }
+        }
+      ]
+    },
+    "message": "this use of an editable string is not supported yet; compare it with each text it may be, and choose a value for each, `if(s == 'a', v, w)`",
+    "marks": "s"
+  },
+  {
+    "code": "not-supported",
+    "limit": "fit-outside-display",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = normalize(sin(x))"
+        }
+      ]
+    },
+    "message": "a range measured by `normalize` or `centered` outside a display property is not supported yet; give the range, `normalize(v, lo, hi)`, or write the call in a color property",
+    "marks": "normalize(sin(x))"
+  },
+  {
+    "code": "not-supported",
+    "limit": "fit-in-number-property",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = sin(x)",
+          "display": {
+            "line-width": "1 + 4 * normalize(abs(y))"
+          }
+        }
+      ]
+    },
+    "message": "a measured range in a property that takes a number is not supported yet (`normalize(abs(y))` in `line-width`); write the range as numbers: `normalize(v, lo, hi)`",
+    "marks": "normalize(abs(y))"
+  },
+  {
+    "code": "not-supported",
+    "limit": "fit-count",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = sin(x)",
+          "display": {
+            "line-color": "interpolateOklab(interpolateOklab(colormap(normalize(x), 'viridis'), colormap(normalize(y), 'viridis'), normalize(x * y)), colormap(normalize(sin(x)), 'viridis'), normalize(abs(y)))"
+          }
+        }
+      ]
+    },
+    "message": "more than four expressions measured on one drawing, by `@min`, `@max`, `normalize` or `centered` is not supported yet; give one of them its range: `normalize(v, lo, hi)`",
+    "marks": "normalize(abs(y))"
+  },
+  {
+    "code": "not-supported",
+    "limit": "fit-nested",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = sin(x)",
+          "display": {
+            "line-color": "colormap(normalize(normalize(y)^2), 'viridis')"
+          }
+        }
+      ]
+    },
+    "message": "a measured value inside another's argument, such as `normalize(normalize(v)^2)` or `@max(v / @max(v))` is not supported yet; give the inner one its range, or fit once: `normalize(v)^2`",
+    "marks": "normalize(y)"
+  },
+  {
+    "code": "not-supported",
+    "limit": "fit-ends-per-sample",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = sin(x)",
+          "display": {
+            "line-color": "colormap(normalize(y, 0, x), 'viridis')"
+          }
+        }
+      ]
+    },
+    "message": "a range end that varies from point to point, such as `normalize(v, 0, x)` is not supported yet (`normalize(y, 0, x)`); write the arithmetic: `(v - lo) / (hi - lo)`",
+    "marks": "normalize(y, 0, x)"
+  },
+  {
+    "code": "not-supported",
+    "limit": "vector-field",
+    "definition": {
+      "cells": [
+        {
+          "value": "(y, -x)"
+        }
+      ]
+    },
+    "message": "drawing a vector field is not supported yet; draw a grid of segments, `{ segment((x, y), (x, y) + 0.1*(y, -x)) : x in -5..5, y in -5..5 }`",
+    "marks": "y"
+  },
+  {
+    "code": "not-supported",
+    "limit": "set-over-axes",
+    "definition": {
+      "cells": [
+        {
+          "value": "{ (x^2, y) : y < x }"
+        }
+      ]
+    },
+    "message": "a collection built from every point of the plane is not supported yet; give `x` and `y` a range, as in `0 <= x <= 1, 0 <= y <= 1`",
+    "marks": "{ (x^2, y) : y < x }"
+  },
+  {
+    "code": "not-supported",
+    "limit": "editable-long-list",
+    "definition": {
+      "cells": [
+        {
+          "value": "a := 1..20000",
+          "editable": true
+        }
+      ]
+    },
+    "message": "an editable value with more than 10000 members is not supported yet; take `editable` off the cell, or make its list shorter",
+    "marks": "1..20000"
+  }
+]

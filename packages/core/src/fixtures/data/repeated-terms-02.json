@@ -1,0 +1,112 @@
+{
+  "skip": false,
+  "input": "x + y + x + z + x",
+  "tokens": [
+    {
+      "type": "Identifier",
+      "value": "x",
+      "range": [0, 1]
+    },
+    {
+      "type": "Punctuator",
+      "value": "+",
+      "range": [2, 3]
+    },
+    {
+      "type": "Identifier",
+      "value": "y",
+      "range": [4, 5]
+    },
+    {
+      "type": "Punctuator",
+      "value": "+",
+      "range": [6, 7]
+    },
+    {
+      "type": "Identifier",
+      "value": "x",
+      "range": [8, 9]
+    },
+    {
+      "type": "Punctuator",
+      "value": "+",
+      "range": [10, 11]
+    },
+    {
+      "type": "Identifier",
+      "value": "z",
+      "range": [12, 13]
+    },
+    {
+      "type": "Punctuator",
+      "value": "+",
+      "range": [14, 15]
+    },
+    {
+      "type": "Identifier",
+      "value": "x",
+      "range": [16, 17]
+    }
+  ],
+  "ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "Sum",
+      "terms": [
+        {
+          "type": "Identifier",
+          "name": "x"
+        },
+        {
+          "type": "Identifier",
+          "name": "y"
+        },
+        {
+          "type": "Identifier",
+          "name": "x"
+        },
+        {
+          "type": "Identifier",
+          "name": "z"
+        },
+        {
+          "type": "Identifier",
+          "name": "x"
+        }
+      ]
+    }
+  },
+  "output": "x + y + x + z + x",
+  "simplified_ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "Sum",
+      "terms": [
+        {
+          "type": "Product",
+          "factors": [
+            {
+              "type": "Value",
+              "value": {
+                "value": 3
+              }
+            },
+            {
+              "type": "Identifier",
+              "name": "x"
+            }
+          ]
+        },
+        {
+          "type": "Identifier",
+          "name": "y"
+        },
+        {
+          "type": "Identifier",
+          "name": "z"
+        }
+      ]
+    }
+  },
+  "simplified_output": "3 * x + y + z"
+}

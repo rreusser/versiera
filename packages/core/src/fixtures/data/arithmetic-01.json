@@ -1,0 +1,73 @@
+{
+  "skip": false,
+  "input": "5 + 4 * 3",
+  "tokens": [
+    {
+      "type": "Numeric",
+      "value": "5",
+      "range": [0, 1]
+    },
+    {
+      "type": "Punctuator",
+      "value": "+",
+      "range": [2, 3]
+    },
+    {
+      "type": "Numeric",
+      "value": "4",
+      "range": [4, 5]
+    },
+    {
+      "type": "Punctuator",
+      "value": "*",
+      "range": [6, 7]
+    },
+    {
+      "type": "Numeric",
+      "value": "3",
+      "range": [8, 9]
+    }
+  ],
+  "ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "Sum",
+      "terms": [
+        {
+          "type": "Value",
+          "value": {
+            "value": 5
+          }
+        },
+        {
+          "type": "Product",
+          "factors": [
+            {
+              "type": "Value",
+              "value": {
+                "value": 4
+              }
+            },
+            {
+              "type": "Value",
+              "value": {
+                "value": 3
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "output": "5 + 4 * 3",
+  "simplified_ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "Value",
+      "value": {
+        "value": 17
+      }
+    }
+  },
+  "simplified_output": "17"
+}

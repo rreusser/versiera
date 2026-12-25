@@ -1,0 +1,130 @@
+{
+  "skip": false,
+  "input": "2 * x * 3 * x * 5 * x",
+  "tokens": [
+    {
+      "type": "Numeric",
+      "value": "2",
+      "range": [0, 1]
+    },
+    {
+      "type": "Punctuator",
+      "value": "*",
+      "range": [2, 3]
+    },
+    {
+      "type": "Identifier",
+      "value": "x",
+      "range": [4, 5]
+    },
+    {
+      "type": "Punctuator",
+      "value": "*",
+      "range": [6, 7]
+    },
+    {
+      "type": "Numeric",
+      "value": "3",
+      "range": [8, 9]
+    },
+    {
+      "type": "Punctuator",
+      "value": "*",
+      "range": [10, 11]
+    },
+    {
+      "type": "Identifier",
+      "value": "x",
+      "range": [12, 13]
+    },
+    {
+      "type": "Punctuator",
+      "value": "*",
+      "range": [14, 15]
+    },
+    {
+      "type": "Numeric",
+      "value": "5",
+      "range": [16, 17]
+    },
+    {
+      "type": "Punctuator",
+      "value": "*",
+      "range": [18, 19]
+    },
+    {
+      "type": "Identifier",
+      "value": "x",
+      "range": [20, 21]
+    }
+  ],
+  "ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "Product",
+      "factors": [
+        {
+          "type": "Value",
+          "value": {
+            "value": 2
+          }
+        },
+        {
+          "type": "Identifier",
+          "name": "x"
+        },
+        {
+          "type": "Value",
+          "value": {
+            "value": 3
+          }
+        },
+        {
+          "type": "Identifier",
+          "name": "x"
+        },
+        {
+          "type": "Value",
+          "value": {
+            "value": 5
+          }
+        },
+        {
+          "type": "Identifier",
+          "name": "x"
+        }
+      ]
+    }
+  },
+  "output": "2 * x * 3 * x * 5 * x",
+  "simplified_ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "Product",
+      "factors": [
+        {
+          "type": "Value",
+          "value": {
+            "value": 30
+          }
+        },
+        {
+          "type": "Power",
+          "terms": [
+            {
+              "type": "Identifier",
+              "name": "x"
+            },
+            {
+              "type": "Value",
+              "value": {
+                "value": 3
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "simplified_output": "30 * x ** 3"
+}

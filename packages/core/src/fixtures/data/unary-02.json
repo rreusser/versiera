@@ -1,0 +1,111 @@
+{
+  "skip": false,
+  "input": "-3 * -2 + -7",
+  "tokens": [
+    {
+      "type": "Punctuator",
+      "value": "-",
+      "range": [0, 1]
+    },
+    {
+      "type": "Numeric",
+      "value": "3",
+      "range": [1, 2]
+    },
+    {
+      "type": "Punctuator",
+      "value": "*",
+      "range": [3, 4]
+    },
+    {
+      "type": "Punctuator",
+      "value": "-",
+      "range": [5, 6]
+    },
+    {
+      "type": "Numeric",
+      "value": "2",
+      "range": [6, 7]
+    },
+    {
+      "type": "Punctuator",
+      "value": "+",
+      "range": [8, 9]
+    },
+    {
+      "type": "Punctuator",
+      "value": "-",
+      "range": [10, 11]
+    },
+    {
+      "type": "Numeric",
+      "value": "7",
+      "range": [11, 12]
+    }
+  ],
+  "ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "Sum",
+      "terms": [
+        {
+          "type": "Product",
+          "factors": [
+            {
+              "type": "Value",
+              "value": {
+                "value": -1
+              }
+            },
+            {
+              "type": "Value",
+              "value": {
+                "value": 3
+              }
+            },
+            {
+              "type": "Value",
+              "value": {
+                "value": -1
+              }
+            },
+            {
+              "type": "Value",
+              "value": {
+                "value": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "Product",
+          "factors": [
+            {
+              "type": "Value",
+              "value": {
+                "value": -1
+              }
+            },
+            {
+              "type": "Value",
+              "value": {
+                "value": 7
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "output": "-3 * -2 - 7",
+  "simplified_ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "Value",
+      "value": {
+        "value": -1
+      }
+    }
+  },
+  "simplified_output": "-1"
+}

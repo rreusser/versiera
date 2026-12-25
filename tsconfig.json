@@ -1,0 +1,32 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "lib": ["ES2022"],
+    "moduleResolution": "nodenext",
+    "declaration": false,
+    "sourceMap": true,
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "allowSyntheticDefaultImports": true,
+
+    // Use baseUrl for proper path resolution
+    "baseUrl": ".",
+
+    // Path mappings for workspace packages
+    "paths": {
+      "@versiera/core": ["./packages/core/src/main.ts"],
+      "@versiera/core/*": ["./packages/core/src/*/main.ts"],
+      // mathlib-extended is intentionally NOT redirected to source: it Rollup-bundles
+      // CommonJS @stdlib deps into dist, and resolving its src drags raw, unbundled
+      // @stdlib/* imports into consumers' module resolvers (which fail on stdlib's
+      // `main: "./lib"` layout under tsx). Consume it as the built dist artifact.
+      "@versiera/plot": ["./packages/plot/src/main.ts"]
+    }
+  },
+  "include": ["packages/core/examples/**/*"],
+  "exclude": ["node_modules"]
+}

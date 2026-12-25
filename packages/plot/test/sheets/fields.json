@@ -1,0 +1,974 @@
+{
+  "title": "Scalar fields and color functions",
+  "about": "How a scalar field is filled: the default and written colors, fitted and fixed ranges, a color undefined in places, opacity, shading, a missing value, clipping, lists read per pixel; and every color map and color function as a strip.",
+  "covers": [
+    "packages/plot/src/render/webgpu/scalar-field.ts",
+    "packages/plot/src/render/webgpu/uniform-layout.ts",
+    "packages/plot/src/render/webgpu/range-fit.ts",
+    "packages/plot/src/render/webgpu/oklab.ts",
+    "packages/plot/src/plot-types/scalar-field.ts",
+    "packages/plot/src/plot-types/field-opacity.ts",
+    "packages/plot/src/plot-types/color-map-table.ts",
+    "packages/plot/src/plot-types/fit-samples.ts",
+    "packages/core/src/color/",
+    "packages/core/src/analysis/color.ts",
+    "packages/core/src/analysis/fit.ts"
+  ],
+  "theme": "dark",
+  "columns": 3,
+  "tiles": [
+    {
+      "caption": "Fill: default, written, one color, none",
+      "pins": "The default fill and the same default written out draw the same (with the legend's ticks and labels); one color keeps the contour lines; none draws the lines alone.",
+      "definition": {
+        "view": {
+          "x-range": [-4, 4],
+          "y-range": [-3, 3]
+        },
+        "style": {
+          "grid-major-visible": false,
+          "grid-minor-visible": false,
+          "axis-visible": false,
+          "tick-visible": false,
+          "label-visible": false
+        },
+        "cells": [
+          {
+            "value": "{ text('default', (-3, -2.6)), text('written', (-1, -2.6)), text('one color', (1, -2.6)), text('none', (3, -2.6)) }",
+            "display": {
+              "text-anchor": "center",
+              "text-halo-width": 3
+            }
+          },
+          {
+            "value": "sin(x) * cos(y)",
+            "display": {
+              "omit": "x > -2"
+            }
+          },
+          {
+            "value": "sin(x) * cos(y)",
+            "display": {
+              "scalar-field-color": "colormap(normalize(@value), 'viridis')",
+              "omit": "x < -2 || x > 0",
+              "scalar-field-legend": false
+            }
+          },
+          {
+            "value": "sin(x) * cos(y)",
+            "display": {
+              "scalar-field-color": "#2a9d8f",
+              "omit": "x < 0 || x > 2",
+              "scalar-field-legend": false
+            }
+          },
+          {
+            "value": "sin(x) * cos(y)",
+            "display": {
+              "scalar-field-color": "none",
+              "omit": "x < 2",
+              "scalar-field-legend": false
+            }
+          }
+        ]
+      }
+    },
+    {
+      "caption": "Ranges; a → 2.5",
+      "pins": "normalize fitted to the view refits as a scales the field, a fixed −1..1 saturates, centered keeps 0 in the middle of a diverging map; moving a builds nothing. The bottom band is a row of peaks of height 1, a few pixels across, fitted: each fades out from a bright middle, since the fit follows a peak to its top. Samples on a coarse grid missed the tops, and the peaks were flat dots.",
+      "moves": {
+        "a": 2.5
+      },
+      "definition": {
+        "view": {
+          "x-range": [-4, 4],
+          "y-range": [-3, 3]
+        },
+        "style": {
+          "grid-major-visible": false,
+          "grid-minor-visible": false,
+          "axis-visible": false,
+          "tick-visible": false,
+          "label-visible": false
+        },
+        "cells": [
+          {
+            "value": "{ text('fitted', (-2.6666666666666665, 2.6)), text('fixed −1..1', (0, 2.6)), text('centered', (2.6666666666666665, 2.6)) }",
+            "display": {
+              "text-anchor": "center",
+              "text-halo-width": 3
+            }
+          },
+          {
+            "value": "a := 1",
+            "slider": {
+              "min": 0.5,
+              "max": 3
+            }
+          },
+          {
+            "value": "a * sin(x) * cos(y)",
+            "display": {
+              "scalar-field-color": "colormap(normalize(@value), 'viridis')",
+              "omit": "x > -1.3333333333333333 || y < -1.5",
+              "scalar-field-legend": false
+            }
+          },
+          {
+            "value": "a * sin(x) * cos(y)",
+            "display": {
+              "scalar-field-color": "colormap(normalize(@value, -1, 1), 'viridis')",
+              "omit": "x < -1.3333333333333333 || x > 1.3333333333333333 || y < -1.5",
+              "scalar-field-legend": false
+            }
+          },
+          {
+            "value": "a * sin(x) * cos(y)",
+            "display": {
+              "scalar-field-color": "colormap(centered(@value), 'coolwarm')",
+              "omit": "x < 1.3333333333333333 || y < -1.5",
+              "scalar-field-legend": false
+            }
+          },
+          {
+            "value": "exp(-75 * (sin(2 * x)^2 + 4 * (y + 2.25)^2))",
+            "display": {
+              "scalar-field-color": "colormap(normalize(@value), 'viridis')",
+              "scalar-field-contour-step": 0,
+              "omit": "y > -1.5",
+              "scalar-field-legend": false
+            }
+          }
+        ]
+      }
+    },
+    {
+      "caption": "Color reads position, no legend; a → 2.5",
+      "pins": "Left half: Magma fitted to the field in view, mixed toward white (written as the string 'white', a CSS color where a color is required) away from the origin; no legend bar, since no bar can show a color that depends on position. Right half: the color is the number normalize(value) alone, a gray from black to white. Both refitted at once when a moves, building nothing.",
+      "moves": {
+        "a": 2.5
+      },
+      "definition": {
+        "view": {
+          "x-range": [-4, 4],
+          "y-range": [-3, 3]
+        },
+        "style": {
+          "grid-major-visible": false,
+          "grid-minor-visible": false,
+          "axis-visible": false,
+          "tick-visible": false,
+          "label-visible": false
+        },
+        "cells": [
+          {
+            "value": "a := 1",
+            "slider": {
+              "min": 0.5,
+              "max": 3
+            }
+          },
+          {
+            "value": "sin(a * x) * cos(y)",
+            "display": {
+              "scalar-field-color": "interpolateOklab(colormap(normalize(@value), 'magma'), 'white', 1 - exp(-(x^2 + y^2) / 8))",
+              "omit": "x > 0"
+            }
+          },
+          {
+            "value": "sin(a * x) * cos(y)",
+            "display": {
+              "scalar-field-color": "normalize(@value)",
+              "omit": "x < 0",
+              "scalar-field-legend": false
+            }
+          }
+        ]
+      }
+    },
+    {
+      "caption": "Undefined color: blank, fallback",
+      "pins": "Where the color expression is undefined (sqrt of a negative) the pixel is not drawn, fill nor lines, and the red curve beneath shows through; fallback names the gray drawn there instead.",
+      "definition": {
+        "view": {
+          "x-range": [-4, 4],
+          "y-range": [-3, 3]
+        },
+        "style": {
+          "grid-major-visible": false,
+          "grid-minor-visible": false,
+          "axis-visible": false,
+          "tick-visible": false,
+          "label-visible": false
+        },
+        "cells": [
+          {
+            "value": "{ text('sqrt(value)', (-2, 2.6)), text('fallback gray', (2, 2.6)) }",
+            "display": {
+              "text-anchor": "center",
+              "text-halo-width": 3
+            }
+          },
+          {
+            "value": "sin(x) * cos(y)",
+            "display": {
+              "scalar-field-color": "colormap(sqrt(@value), 'viridis')",
+              "omit": "x > 0",
+              "scalar-field-legend": false
+            }
+          },
+          {
+            "value": "sin(x) * cos(y)",
+            "display": {
+              "scalar-field-color": "fallback(colormap(sqrt(@value), 'viridis'), color('gray'))",
+              "omit": "x < 0",
+              "scalar-field-legend": false
+            }
+          },
+          {
+            "value": "y = 2 * sin(x)",
+            "display": {
+              "line-color": "#d62728",
+              "line-width": 3
+            }
+          }
+        ]
+      }
+    },
+    {
+      "caption": "if with no last value; n → 0",
+      "pins": "if(r < 2, if(n > 0.5, sqrt(xy), sqrt(−xy))): no value outside the disc, nor where sqrt is not real, so those pixels are transparent; the slider's condition switches quadrants at n = 0 with no new shader.",
+      "moves": {
+        "n": 0
+      },
+      "definition": {
+        "view": {
+          "x-range": [-3, 3],
+          "y-range": [-3, 3],
+          "aspect": 1
+        },
+        "style": {
+          "grid-major-visible": false,
+          "grid-minor-visible": false,
+          "axis-visible": false,
+          "tick-visible": false,
+          "label-visible": false
+        },
+        "cells": [
+          {
+            "value": "{ text('n = 0: sqrt(−xy) in r < 2', (-3.9, 2.7)) }",
+            "display": {
+              "text-anchor": "left",
+              "text-halo-width": 3
+            }
+          },
+          {
+            "value": "if(x^2 + y^2 < 4, if(n > 0.5, sqrt(x * y), sqrt(-x * y)))",
+            "display": {
+              "scalar-field-color": "colormap(normalize(@value, 0, 2), 'viridis')",
+              "scalar-field-legend": false
+            }
+          },
+          {
+            "value": "y = if(n > 0.5, sin(x), cos(x))"
+          },
+          {
+            "value": "n := 1",
+            "slider": {
+              "min": 0,
+              "max": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "caption": "Gradient and map by a slider; h → 250",
+      "pins": "gradient through three colors in Oklab, the middle one's hue read from h, computed per pixel: smooth with no hard band edges; moving h turns the middle color from pale yellow to pale blue and builds nothing. Right quarter: the map's name is chosen by h, viridis then magma, with its legend, and that builds nothing either.",
+      "moves": {
+        "h": 250
+      },
+      "definition": {
+        "view": {
+          "x-range": [-4, 4],
+          "y-range": [-3, 3]
+        },
+        "style": {
+          "grid-major-visible": false,
+          "grid-minor-visible": false,
+          "axis-visible": false,
+          "tick-visible": false,
+          "label-visible": false
+        },
+        "cells": [
+          {
+            "value": "{ text('oklab: navy, oklch(0.92, 0.08, h), tomato', (-3.9, 2.7)) }",
+            "display": {
+              "text-anchor": "left",
+              "text-halo-width": 3
+            }
+          },
+          {
+            "value": "h := 90",
+            "slider": {
+              "min": 0,
+              "max": 360
+            }
+          },
+          {
+            "value": "sin(x) * cos(y)",
+            "display": {
+              "scalar-field-color": "gradient('oklab', normalize(@value, -1, 1), color('navy'), oklch(0.92, 0.08, h), color('tomato'))",
+              "scalar-field-legend": false,
+              "omit": "x > 2"
+            }
+          },
+          {
+            "value": "sin(x) * cos(y)",
+            "display": {
+              "scalar-field-color": "colormap(normalize(@value, -1, 1), if(h > 180, 'magma', 'viridis'))",
+              "omit": "x < 2"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "caption": "Opacity: 0.5, over the plane; r → 3",
+      "pins": "scalar-field-opacity as a number and as an expression of position (a Gaussian of radius r), over a red curve drawn beneath; moving r builds nothing.",
+      "moves": {
+        "r": 3
+      },
+      "definition": {
+        "view": {
+          "x-range": [-4, 4],
+          "y-range": [-3, 3]
+        },
+        "style": {
+          "grid-major-visible": false,
+          "grid-minor-visible": false,
+          "axis-visible": false,
+          "tick-visible": false,
+          "label-visible": false
+        },
+        "cells": [
+          {
+            "value": "{ text('0.5', (-2, 2.6)), text('exp(−d²/r²)', (2, 2.6)) }",
+            "display": {
+              "text-anchor": "center",
+              "text-halo-width": 3
+            }
+          },
+          {
+            "value": "r := 1.5",
+            "slider": {
+              "min": 0.3,
+              "max": 4
+            }
+          },
+          {
+            "value": "sin(x) * cos(y)",
+            "display": {
+              "scalar-field-color": "colormap(normalize(@value, -1, 1), 'viridis')",
+              "scalar-field-opacity": "if(x < 0, 0.5, exp(-((x - 2)^2 + y^2) / r^2))",
+              "scalar-field-legend": false
+            }
+          },
+          {
+            "value": "y = 2 * sin(3 * x)",
+            "display": {
+              "line-width": 3,
+              "line-color": "#d62728"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "caption": "Opacity not real: sqrt(x), sqrt(a); a → −0.5",
+      "pins": "scalar-field-opacity sqrt(x) per pixel: transparent for x < 0, fading in from x = 0, and its fitted color range left out where it is not drawn. A gray field beneath with opacity sqrt(a), a slider's value: at a = −0.5 it is not drawn (a warning names a), the red curve shows through, and nothing is rebuilt.",
+      "moves": {
+        "a": -0.5
+      },
+      "definition": {
+        "view": {
+          "x-range": [-3, 3],
+          "y-range": [-2.25, 2.25]
+        },
+        "style": {
+          "grid-major-visible": false,
+          "grid-minor-visible": false,
+          "axis-visible": false,
+          "tick-visible": false,
+          "label-visible": false
+        },
+        "cells": [
+          {
+            "value": "a := 0.5",
+            "slider": {
+              "min": -1,
+              "max": 1
+            }
+          },
+          {
+            "value": "y = 1.5 * sin(2 * x)",
+            "display": {
+              "line-width": 3,
+              "line-color": "#d62728"
+            }
+          },
+          {
+            "value": "cos(x * y)",
+            "display": {
+              "scalar-field-opacity": "sqrt(a)",
+              "scalar-field-color": "colormap(normalize(@value, -1, 1), 'gray')",
+              "scalar-field-legend": false,
+              "scalar-field-contour-step": 0
+            }
+          },
+          {
+            "value": "sin(x) * y",
+            "display": {
+              "scalar-field-opacity": "sqrt(x)",
+              "scalar-field-legend": false,
+              "scalar-field-contour-step": 0
+            }
+          },
+          {
+            "value": "text('sqrt(x): not drawn', (-1.5, 1.95))",
+            "display": {
+              "text-anchor": "center",
+              "text-halo-width": 3
+            }
+          }
+        ]
+      }
+    },
+    {
+      "caption": "Shading; s → 1.5, k → 1",
+      "pins": "scalar-field-shading-strength s and -exponent k from sliders: bands lighten and darken the fill keeping its hue (the right half is the bare fill, strength 0); moving s and k builds nothing.",
+      "moves": {
+        "s": 1.5,
+        "k": 1
+      },
+      "definition": {
+        "view": {
+          "x-range": [-4, 4],
+          "y-range": [-3, 3]
+        },
+        "style": {
+          "grid-major-visible": false,
+          "grid-minor-visible": false,
+          "axis-visible": false,
+          "tick-visible": false,
+          "label-visible": false
+        },
+        "cells": [
+          {
+            "value": "{ text('strength s = 1.5, exponent k = 1', (-3.9, 2.7)), text('strength 0', (0.1, -2.7)) }",
+            "display": {
+              "text-anchor": "left",
+              "text-halo-width": 3
+            }
+          },
+          {
+            "value": "s := 0.5",
+            "slider": {
+              "min": 0,
+              "max": 4
+            }
+          },
+          {
+            "value": "k := 4",
+            "slider": {
+              "min": 1,
+              "max": 8
+            }
+          },
+          {
+            "value": "x^2 + y^2 - x * y",
+            "display": {
+              "scalar-field-color": "colormap(normalize(@value, 0, 12), 'viridis')",
+              "scalar-field-shading-strength": "s",
+              "scalar-field-shading-exponent": "k",
+              "omit": "x > 0",
+              "scalar-field-legend": false
+            }
+          },
+          {
+            "value": "x^2 + y^2 - x * y",
+            "display": {
+              "scalar-field-color": "colormap(normalize(@value, 0, 12), 'viridis')",
+              "omit": "x < 0",
+              "scalar-field-legend": false
+            }
+          }
+        ]
+      }
+    },
+    {
+      "caption": "Clip to a polygon of points; (a, b) → (−1.5, 0.5)",
+      "pins": "omit !inpolygon(z, …) with vertices written as points, one of them (a, b) on two sliders: the clip and the outline move together, non-convex after the move, and build nothing.",
+      "moves": {
+        "a": -1.5,
+        "b": 0.5
+      },
+      "definition": {
+        "view": {
+          "x-range": [-4, 4],
+          "y-range": [-3, 3],
+          "aspect": 1
+        },
+        "style": {
+          "grid-major-visible": false,
+          "grid-minor-visible": false,
+          "axis-visible": false,
+          "tick-visible": false,
+          "label-visible": false
+        },
+        "cells": [
+          {
+            "value": "{ text('(a, b)', (a, b + 0.3)) }",
+            "display": {
+              "text-anchor": "center",
+              "text-halo-width": 3
+            }
+          },
+          {
+            "value": "a := 2.5",
+            "slider": {
+              "min": -3,
+              "max": 3.5
+            }
+          },
+          {
+            "value": "b := 2",
+            "slider": {
+              "min": -2.5,
+              "max": 2.5
+            }
+          },
+          {
+            "value": "sin(2 * x) * cos(2 * y)",
+            "display": {
+              "scalar-field-color": "colormap(normalize(@value, -1, 1), 'viridis')",
+              "omit": "!inpolygon(z, (-3, -2), (3, -2), (a, b), (-2, 2.5))",
+              "scalar-field-contour-step": 0,
+              "scalar-field-legend": false
+            }
+          },
+          {
+            "value": "polygon([(-3, -2), (3, -2), (a, b), (-2, 2.5)])",
+            "display": {
+              "polygon-line-width": 2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "caption": "A list kept by a slider, per pixel; a → 11",
+      "pins": "A field reads a list whose condition follows a: the greatest kept j·x/4 by a loop, and L[floor(x/2)] of the odd j < a counted per pixel; moving a writes uniforms only.",
+      "moves": {
+        "a": 11
+      },
+      "steps": 5,
+      "definition": {
+        "view": {
+          "x-range": [-1, 11],
+          "y-range": [0, 12]
+        },
+        "style": {
+          "grid-major-visible": false,
+          "grid-minor-visible": false,
+          "axis-visible": false,
+          "tick-visible": false,
+          "label-visible": false
+        },
+        "cells": [
+          {
+            "value": "{ text('y = max(j·x/4), y = L[floor(x/2)]', (-0.8, 11.3)) }",
+            "display": {
+              "text-anchor": "left",
+              "text-halo-width": 3
+            }
+          },
+          {
+            "value": "a := 6",
+            "slider": {
+              "min": 0,
+              "max": 12,
+              "step": 1
+            }
+          },
+          {
+            "value": "L := [ j : j in 1..10, j % 2 == 1, j < a ]"
+          },
+          {
+            "value": "(y - max([ j * x / 4 : j in 1..10, j < a ])) * (y - L[floor(x / 2)])",
+            "display": {
+              "scalar-field-color": "colormap(normalize(@value, -40, 40), 'viridis')",
+              "scalar-field-legend": false
+            }
+          }
+        ]
+      }
+    },
+    {
+      "caption": "Index past a list's end; k → 2, n → 5",
+      "pins": "L[k] read from a uniform and L[floor(x/2)] per pixel: an index past the end is NaN and the field is not drawn there (left of x = 0, from x = 6 on, and the whole band above y = 10 once k + 1 is past the end); the loop for max over 1..n follows n; moving k and n builds nothing.",
+      "moves": {
+        "k": 2,
+        "n": 5
+      },
+      "steps": 4,
+      "definition": {
+        "view": {
+          "x-range": [-1, 7],
+          "y-range": [0, 12]
+        },
+        "style": {
+          "grid-major-visible": false,
+          "grid-minor-visible": false,
+          "axis-visible": false,
+          "tick-visible": false,
+          "label-visible": false
+        },
+        "cells": [
+          {
+            "value": "{ text('y > 10: 0·L[k + 1], blank at k = 2', (-0.9, 11.6)), text('blank: x < 0 and x ≥ 6', (3, 0.5)) }",
+            "display": {
+              "text-anchor": "left",
+              "text-halo-width": 3
+            }
+          },
+          {
+            "value": "k := 1",
+            "slider": {
+              "min": 0,
+              "max": 3,
+              "step": 1
+            }
+          },
+          {
+            "value": "n := 3",
+            "slider": {
+              "min": 1,
+              "max": 5,
+              "step": 1
+            }
+          },
+          {
+            "value": "L := [1, 4, 9]"
+          },
+          {
+            "value": "(y - L[floor(x / 2)] - L[k]) * (y - max([ j * x : j in 1..n ]) / 4)",
+            "display": {
+              "scalar-field-color": "colormap(normalize(@value, -40, 40), 'viridis')",
+              "omit": "y > 10",
+              "scalar-field-legend": false
+            }
+          },
+          {
+            "value": "y - 11 + 0 * L[k + 1]",
+            "display": {
+              "omit": "y < 10",
+              "scalar-field-color": "colormap(normalize(@value, -1, 1), 'viridis')",
+              "scalar-field-legend": false
+            }
+          }
+        ]
+      }
+    },
+    {
+      "caption": "Every color map, t from 0 to 1",
+      "pins": "Each interpolate… map along a 14 px line from t = 0 to 1, colored per sample.",
+      "definition": {
+        "view": {
+          "x-range": [0, 2],
+          "y-range": [-0.6, 11.6]
+        },
+        "style": {
+          "grid-major-visible": false,
+          "grid-minor-visible": false,
+          "axis-visible": false,
+          "tick-visible": false,
+          "label-visible": false
+        },
+        "cells": [
+          {
+            "value": "{ text('Viridis', (0.42, 11)), text('Magma', (0.42, 10)), text('Inferno', (0.42, 9)), text('Plasma', (0.42, 8)), text('Cividis', (0.42, 7)), text('Turbo', (0.42, 6)), text('Coolwarm', (0.42, 5)), text('RdBu', (0.42, 4)), text('Spectral', (0.42, 3)), text('Rainbow', (0.42, 2)), text('Sinebow', (0.42, 1)), text('Wheel', (0.42, 0)), text('Gray', (1.42, 11)), text('Cubehelix', (1.42, 10)), text('Ember', (1.42, 9)), text('Frostfire', (1.42, 8)), text('Iris', (1.42, 7)), text('Lantern', (1.42, 6)), text('Redshift', (1.42, 5)), text('Frostfire light', (1.42, 4)), text('Iris light', (1.42, 3)), text('Lantern light', (1.42, 2)), text('Redshift light', (1.42, 1)) }",
+            "display": {
+              "text-anchor": "right",
+              "text-halo-width": 0
+            }
+          },
+          {
+            "value": "{ (0.47 + 0.48 * t, 11) : 0 <= t <= 1 }",
+            "display": {
+              "line-color": "colormap(t, 'viridis')",
+              "line-width": 14
+            }
+          },
+          {
+            "value": "{ (0.47 + 0.48 * t, 10) : 0 <= t <= 1 }",
+            "display": {
+              "line-color": "colormap(t, 'magma')",
+              "line-width": 14
+            }
+          },
+          {
+            "value": "{ (0.47 + 0.48 * t, 9) : 0 <= t <= 1 }",
+            "display": {
+              "line-color": "colormap(t, 'inferno')",
+              "line-width": 14
+            }
+          },
+          {
+            "value": "{ (0.47 + 0.48 * t, 8) : 0 <= t <= 1 }",
+            "display": {
+              "line-color": "colormap(t, 'plasma')",
+              "line-width": 14
+            }
+          },
+          {
+            "value": "{ (0.47 + 0.48 * t, 7) : 0 <= t <= 1 }",
+            "display": {
+              "line-color": "colormap(t, 'cividis')",
+              "line-width": 14
+            }
+          },
+          {
+            "value": "{ (0.47 + 0.48 * t, 6) : 0 <= t <= 1 }",
+            "display": {
+              "line-color": "colormap(t, 'turbo')",
+              "line-width": 14
+            }
+          },
+          {
+            "value": "{ (0.47 + 0.48 * t, 5) : 0 <= t <= 1 }",
+            "display": {
+              "line-color": "colormap(t, 'coolwarm')",
+              "line-width": 14
+            }
+          },
+          {
+            "value": "{ (0.47 + 0.48 * t, 4) : 0 <= t <= 1 }",
+            "display": {
+              "line-color": "colormap(t, 'rdbu')",
+              "line-width": 14
+            }
+          },
+          {
+            "value": "{ (0.47 + 0.48 * t, 3) : 0 <= t <= 1 }",
+            "display": {
+              "line-color": "colormap(t, 'spectral')",
+              "line-width": 14
+            }
+          },
+          {
+            "value": "{ (0.47 + 0.48 * t, 2) : 0 <= t <= 1 }",
+            "display": {
+              "line-color": "colormap(t, 'rainbow')",
+              "line-width": 14
+            }
+          },
+          {
+            "value": "{ (0.47 + 0.48 * t, 1) : 0 <= t <= 1 }",
+            "display": {
+              "line-color": "colormap(t, 'sinebow')",
+              "line-width": 14
+            }
+          },
+          {
+            "value": "{ (0.47 + 0.48 * t, 0) : 0 <= t <= 1 }",
+            "display": {
+              "line-color": "colormap(t, 'wheel')",
+              "line-width": 14
+            }
+          },
+          {
+            "value": "{ (1.47 + 0.48 * t, 11) : 0 <= t <= 1 }",
+            "display": {
+              "line-color": "colormap(t, 'gray')",
+              "line-width": 14
+            }
+          },
+          {
+            "value": "{ (1.47 + 0.48 * t, 10) : 0 <= t <= 1 }",
+            "display": {
+              "line-color": "colormap(t, 'cubehelix')",
+              "line-width": 14
+            }
+          },
+          {
+            "value": "{ (1.47 + 0.48 * t, 9) : 0 <= t <= 1 }",
+            "display": {
+              "line-color": "colormap(t, 'ember')",
+              "line-width": 14
+            }
+          },
+          {
+            "value": "{ (1.47 + 0.48 * t, 8) : 0 <= t <= 1 }",
+            "display": {
+              "line-color": "colormap(t, 'frostfire')",
+              "line-width": 14
+            }
+          },
+          {
+            "value": "{ (1.47 + 0.48 * t, 7) : 0 <= t <= 1 }",
+            "display": {
+              "line-color": "colormap(t, 'iris')",
+              "line-width": 14
+            }
+          },
+          {
+            "value": "{ (1.47 + 0.48 * t, 6) : 0 <= t <= 1 }",
+            "display": {
+              "line-color": "colormap(t, 'lantern')",
+              "line-width": 14
+            }
+          },
+          {
+            "value": "{ (1.47 + 0.48 * t, 5) : 0 <= t <= 1 }",
+            "display": {
+              "line-color": "colormap(t, 'redshift')",
+              "line-width": 14
+            }
+          },
+          {
+            "value": "{ (1.47 + 0.48 * t, 4) : 0 <= t <= 1 }",
+            "display": {
+              "line-color": "colormap(t, 'frostfireLight')",
+              "line-width": 14
+            }
+          },
+          {
+            "value": "{ (1.47 + 0.48 * t, 3) : 0 <= t <= 1 }",
+            "display": {
+              "line-color": "colormap(t, 'irisLight')",
+              "line-width": 14
+            }
+          },
+          {
+            "value": "{ (1.47 + 0.48 * t, 2) : 0 <= t <= 1 }",
+            "display": {
+              "line-color": "colormap(t, 'lanternLight')",
+              "line-width": 14
+            }
+          },
+          {
+            "value": "{ (1.47 + 0.48 * t, 1) : 0 <= t <= 1 }",
+            "display": {
+              "line-color": "colormap(t, 'redshiftLight')",
+              "line-width": 14
+            }
+          }
+        ]
+      }
+    },
+    {
+      "caption": "Blends, gradients, normalize, fallback, oklch, alpha",
+      "pins": "Two-color blends and three-stop gradients in each space (oklab, srgb, linear; the oklab ones with their colors written as bare CSS strings), normalize clamped outside 0.3..0.7, fallback gray where sqrt is undefined, an oklch hue turn, withAlpha over a red line; each along a line from t = 0 to 1.",
+      "definition": {
+        "view": {
+          "x-range": [0, 1],
+          "y-range": [-0.6, 9.6]
+        },
+        "style": {
+          "grid-major-visible": false,
+          "grid-minor-visible": false,
+          "axis-visible": false,
+          "tick-visible": false,
+          "label-visible": false
+        },
+        "cells": [
+          {
+            "value": "{ text('interpolateOklab', (0.4, 9)), text('interpolateSRGB', (0.4, 8)), text('interpolateLinear', (0.4, 7)), text('gradient oklab', (0.4, 6)), text('gradient srgb', (0.4, 5)), text('gradient linear', (0.4, 4)), text('normalize(t, 0.3, 0.7)', (0.4, 3)), text('fallback(√(t − ½), gray)', (0.4, 2)), text('oklch(0.7, 0.15, 360t)', (0.4, 1)), text('withAlpha(…, t), red', (0.4, 0)) }",
+            "display": {
+              "text-anchor": "right",
+              "text-halo-width": 0
+            }
+          },
+          {
+            "value": "{ (0.45 + 0.52 * t, 9) : 0 <= t <= 1 }",
+            "display": {
+              "line-color": "interpolateOklab('navy', 'gold', t)",
+              "line-width": 14
+            }
+          },
+          {
+            "value": "{ (0.45 + 0.52 * t, 8) : 0 <= t <= 1 }",
+            "display": {
+              "line-color": "interpolateSRGB(color('navy'), color('gold'), t)",
+              "line-width": 14
+            }
+          },
+          {
+            "value": "{ (0.45 + 0.52 * t, 7) : 0 <= t <= 1 }",
+            "display": {
+              "line-color": "interpolateLinear(color('navy'), color('gold'), t)",
+              "line-width": 14
+            }
+          },
+          {
+            "value": "{ (0.45 + 0.52 * t, 6) : 0 <= t <= 1 }",
+            "display": {
+              "line-color": "gradient('oklab', t, 'navy', 'white', 'tomato')",
+              "line-width": 14
+            }
+          },
+          {
+            "value": "{ (0.45 + 0.52 * t, 5) : 0 <= t <= 1 }",
+            "display": {
+              "line-color": "gradient('srgb', t, color('navy'), color('white'), color('tomato'))",
+              "line-width": 14
+            }
+          },
+          {
+            "value": "{ (0.45 + 0.52 * t, 4) : 0 <= t <= 1 }",
+            "display": {
+              "line-color": "gradient('linear', t, color('navy'), color('white'), color('tomato'))",
+              "line-width": 14
+            }
+          },
+          {
+            "value": "{ (0.45 + 0.52 * t, 3) : 0 <= t <= 1 }",
+            "display": {
+              "line-color": "colormap(normalize(t, 0.3, 0.7), 'viridis')",
+              "line-width": 14
+            }
+          },
+          {
+            "value": "{ (0.45 + 0.52 * t, 2) : 0 <= t <= 1 }",
+            "display": {
+              "line-color": "fallback(colormap(sqrt(t - 0.5), 'viridis'), color('gray'))",
+              "line-width": 14
+            }
+          },
+          {
+            "value": "{ (0.45 + 0.52 * t, 1) : 0 <= t <= 1 }",
+            "display": {
+              "line-color": "oklch(0.7, 0.15, 360 * t)",
+              "line-width": 14
+            }
+          },
+          {
+            "value": "{ (0.45 + 0.52 * t, 0) : 0 <= t <= 1 }",
+            "display": {
+              "line-color": "withAlpha(colormap(t, 'viridis'), t)",
+              "line-width": 14
+            }
+          },
+          {
+            "value": "segment((0.4, 0), (1, 0))",
+            "display": {
+              "line-color": "#ff0000",
+              "line-width": 4
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

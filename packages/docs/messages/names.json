@@ -1,0 +1,1468 @@
+[
+  {
+    "code": "undefined-name",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = a * x"
+        }
+      ]
+    },
+    "message": "`a` is not defined; to give it a value add a cell `a := 1`",
+    "marks": "a",
+    "fixes": [
+      {
+        "title": "Add a slider `a`",
+        "after": {
+          "cells": [
+            {
+              "value": "y = a * x"
+            },
+            {
+              "value": "a := 1",
+              "slider": {
+                "min": -5,
+                "max": 5
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "undefined-name",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = Sin(x)"
+        }
+      ]
+    },
+    "message": "`Sin` is not defined; did you mean `sin`?",
+    "marks": "Sin",
+    "fixes": [
+      {
+        "title": "Write `sin`",
+        "after": {
+          "cells": [
+            {
+              "value": "y = sin(x)"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "undefined-name",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = besslj(1, x)"
+        }
+      ]
+    },
+    "message": "`besslj` is not defined; did you mean `besselj`?",
+    "marks": "besslj",
+    "fixes": [
+      {
+        "title": "Write `besselj`",
+        "after": {
+          "cells": [
+            {
+              "value": "y = besselj(1, x)"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "undefined-name",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = besslj(1, x)"
+        }
+      ]
+    },
+    "message": "`besslj` is not defined; did you mean `besselj`? It is in the extended math library, which is not loaded here",
+    "marks": "besslj",
+    "libraries": []
+  },
+  {
+    "code": "undefined-name",
+    "definition": {
+      "cells": [
+        {
+          "value": "velocity := 2"
+        },
+        {
+          "value": "y = velocty * x"
+        }
+      ]
+    },
+    "message": "`velocty` is not defined; did you mean `velocity`? For a new name add a cell `velocty := 1`",
+    "marks": "velocty",
+    "fixes": [
+      {
+        "title": "Write `velocity`",
+        "after": {
+          "cells": [
+            {
+              "value": "velocity := 2"
+            },
+            {
+              "value": "y = velocity * x"
+            }
+          ]
+        }
+      },
+      {
+        "title": "Add a slider `velocty`",
+        "after": {
+          "cells": [
+            {
+              "value": "velocity := 2"
+            },
+            {
+              "value": "y = velocty * x"
+            },
+            {
+              "value": "velocty := 1",
+              "slider": {
+                "min": -5,
+                "max": 5
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "undefined-name",
+    "definition": {
+      "cells": [
+        {
+          "value": "rata := 1"
+        },
+        {
+          "value": "ratb := 2"
+        },
+        {
+          "value": "y = rate * x"
+        }
+      ]
+    },
+    "message": "`rate` is not defined; did you mean `rata` or `ratb`? For a new name add a cell `rate := 1`",
+    "marks": "rate",
+    "fixes": [
+      {
+        "title": "Write `rata`",
+        "after": {
+          "cells": [
+            {
+              "value": "rata := 1"
+            },
+            {
+              "value": "ratb := 2"
+            },
+            {
+              "value": "y = rata * x"
+            }
+          ]
+        }
+      },
+      {
+        "title": "Write `ratb`",
+        "after": {
+          "cells": [
+            {
+              "value": "rata := 1"
+            },
+            {
+              "value": "ratb := 2"
+            },
+            {
+              "value": "y = ratb * x"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "undefined-name",
+    "definition": {
+      "cells": [
+        {
+          "value": "rata := 1"
+        },
+        {
+          "value": "ratb := 2"
+        },
+        {
+          "value": "ratc := 3"
+        },
+        {
+          "value": "y = rate * x"
+        }
+      ]
+    },
+    "message": "`rate` is not defined; to give it a value add a cell `rate := 1`",
+    "marks": "rate",
+    "fixes": [
+      {
+        "title": "Add a slider `rate`",
+        "after": {
+          "cells": [
+            {
+              "value": "rata := 1"
+            },
+            {
+              "value": "ratb := 2"
+            },
+            {
+              "value": "ratc := 3"
+            },
+            {
+              "value": "y = rate * x"
+            },
+            {
+              "value": "rate := 1",
+              "slider": {
+                "min": -5,
+                "max": 5
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "undefined-name",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = ln(x)"
+        }
+      ]
+    },
+    "message": "`ln` is not defined; it is written `log` here",
+    "marks": "ln",
+    "fixes": [
+      {
+        "title": "Write `log`",
+        "after": {
+          "cells": [
+            {
+              "value": "y = log(x)"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "undefined-name",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = ctg(x)"
+        }
+      ]
+    },
+    "message": "`ctg` is not defined; it is written `cot` here",
+    "marks": "ctg",
+    "fixes": [
+      {
+        "title": "Write `cot`",
+        "after": {
+          "cells": [
+            {
+              "value": "y = cot(x)"
+            }
+          ]
+        }
+      }
+    ],
+    "libraries": []
+  },
+  {
+    "code": "undefined-name",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = zeta(x)"
+        }
+      ]
+    },
+    "message": "`zeta` is not defined; it is written `riemannZeta` here, in the extended math library, which is not loaded",
+    "marks": "zeta",
+    "libraries": []
+  },
+  {
+    "code": "undefined-name",
+    "definition": {
+      "cells": [
+        {
+          "value": "a := sum(1 / k^2, k in 1..infinity)"
+        }
+      ]
+    },
+    "message": "`infinity` is not defined; infinity has no name here, so write a large number, as in `10^6`",
+    "marks": "infinity"
+  },
+  {
+    "code": "undefined-name",
+    "definition": {
+      "cells": [
+        {
+          "value": "rectangle((0, 0), (2, 1))"
+        }
+      ]
+    },
+    "message": "`rectangle` is not defined; write its four corners, as in `polygon((0, 0), (2, 0), (2, 1), (0, 1))`",
+    "marks": "rectangle"
+  },
+  {
+    "code": "undefined-name",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = q"
+        }
+      ]
+    },
+    "message": "`q` is not defined; to give it a value add a cell `q := 1`",
+    "marks": "q",
+    "fixes": [
+      {
+        "title": "Add a slider `q`",
+        "after": {
+          "cells": [
+            {
+              "value": "y = q"
+            },
+            {
+              "value": "q := 1",
+              "slider": {
+                "min": -5,
+                "max": 5
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "undefined-name",
+    "definition": {
+      "cells": [
+        {
+          "value": "(cos(t), sin(t))"
+        }
+      ]
+    },
+    "message": "`t` is not defined; to draw the curve write `{ (cos(t), sin(t)) : 0 <= t <= 2*pi }`, or to give `t` a value add a cell `t := 1`",
+    "marks": "t",
+    "fixes": [
+      {
+        "title": "Draw it for `t` from 0 to 2*pi",
+        "after": {
+          "cells": [
+            {
+              "value": "{ (cos(t), sin(t)) : 0 <= t <= 2*pi }"
+            }
+          ]
+        }
+      },
+      {
+        "title": "Add a slider `t`",
+        "after": {
+          "cells": [
+            {
+              "value": "(cos(t), sin(t))"
+            },
+            {
+              "value": "t := 1",
+              "slider": {
+                "min": -5,
+                "max": 5
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "undefined-name",
+    "definition": {
+      "cells": [
+        {
+          "value": "circle(c, 1)"
+        }
+      ]
+    },
+    "message": "`c` is not defined; to give it a value add a cell `c := (1, 2)`",
+    "marks": "c"
+  },
+  {
+    "code": "undefined-name",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = nosuchfn(x)"
+        }
+      ]
+    },
+    "message": "`nosuchfn` is not defined; check its spelling, or define it in a cell of its own, as in `nosuchfn(x) := x^2`",
+    "marks": "nosuchfn"
+  },
+  {
+    "code": "undefined-name",
+    "definition": {
+      "cells": [
+        {
+          "value": "point(1, 2)"
+        }
+      ]
+    },
+    "message": "a point needs no function: `(1, 2)` is the point, and a cell or a list with it draws it",
+    "marks": "point",
+    "fixes": [
+      {
+        "title": "Remove `point`",
+        "after": {
+          "cells": [
+            {
+              "value": "(1, 2)"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "undefined-name",
+    "definition": {
+      "cells": [
+        {
+          "shader": "fn mainImage(fragCoord: vec2f, p: vec2f) -> vec4f { return vec4f(u.k); }"
+        }
+      ]
+    },
+    "message": "`u.k` reads `k`, which is not defined; to give it a value add a cell `k := 1`",
+    "marks": "u.k",
+    "fixes": [
+      {
+        "title": "Add a slider `k`",
+        "after": {
+          "cells": [
+            {
+              "shader": "fn mainImage(fragCoord: vec2f, p: vec2f) -> vec4f { return vec4f(u.k); }"
+            },
+            {
+              "value": "k := 1",
+              "slider": {
+                "min": -5,
+                "max": 5
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "undefined-name",
+    "definition": {
+      "cells": [
+        {
+          "id": "wave",
+          "value": "y = sin(x)"
+        },
+        {
+          "shader": "fn mainImage(fragCoord: vec2f, p: vec2f) -> vec4f { return vec4f(u.wave); }"
+        }
+      ]
+    },
+    "message": "`wave` is a cell's id, not a name `u` can read; define a name in a cell, as in `k := 1`, and write `u.k`",
+    "marks": "u.wave"
+  },
+  {
+    "code": "system-value-name",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = sin(x + time)"
+        }
+      ]
+    },
+    "message": "`time` is not defined; the system's time is written `@time`",
+    "marks": "time",
+    "fixes": [
+      {
+        "title": "Write `@time`",
+        "after": {
+          "cells": [
+            {
+              "value": "y = sin(x + @time)"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "system-value-name",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = if(theme == 'dark', x, 2 * x)"
+        }
+      ]
+    },
+    "message": "`theme` is not defined; light or dark is written `@colorScheme`, as in `@colorScheme == 'dark'`",
+    "marks": "theme",
+    "fixes": [
+      {
+        "title": "Write `@colorScheme`",
+        "after": {
+          "cells": [
+            {
+              "value": "y = if(@colorScheme == 'dark', x, 2 * x)"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "system-name-scope",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = x * @value"
+        }
+      ]
+    },
+    "message": "`@value` has no value here; it works only in a cell's `display` settings, such as a color; write a number or a name of your own",
+    "marks": "@value"
+  },
+  {
+    "code": "system-name-scope",
+    "definition": {
+      "cells": [
+        {
+          "value": "a := @cell"
+        },
+        {
+          "value": "y = a * x"
+        }
+      ]
+    },
+    "message": "`@cell` is a cell's place among the cells that draw, and this cell draws nothing; write `@cell` in the cell that draws, or a number here",
+    "marks": "@cell"
+  },
+  {
+    "code": "unknown-system-name",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = sin(x + @tme)"
+        }
+      ]
+    },
+    "message": "`@tme` is not a value the system provides; did you mean `@time`?",
+    "marks": "@tme",
+    "fixes": [
+      {
+        "title": "Write `@time`",
+        "after": {
+          "cells": [
+            {
+              "value": "y = sin(x + @time)"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "unknown-system-name",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = @amplitude * x"
+        }
+      ]
+    },
+    "message": "`@amplitude` is not a value the system provides; for a name of your own write `amplitude`, and define it in a cell, as in `amplitude := 1`",
+    "marks": "@amplitude"
+  },
+  {
+    "code": "screen-name-elsewhere",
+    "definition": {
+      "cells": [
+        {
+          "value": "q = sin(p)",
+          "display": {
+            "axes": ["p", "q"]
+          }
+        },
+        {
+          "value": "y = p^2"
+        }
+      ]
+    },
+    "message": "`p` is defined only in the cell whose `display.axes` lists it; here write `x`",
+    "marks": "p",
+    "fixes": [
+      {
+        "title": "Write `x`",
+        "after": {
+          "cells": [
+            {
+              "value": "q = sin(p)",
+              "display": {
+                "axes": ["p", "q"]
+              }
+            },
+            {
+              "value": "y = x^2"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "removed-name",
+    "definition": {
+      "cells": [
+        {
+          "value": "arrow((0, 0), (1, 1))"
+        }
+      ]
+    },
+    "message": "`arrow(p, q)` is removed: an arrow is `segment(p, q)` with `\"line-head\": \"end\"` in its display",
+    "marks": "arrow"
+  },
+  {
+    "code": "removed-name",
+    "definition": {
+      "cells": [
+        {
+          "value": "x * y",
+          "display": {
+            "scalar-field-color": "interpolateViridis(@value)"
+          }
+        }
+      ]
+    },
+    "message": "`interpolateViridis` is not defined; write `colormap(…, 'viridis')`, with the same argument in place of `…`",
+    "marks": "interpolateViridis"
+  },
+  {
+    "code": "library-not-loaded",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = besselj0(x)"
+        }
+      ]
+    },
+    "message": "`besselj0` is in the extended math library, which is not loaded here; the code of this web page can load it, with `libraries: [createExtendedLibrary()]` in `Plot.create`",
+    "marks": "besselj0",
+    "libraries": []
+  },
+  {
+    "code": "function-without-arguments",
+    "definition": {
+      "cells": [
+        {
+          "value": "a := length"
+        }
+      ]
+    },
+    "message": "`length` is a function; write what it takes in parentheses, as in `length(L)` for a list `L`",
+    "marks": "length"
+  },
+  {
+    "code": "flow-time",
+    "definition": {
+      "cells": [
+        {
+          "value": "flow((y, -x + cos(t)), (0, 0), 5)"
+        }
+      ]
+    },
+    "message": "`t` is not defined; for running time add a coordinate: define `F(u, v, s) := (v, -u + cos(s), 1)`, then draw `{ (p[0], p[1]) : 0 <= t <= 5, p := flow(F, (0, 0, 0), t) }`",
+    "marks": "t"
+  },
+  {
+    "code": "axis-defined",
+    "definition": {
+      "cells": [
+        {
+          "value": "y := sin(x)"
+        }
+      ]
+    },
+    "message": "`y` is an axis of the view, so a cell cannot define it; to draw the curve write `y = sin(x)`",
+    "marks": "y",
+    "fixes": [
+      {
+        "title": "Write `y = sin(x)`",
+        "after": {
+          "cells": [
+            {
+              "value": "y = sin(x)"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "axis-defined",
+    "definition": {
+      "cells": [
+        {
+          "value": "y := sin(x) + sin(3 * x) / 3 + sin(5 * x) / 5 + sin(7 * x) / 7 + sin(9 * x) / 9"
+        }
+      ]
+    },
+    "message": "`y` is an axis of the view, so a cell cannot define it; to draw the curve write `=` in place of `:=`",
+    "marks": "y",
+    "fixes": [
+      {
+        "title": "Write `=` in place of `:=`",
+        "after": {
+          "cells": [
+            {
+              "value": "y = sin(x) + sin(3 * x) / 3 + sin(5 * x) / 5 + sin(7 * x) / 7 + sin(9 * x) / 9"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "axis-defined",
+    "definition": {
+      "cells": [
+        {
+          "value": "y(t) := t^2"
+        }
+      ]
+    },
+    "message": "`y` is an axis of the view, so a cell cannot define it; use another name, as in `f(x) := x^2`, or draw the curve with `y = …`",
+    "marks": "y"
+  },
+  {
+    "code": "axis-defined",
+    "definition": {
+      "cells": [
+        {
+          "value": "(x, b) := (1, 2)"
+        }
+      ]
+    },
+    "message": "`x` is an axis of the view, so a cell cannot define it; write another name in place of `x`",
+    "marks": "x"
+  },
+  {
+    "code": "defined-twice",
+    "definition": {
+      "cells": [
+        {
+          "value": "a := 1"
+        },
+        {
+          "value": "a := 2"
+        }
+      ]
+    },
+    "message": "`a` is defined already, in a cell above; give this one another name, or delete one of the two",
+    "marks": "a"
+  },
+  {
+    "code": "defined-twice",
+    "definition": {
+      "cells": [
+        {
+          "value": "f(x) := x"
+        },
+        {
+          "value": "f(x) := 2 * x"
+        }
+      ]
+    },
+    "message": "`f` is defined already, in a cell above; give this one another name, or delete one of the two",
+    "marks": "f"
+  },
+  {
+    "code": "name-twice",
+    "definition": {
+      "cells": [
+        {
+          "value": "(a, a) := (1, 2)"
+        }
+      ]
+    },
+    "message": "`a` is named twice in this definition; give one of the two another name",
+    "marks": "a"
+  },
+  {
+    "code": "name-twice",
+    "definition": {
+      "cells": [
+        {
+          "value": "L := [k : k in 1..3, k in 1..5]"
+        }
+      ]
+    },
+    "message": "`k` is named twice in this list; give one of the two another name",
+    "marks": "k"
+  },
+  {
+    "code": "axes-not-applicable",
+    "definition": {
+      "cells": [
+        {
+          "value": "{ (k, k) : k in 1..3 }",
+          "display": {
+            "axes": ["p", "q"]
+          }
+        }
+      ]
+    },
+    "message": "`display.axes` does not apply to a set, as a point's first number is always horizontal; delete `display.axes`"
+  },
+  {
+    "code": "undefined-name",
+    "definition": {
+      "cells": [
+        {
+          "id": "wave",
+          "value": "a := 2"
+        },
+        {
+          "shader": "fn mainImage(fragCoord: vec2f, p: vec2f) -> vec4f { return vec4f(u.wave); }"
+        }
+      ]
+    },
+    "message": "`wave` is a cell's id, not a name `u` can read; write the name that cell defines, `u.a`",
+    "marks": "u.wave"
+  },
+  {
+    "code": "name-replaced",
+    "severity": "warning",
+    "definition": {
+      "cells": [
+        {
+          "value": "e := 2.5"
+        }
+      ]
+    },
+    "message": "this replaces the constant `e ≈ 2.71828` in every cell; to keep both, give this one another name",
+    "marks": "e"
+  },
+  {
+    "code": "name-replaced",
+    "severity": "warning",
+    "definition": {
+      "cells": [
+        {
+          "value": "sin(t) := t"
+        }
+      ]
+    },
+    "message": "this replaces the function `sin` in every cell; to keep both, give this one another name",
+    "marks": "sin"
+  },
+  {
+    "code": "name-replaced",
+    "severity": "info",
+    "definition": {
+      "cells": [
+        {
+          "value": "circle := 3"
+        }
+      ]
+    },
+    "message": "this replaces the drawing `circle(c, r)` in every cell; to keep both, give this one another name",
+    "marks": "circle"
+  },
+  {
+    "code": "name-replaced",
+    "severity": "warning",
+    "definition": {
+      "cells": [
+        {
+          "value": "rgb := 3"
+        }
+      ]
+    },
+    "message": "this replaces the function `rgb(r, g, b)` in every cell; to keep both, give this one another name",
+    "marks": "rgb"
+  },
+  {
+    "code": "name-replaced",
+    "severity": "warning",
+    "definition": {
+      "cells": [
+        {
+          "value": "if(a, b, c) := a + b + c"
+        }
+      ]
+    },
+    "message": "this replaces the function `if(c, a, b)` in every cell; to keep both, give this one another name",
+    "marks": "if"
+  },
+  {
+    "code": "name-replaced",
+    "severity": "info",
+    "definition": {
+      "cells": [
+        {
+          "value": "z := 2"
+        }
+      ]
+    },
+    "message": "this replaces the view's complex variable `x + i*y` in every cell; to keep both, give this one another name"
+  },
+  {
+    "code": "name-hidden",
+    "severity": "info",
+    "definition": {
+      "cells": [
+        {
+          "value": "k := 3"
+        },
+        {
+          "value": "L := [k^2 : k in 1..5]"
+        }
+      ]
+    },
+    "message": "inside this list `k` is its own variable, not the definition `k`",
+    "marks": "k"
+  },
+  {
+    "code": "name-hidden",
+    "severity": "info",
+    "definition": {
+      "cells": [
+        {
+          "value": "a := sum(e^2, e in 1..5)"
+        }
+      ]
+    },
+    "message": "inside this sum `e` is its own variable, not the constant `e ≈ 2.71828`",
+    "marks": "e"
+  },
+  {
+    "code": "name-hidden",
+    "severity": "warning",
+    "definition": {
+      "cells": [
+        {
+          "value": "sin(e)",
+          "display": {
+            "axes": ["e", "q"]
+          }
+        }
+      ]
+    },
+    "message": "`e` is a direction of the screen in this cell, not the constant `e ≈ 2.71828`; to use that one, put another name in `display.axes`"
+  },
+  {
+    "code": "slider-value",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = sin(x)",
+          "slider": {}
+        }
+      ]
+    },
+    "message": "this cell has no number for a slider to move; put the slider on a cell of its own, such as `a := 1`"
+  },
+  {
+    "code": "slider-value",
+    "definition": {
+      "cells": [
+        {
+          "value": "a := 2 * 3",
+          "slider": {}
+        }
+      ]
+    },
+    "message": "`a` is a slider, so its value is one number and not a formula; write the number, as in `a := 1`"
+  },
+  {
+    "code": "slider-value",
+    "definition": {
+      "cells": [
+        {
+          "value": "f(x) := x^2",
+          "slider": {}
+        }
+      ]
+    },
+    "message": "`f` is a function, and a slider sets a number; put the slider on a cell of its own, such as `a := 1`, and use `a` in `f`"
+  },
+  {
+    "code": "slider-value",
+    "definition": {
+      "cells": [
+        {
+          "value": "(a, b) := (1, 2)",
+          "slider": {}
+        }
+      ]
+    },
+    "message": "a slider sets one number, and this cell defines 2; give each a cell and a slider of its own, such as `a := 1`"
+  },
+  {
+    "code": "name-twice",
+    "definition": {
+      "cells": [
+        {
+          "value": "{ (k, k) : k in 1..3, k in 1..5 }"
+        }
+      ]
+    },
+    "message": "`k` is named twice in this set; give one of the two another name",
+    "marks": "k"
+  },
+  {
+    "code": "name-twice",
+    "definition": {
+      "cells": [
+        {
+          "value": "{ (k, m) : k in 1..3, m := k, m := 2 * k }"
+        }
+      ]
+    },
+    "message": "`m` is named twice in this set; give one of the two another name",
+    "marks": "m"
+  },
+  {
+    "code": "name-twice",
+    "definition": {
+      "cells": [
+        {
+          "value": "a := sum(k, k in 1..3, k in 1..5)"
+        }
+      ]
+    },
+    "message": "`k` is named twice in this sum; give one of the two another name",
+    "marks": "k"
+  },
+  {
+    "code": "name-twice",
+    "definition": {
+      "cells": [
+        {
+          "value": "a := sum(sum(k, k in 1..3), k in 1..5)"
+        }
+      ]
+    },
+    "message": "`k` is taken by the sum, product or set around this sum; name its index something else, such as `j`",
+    "marks": "k"
+  },
+  {
+    "code": "definition-inside",
+    "definition": {
+      "cells": [
+        {
+          "value": "{ (k, g(k)) : k in 1..3, g(u) := u^2 }"
+        }
+      ]
+    },
+    "message": "a set defines names, as in `m := 2 * k`, and not functions; put the function in a cell of its own",
+    "marks": ":="
+  },
+  {
+    "code": "axes-names",
+    "definition": {
+      "cells": [
+        {
+          "value": "sin(p)",
+          "display": {
+            "axes": ["p"]
+          }
+        }
+      ]
+    },
+    "message": "`display.axes` has 1 name, and this view has 2 directions; write one name for each, such as `[\"p\", \"q\"]`"
+  },
+  {
+    "code": "axes-names",
+    "definition": {
+      "cells": [
+        {
+          "value": "sin(p)",
+          "display": {
+            "axes": ["p", "q r"]
+          }
+        }
+      ]
+    },
+    "message": "`q r` in `display.axes` is not a name; write one word for each direction, such as `[\"p\", \"q\"]`"
+  },
+  {
+    "code": "axes-names",
+    "definition": {
+      "cells": [
+        {
+          "value": "sin(p)",
+          "display": {
+            "axes": ["p", "p"]
+          }
+        }
+      ]
+    },
+    "message": "`display.axes` names `p` twice; give each direction a name of its own"
+  },
+  {
+    "code": "i-taken",
+    "definition": {
+      "cells": [
+        {
+          "value": "sin(i)",
+          "display": {
+            "axes": ["i", "q"]
+          }
+        }
+      ]
+    },
+    "message": "`i` is the imaginary unit; use another name, such as `p`, in `display.axes` and in this cell's value"
+  },
+  {
+    "code": "axes-name-taken",
+    "definition": {
+      "cells": [
+        {
+          "value": "p := 2"
+        },
+        {
+          "value": "q = sin(p)",
+          "display": {
+            "axes": ["p", "q"]
+          }
+        }
+      ]
+    },
+    "message": "`p` is defined in another cell, so it cannot name a direction of the screen; use another name in `display.axes` and in this cell's value"
+  },
+  {
+    "code": "axes-name-taken",
+    "definition": {
+      "cells": [
+        {
+          "value": "w = sin(z)",
+          "display": {
+            "axes": ["z", "w"]
+          }
+        }
+      ]
+    },
+    "message": "`z` is the view's complex variable `x + i*y`, so it cannot name a direction of the screen; use another name in `display.axes` and in this cell's value"
+  },
+  {
+    "code": "axes-not-applicable",
+    "definition": {
+      "cells": [
+        {
+          "value": "a := x^2",
+          "display": {
+            "axes": ["p", "q"]
+          }
+        }
+      ]
+    },
+    "message": "`display.axes` works in a cell that draws, and `a := …` is a definition; delete `display.axes`, or write a function, `a(p, q) := …`"
+  },
+  {
+    "code": "axes-not-applicable",
+    "definition": {
+      "cells": [
+        {
+          "value": "f(t) := t",
+          "display": {
+            "axes": ["u", "v"]
+          }
+        }
+      ]
+    },
+    "message": "`display.axes` works in a cell that draws, and `f(…) := …` is a definition; delete `display.axes`"
+  },
+  {
+    "code": "axes-not-applicable",
+    "definition": {
+      "cells": [
+        {
+          "value": "(a, b) := (1, 2)",
+          "display": {
+            "axes": ["p", "q"]
+          }
+        }
+      ]
+    },
+    "message": "`display.axes` works in a cell that draws, and `(a, b) := …` is a definition; delete `display.axes`"
+  },
+  {
+    "code": "axes-not-applicable",
+    "definition": {
+      "cells": [
+        {
+          "value": "(1, 2)",
+          "display": {
+            "axes": ["p", "q"]
+          }
+        }
+      ]
+    },
+    "message": "`display.axes` does not apply to a point, as a point's first number is always horizontal; delete `display.axes`, or write `(2, 1)` to swap the two"
+  },
+  {
+    "code": "axes-not-applicable",
+    "definition": {
+      "cells": [
+        {
+          "value": "circle((0, 0), 1)",
+          "display": {
+            "axes": ["p", "q"]
+          }
+        }
+      ]
+    },
+    "message": "`display.axes` does not apply to a drawing, as a point's first number is always horizontal; delete `display.axes`"
+  },
+  {
+    "code": "axes-not-applicable",
+    "definition": {
+      "cells": [
+        {
+          "value": "flow((y, -x), (1, 0), 1)",
+          "display": {
+            "axes": ["p", "q"]
+          }
+        }
+      ]
+    },
+    "message": "`display.axes` does not apply to the point `flow` gives, as a point's first number is always horizontal; delete `display.axes`"
+  },
+  {
+    "code": "axes-not-applicable",
+    "definition": {
+      "cells": [
+        {
+          "shader": "fn mainImage(fragCoord: vec2f, p: vec2f) -> vec4f { return vec4f(p.x); }",
+          "display": {
+            "axes": ["p", "q"]
+          }
+        }
+      ]
+    },
+    "message": "a shader reads the screen as `p.x` and `p.y`, not by the names in `display.axes`; delete `display.axes`"
+  },
+  {
+    "code": "shader-reads-pixel",
+    "definition": {
+      "cells": [
+        {
+          "shader": "fn mainImage(fragCoord: vec2f, p: vec2f) -> vec4f { return vec4f(u.x); }"
+        }
+      ]
+    },
+    "message": "`x` is different at every pixel, and `u` holds one value for all of them; write `p.x`",
+    "marks": "u.x",
+    "fixes": [
+      {
+        "title": "Write `p.x`",
+        "after": {
+          "cells": [
+            {
+              "shader": "fn mainImage(fragCoord: vec2f, p: vec2f) -> vec4f { return vec4f(p.x); }"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "shader-reads-pixel",
+    "definition": {
+      "cells": [
+        {
+          "shader": "fn mainImage(fragCoord: vec2f, p: vec2f) -> vec4f { return vec4f(u.z.x); }"
+        }
+      ]
+    },
+    "message": "`z` is different at every pixel, and `u` holds one value for all of them; write `p`",
+    "marks": "u.z",
+    "fixes": [
+      {
+        "title": "Write `p`",
+        "after": {
+          "cells": [
+            {
+              "shader": "fn mainImage(fragCoord: vec2f, p: vec2f) -> vec4f { return vec4f(p.x); }"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "shader-reads-function",
+    "definition": {
+      "cells": [
+        {
+          "shader": "fn mainImage(fragCoord: vec2f, p: vec2f) -> vec4f { return vec4f(u.sin); }"
+        }
+      ]
+    },
+    "message": "`sin` is a function, and `u` holds values; WGSL has its own, so write `sin(…)` without the `u.`",
+    "marks": "u.sin"
+  },
+  {
+    "code": "shader-reads-function",
+    "definition": {
+      "cells": [
+        {
+          "value": "f(t) := t"
+        },
+        {
+          "shader": "fn mainImage(fragCoord: vec2f, p: vec2f) -> vec4f { return vec4f(u.f); }"
+        }
+      ]
+    },
+    "message": "`f` is a function, and `u` holds values; write it in the shader, as in `fn f(t: f32) -> f32 { return t; }`",
+    "marks": "u.f"
+  },
+  {
+    "code": "shader-name",
+    "definition": {
+      "cells": [
+        {
+          "value": "loop := 1"
+        },
+        {
+          "shader": "fn mainImage(fragCoord: vec2f, p: vec2f) -> vec4f { return vec4f(u.loop); }"
+        }
+      ]
+    },
+    "message": "`loop` is a reserved word in WGSL, so a shader cannot read it; give it another name in the cell that defines it, and here",
+    "marks": "u.loop"
+  },
+  {
+    "code": "cycle",
+    "definition": {
+      "cells": [
+        {
+          "value": "a := a + 1"
+        }
+      ]
+    },
+    "message": "`a` is defined in terms of itself, so it has no value; write one that does not read `a`"
+  },
+  {
+    "code": "cycle",
+    "definition": {
+      "cells": [
+        {
+          "value": "a := b"
+        },
+        {
+          "value": "b := a"
+        }
+      ]
+    },
+    "message": "`a` is defined in terms of itself, `a → b → a`; give one of these a value that does not read the next",
+    "also": ["cycle-member"]
+  },
+  {
+    "code": "cycle",
+    "definition": {
+      "cells": [
+        {
+          "value": "a := 2 * c"
+        },
+        {
+          "value": "b := a + 1"
+        },
+        {
+          "value": "c := sqrt(b)"
+        }
+      ]
+    },
+    "message": "`a` is defined in terms of itself, `a → c → b → a`; give one of these a value that does not read the next",
+    "also": ["cycle-member", "cycle-member"]
+  },
+  {
+    "code": "cycle-member",
+    "definition": {
+      "cells": [
+        {
+          "value": "a := b"
+        },
+        {
+          "value": "b := a"
+        }
+      ]
+    },
+    "message": "`b` is part of the circle of definitions `a → b → a`; give one of these a value that does not read the next",
+    "also": ["cycle"]
+  },
+  {
+    "code": "depends-on-error",
+    "severity": "warning",
+    "definition": {
+      "cells": [
+        {
+          "value": "a := 2 * q"
+        },
+        {
+          "value": "y = a * x"
+        }
+      ]
+    },
+    "message": "depends on `a`, which has an error",
+    "also": ["undefined-name"]
+  },
+  {
+    "code": "interval-end",
+    "definition": {
+      "cells": [
+        {
+          "value": "{ (t, t^2) : 0 <= t }"
+        }
+      ]
+    },
+    "message": "`t` has no upper end; write both, as in `0 <= t <= 1`",
+    "marks": "0 <= t"
+  },
+  {
+    "code": "interval-end",
+    "definition": {
+      "cells": [
+        {
+          "value": "{ (t, t^2) : t < 1 }"
+        }
+      ]
+    },
+    "message": "`t` has no lower end; write both, as in `0 <= t <= 1`",
+    "marks": "t < 1"
+  }
+]

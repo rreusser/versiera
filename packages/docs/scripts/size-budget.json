@@ -1,0 +1,81 @@
+{
+  "tolerance": 0.1,
+  "lazyOnly": [
+    "katex",
+    "packages/tex/dist/typeset",
+    "packages/tex/dist/layout",
+    "packages/tex/dist/outline",
+    "packages/tex/dist/glyphs/",
+    "packages/plot/dist/plot-types/complex-field",
+    "packages/plot/dist/plot-types/scalar-field",
+    "packages/plot/dist/plot-types/implicit2d",
+    "packages/plot/dist/plot-types/shader.js",
+    "packages/plot/dist/plot-types/points",
+    "packages/plot/dist/plot-types/set-lines",
+    "packages/plot/dist/render/webgpu/domain-coloring",
+    "packages/plot/dist/render/webgpu/scalar-field",
+    "packages/core/dist/evaluator/contour.js",
+    "packages/plot/dist/evaluation-worker",
+    "packages/core/dist/worker/serve"
+  ],
+  "measured": {
+    "packages": {
+      "@versiera/mathlib": {
+        "raw": 160043,
+        "gzip": 44302
+      },
+      "@versiera/core": {
+        "raw": 2032939,
+        "gzip": 498917
+      },
+      "@versiera/mathlib-extended": {
+        "raw": 408572,
+        "gzip": 125924
+      },
+      "@versiera/plot": {
+        "raw": 1079217,
+        "gzip": 289098
+      },
+      "@versiera/tex": {
+        "raw": 835557,
+        "gzip": 307392
+      },
+      "@versiera/editor": {
+        "raw": 333294,
+        "gzip": 87289
+      }
+    },
+    "minimal-curve": {
+      "raw": 1419768,
+      "gzip": 475919
+    },
+    "docs-core": {
+      "raw": 3633012,
+      "gzip": 1060613
+    },
+    "docs-thumbnails": {
+      "raw": 1850074,
+      "gzip": 1813369
+    },
+    "tex-core": {
+      "raw": 2352,
+      "gzip": 1238
+    },
+    "tex-lazy": {
+      "raw": 281815,
+      "gzip": 85749
+    },
+    "tex-fonts": {
+      "raw": 785778,
+      "gzip": 287025
+    },
+    "evaluation-worker": {
+      "raw": 257800,
+      "gzip": 94600
+    },
+    "docs-evaluation-worker": {
+      "raw": 614307,
+      "gzip": 210809
+    }
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "skip": false,
+  "input": "if(!(x > 0), y, 1)",
+  "tokens": [
+    {
+      "type": "Identifier",
+      "value": "if",
+      "range": [0, 2]
+    },
+    {
+      "type": "Punctuator",
+      "value": "(",
+      "range": [2, 3]
+    },
+    {
+      "type": "Punctuator",
+      "value": "!",
+      "range": [3, 4]
+    },
+    {
+      "type": "Punctuator",
+      "value": "(",
+      "range": [4, 5]
+    },
+    {
+      "type": "Identifier",
+      "value": "x",
+      "range": [5, 6]
+    },
+    {
+      "type": "Punctuator",
+      "value": ">",
+      "range": [7, 8]
+    },
+    {
+      "type": "Numeric",
+      "value": "0",
+      "range": [9, 10]
+    },
+    {
+      "type": "Punctuator",
+      "value": ")",
+      "range": [10, 11]
+    },
+    {
+      "type": "Punctuator",
+      "value": ",",
+      "range": [11, 12]
+    },
+    {
+      "type": "Identifier",
+      "value": "y",
+      "range": [13, 14]
+    },
+    {
+      "type": "Punctuator",
+      "value": ",",
+      "range": [14, 15]
+    },
+    {
+      "type": "Numeric",
+      "value": "1",
+      "range": [16, 17]
+    },
+    {
+      "type": "Punctuator",
+      "value": ")",
+      "range": [17, 18]
+    }
+  ],
+  "ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "CallExpression",
+      "callee": {
+        "type": "Identifier",
+        "name": "if"
+      },
+      "args": [
+        {
+          "type": "LogicalNot",
+          "arg": {
+            "type": "Comparison",
+            "operator": ">",
+            "left": {
+              "type": "Identifier",
+              "name": "x"
+            },
+            "right": {
+              "type": "Value",
+              "value": {
+                "value": 0
+              }
+            }
+          }
+        },
+        {
+          "type": "Identifier",
+          "name": "y"
+        },
+        {
+          "type": "Value",
+          "value": {
+            "value": 1
+          }
+        }
+      ]
+    }
+  },
+  "output": "if(!(x > 0), y, 1)",
+  "simplified_ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "CallExpression",
+      "callee": {
+        "type": "Identifier",
+        "name": "if"
+      },
+      "args": [
+        {
+          "type": "Comparison",
+          "operator": ">",
+          "left": {
+            "type": "Identifier",
+            "name": "x"
+          },
+          "right": {
+            "type": "Value",
+            "value": {
+              "value": 0
+            }
+          }
+        },
+        {
+          "type": "Value",
+          "value": {
+            "value": 1
+          }
+        },
+        {
+          "type": "Identifier",
+          "name": "y"
+        }
+      ]
+    }
+  },
+  "simplified_output": "if(x > 0, 1, y)"
+}

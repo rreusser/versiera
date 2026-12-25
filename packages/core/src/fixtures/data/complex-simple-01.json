@@ -1,0 +1,54 @@
+{
+  "skip": false,
+  "input": "2 + 3i",
+  "tokens": [
+    {
+      "type": "Numeric",
+      "value": "2",
+      "range": [0, 1]
+    },
+    {
+      "type": "Punctuator",
+      "value": "+",
+      "range": [2, 3]
+    },
+    {
+      "type": "Imaginary",
+      "value": "3i",
+      "range": [4, 6]
+    }
+  ],
+  "ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "Sum",
+      "terms": [
+        {
+          "type": "Value",
+          "value": {
+            "value": 2
+          }
+        },
+        {
+          "type": "Value",
+          "value": {
+            "re": 0,
+            "im": 3
+          }
+        }
+      ]
+    }
+  },
+  "output": "2 + 3i",
+  "simplified_ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "Value",
+      "value": {
+        "re": 2,
+        "im": 3
+      }
+    }
+  },
+  "simplified_output": "2 + 3i"
+}

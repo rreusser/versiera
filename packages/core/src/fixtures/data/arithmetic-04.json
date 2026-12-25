@@ -1,0 +1,109 @@
+{
+  "skip": false,
+  "input": "1 + a + 2 + b + 3",
+  "tokens": [
+    {
+      "type": "Numeric",
+      "value": "1",
+      "range": [0, 1]
+    },
+    {
+      "type": "Punctuator",
+      "value": "+",
+      "range": [2, 3]
+    },
+    {
+      "type": "Identifier",
+      "value": "a",
+      "range": [4, 5]
+    },
+    {
+      "type": "Punctuator",
+      "value": "+",
+      "range": [6, 7]
+    },
+    {
+      "type": "Numeric",
+      "value": "2",
+      "range": [8, 9]
+    },
+    {
+      "type": "Punctuator",
+      "value": "+",
+      "range": [10, 11]
+    },
+    {
+      "type": "Identifier",
+      "value": "b",
+      "range": [12, 13]
+    },
+    {
+      "type": "Punctuator",
+      "value": "+",
+      "range": [14, 15]
+    },
+    {
+      "type": "Numeric",
+      "value": "3",
+      "range": [16, 17]
+    }
+  ],
+  "ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "Sum",
+      "terms": [
+        {
+          "type": "Value",
+          "value": {
+            "value": 1
+          }
+        },
+        {
+          "type": "Identifier",
+          "name": "a"
+        },
+        {
+          "type": "Value",
+          "value": {
+            "value": 2
+          }
+        },
+        {
+          "type": "Identifier",
+          "name": "b"
+        },
+        {
+          "type": "Value",
+          "value": {
+            "value": 3
+          }
+        }
+      ]
+    }
+  },
+  "output": "1 + a + 2 + b + 3",
+  "simplified_ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "Sum",
+      "terms": [
+        {
+          "type": "Value",
+          "value": {
+            "value": 6
+          }
+        },
+        {
+          "type": "Identifier",
+          "name": "a"
+        },
+        {
+          "type": "Identifier",
+          "name": "b"
+        }
+      ]
+    }
+  },
+  "simplified_output": "6 + a + b"
+}

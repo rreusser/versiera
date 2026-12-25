@@ -1,0 +1,116 @@
+{
+  "title": "Shader cells",
+  "about": "{ shader: … } cells: WGSL mainImage per pixel in data coordinates, premultiplied alpha over and under other cells, uniforms read as u.<name> (sliders, definitions, time frozen at 0), the view's geometry, fragCoord in device pixels, and two shaders stacked. Moving a slider writes a uniform and compiles nothing.",
+  "covers": [
+    "packages/plot/src/render/webgpu/shader-renderer.ts",
+    "packages/plot/src/render/webgpu/shader-check.ts",
+    "packages/plot/src/plot-types/shader.ts",
+    "packages/core/src/compiler/shader-module.ts",
+    "packages/core/src/analysis/shader.ts"
+  ],
+  "theme": "dark",
+  "columns": 3,
+  "tiles": [
+    {
+      "caption": "Ripples, alpha 0.55, under a curve",
+      "pins": "mainImage(fragCoord, p) runs per pixel with p in data coordinates: two ripple sources at x = ±1, colored at alpha 0.55 over the background; y = sin(x), the first cell, is drawn in front.",
+      "definition": {
+        "view": { "x-range": [-4, 4], "y-range": [-2.5, 2.5], "aspect": 1 },
+        "cells": [
+          { "value": "y = sin(x)" },
+          {
+            "shader": "fn mainImage(fragCoord: vec2f, p: vec2f) -> vec4f {\n  let a = length(p - vec2f(-1.0, 0.0));\n  let b = length(p - vec2f(1.0, 0.0));\n  let w = 0.5 + 0.25 * (cos(8.0 * a) + cos(8.0 * b));\n  let alpha = 0.55;\n  let c = mix(vec3f(0.95, 0.55, 0.2), vec3f(0.2, 0.45, 0.9), w);\n  return vec4f(c * alpha, alpha);\n}"
+          }
+        ]
+      }
+    },
+    {
+      "caption": "Sliders as uniforms: Julia set; a, b → dendrite",
+      "pins": "u.a and u.b read two sliders: moving c = a + bi to (0, 1) redraws the Julia set as a dendrite with only a uniform write, no shader module or pipeline.",
+      "moves": { "a": 0, "b": 1 },
+      "definition": {
+        "view": { "x-range": [-1.8, 1.8], "y-range": [-1.2, 1.2], "aspect": 1 },
+        "cells": [
+          { "value": "a := -0.8", "slider": { "min": -1, "max": 1 } },
+          { "value": "b := 0.156", "slider": { "min": -1, "max": 1 } },
+          {
+            "shader": "fn mainImage(fragCoord: vec2f, p: vec2f) -> vec4f {\n  var z = p;\n  var n = 0.0;\n  for (var k = 0; k < 80; k++) {\n    if (dot(z, z) > 16.0) { break; }\n    z = vec2f(z.x * z.x - z.y * z.y + u.a, 2.0 * z.x * z.y + u.b);\n    n += 1.0;\n  }\n  let t = n / 80.0;\n  let col = 0.5 + 0.5 * cos(6.28 * (2.0 * t + vec3f(0.0, 0.33, 0.67)));\n  return vec4f(col * (0.15 + 0.85 * sqrt(t)), 1.0);\n}"
+          }
+        ]
+      }
+    },
+    {
+      "caption": "fragCoord / view.resolution; time = 0",
+      "pins": "The Shadertoy starter ported: fragCoord / view.resolution runs 0 to 1 across the plot from its bottom left, and u.time is frozen at 0 in the test, so the colors are cos(uv.xyx + (0, 2, 4)). It ignores p.",
+      "definition": {
+        "view": { "x-range": [-3, 3], "y-range": [-2, 2], "aspect": 1 },
+        "cells": [
+          {
+            "shader": "fn mainImage(fragCoord: vec2f, p: vec2f) -> vec4f {\n  let uv = fragCoord / view.resolution;\n  let col = 0.5 + 0.5 * cos(u.time + uv.xyx + vec3f(0.0, 2.0, 4.0));\n  return vec4f(col, 1.0);\n}"
+          }
+        ]
+      }
+    },
+    {
+      "caption": "Alpha 0 shows what is below",
+      "pins": "A shader that returns vec4f(0) outside its top-left corner leaves the per-pixel implicit curve sin(x y) = 0.5 and the scalar field below it visible; the complex field defined only right of x = 8 draws only there.",
+      "definition": {
+        "view": { "x-range": [-15, 15], "y-range": [-11, 11] },
+        "style": {
+          "grid-major-visible": false,
+          "tick-visible": false,
+          "label-visible": false
+        },
+        "cells": [
+          { "value": "sin(x * y) = 0.5", "display": { "line-width": 2 } },
+          {
+            "shader": "fn mainImage(fragCoord: vec2f, p: vec2f) -> vec4f {\n  if (p.x > -8.0 || p.y < 6.0) { return vec4f(0.0); }\n  return vec4f(0.2, 0.3, 0.6, 1.0) * 0.8;\n}"
+          },
+          { "value": "if(re(z) > 8, z^2)" },
+          { "value": "x + y", "display": { "scalar-field-legend": false } }
+        ]
+      }
+    },
+    {
+      "caption": "Two shaders; the view's geometry; u.R",
+      "pins": "Two shader cells stack, the first in front: an orange disc of radius u.R (R := sqrt(2), a definition) over a band that view.min and view.max place 10% in from each edge whatever the ranges.",
+      "definition": {
+        "view": { "x-range": [-3, 5], "y-range": [-2, 4] },
+        "style": {
+          "grid-major-visible": false,
+          "tick-visible": false,
+          "label-visible": false
+        },
+        "cells": [
+          { "value": "R := sqrt(2)" },
+          {
+            "shader": "fn mainImage(fragCoord: vec2f, p: vec2f) -> vec4f {\n  let d = length(p - vec2f(1.0, 1.0)) - u.R;\n  let a = 0.9 * (1.0 - smoothstep(-0.02, 0.02, d));\n  return vec4f(vec3f(0.95, 0.55, 0.2) * a, a);\n}"
+          },
+          {
+            "shader": "fn mainImage(fragCoord: vec2f, p: vec2f) -> vec4f {\n  let f = (p - view.min) / (view.max - view.min);\n  let inside = step(0.1, f.x) * step(f.x, 0.9) * step(0.1, f.y) * step(f.y, 0.9);\n  let a = 0.5 * inside;\n  return vec4f(vec3f(0.2, 0.45, 0.9) * a, a);\n}"
+          },
+          { "value": "x^2 + y^2 = 2", "display": { "line-dash": "dashed" } },
+          { "value": "text('r = √2 at the origin, dashed; the disc is at (1, 1)', (1, -1.6))", "display": { "text-size": 11 } }
+        ]
+      }
+    },
+    {
+      "caption": "fragCoord is device pixels: dpr 2",
+      "pins": "At device pixel ratio 2, fragCoord counts device pixels: the checker of 8 fragCoord units is 4 CSS px a square, while the rings, drawn from p, keep their data size.",
+      "dpr": 2,
+      "definition": {
+        "view": { "x-range": [-2, 2], "y-range": [-1.5, 1.5], "aspect": 1 },
+        "style": {
+          "grid-major-visible": false,
+          "tick-visible": false,
+          "label-visible": false
+        },
+        "cells": [
+          {
+            "shader": "fn mainImage(fragCoord: vec2f, p: vec2f) -> vec4f {\n  let c = floor(fragCoord / 8.0);\n  let check = (i32(c.x) + i32(c.y)) % 2;\n  let ring = 0.5 + 0.5 * cos(12.0 * length(p));\n  let g = select(0.25, 0.45, check == 0);\n  return vec4f(g, g, g + 0.3 * ring, 1.0);\n}"
+          }
+        ]
+      }
+    }
+  ]
+}

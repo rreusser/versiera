@@ -1,0 +1,63 @@
+{
+  "skip": false,
+  "input": "\"a\" + 'b'",
+  "tokens": [
+    {
+      "type": "String",
+      "value": "\"a\"",
+      "range": [0, 3]
+    },
+    {
+      "type": "Punctuator",
+      "value": "+",
+      "range": [4, 5]
+    },
+    {
+      "type": "String",
+      "value": "'b'",
+      "range": [6, 9]
+    }
+  ],
+  "ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "Sum",
+      "terms": [
+        {
+          "type": "Value",
+          "value": {
+            "value": "a"
+          }
+        },
+        {
+          "type": "Value",
+          "value": {
+            "value": "b"
+          }
+        }
+      ]
+    }
+  },
+  "output": "\"a\" + \"b\"",
+  "simplified_ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "Sum",
+      "terms": [
+        {
+          "type": "Value",
+          "value": {
+            "value": "a"
+          }
+        },
+        {
+          "type": "Value",
+          "value": {
+            "value": "b"
+          }
+        }
+      ]
+    }
+  },
+  "simplified_output": "\"a\" + \"b\""
+}

@@ -1,0 +1,208 @@
+{
+  "skip": false,
+  "input": "2 * |x - 1| * |x + 1|",
+  "tokens": [
+    {
+      "type": "Numeric",
+      "value": "2",
+      "range": [0, 1]
+    },
+    {
+      "type": "Punctuator",
+      "value": "*",
+      "range": [2, 3]
+    },
+    {
+      "type": "Punctuator",
+      "value": "|",
+      "range": [4, 5]
+    },
+    {
+      "type": "Identifier",
+      "value": "x",
+      "range": [5, 6]
+    },
+    {
+      "type": "Punctuator",
+      "value": "-",
+      "range": [7, 8]
+    },
+    {
+      "type": "Numeric",
+      "value": "1",
+      "range": [9, 10]
+    },
+    {
+      "type": "Punctuator",
+      "value": "|",
+      "range": [10, 11]
+    },
+    {
+      "type": "Punctuator",
+      "value": "*",
+      "range": [12, 13]
+    },
+    {
+      "type": "Punctuator",
+      "value": "|",
+      "range": [14, 15]
+    },
+    {
+      "type": "Identifier",
+      "value": "x",
+      "range": [15, 16]
+    },
+    {
+      "type": "Punctuator",
+      "value": "+",
+      "range": [17, 18]
+    },
+    {
+      "type": "Numeric",
+      "value": "1",
+      "range": [19, 20]
+    },
+    {
+      "type": "Punctuator",
+      "value": "|",
+      "range": [20, 21]
+    }
+  ],
+  "ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "Product",
+      "factors": [
+        {
+          "type": "Value",
+          "value": {
+            "value": 2
+          }
+        },
+        {
+          "type": "CallExpression",
+          "callee": {
+            "type": "Identifier",
+            "name": "abs"
+          },
+          "args": [
+            {
+              "type": "Sum",
+              "terms": [
+                {
+                  "type": "Identifier",
+                  "name": "x"
+                },
+                {
+                  "type": "Product",
+                  "factors": [
+                    {
+                      "type": "Value",
+                      "value": {
+                        "value": -1
+                      }
+                    },
+                    {
+                      "type": "Value",
+                      "value": {
+                        "value": 1
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "CallExpression",
+          "callee": {
+            "type": "Identifier",
+            "name": "abs"
+          },
+          "args": [
+            {
+              "type": "Sum",
+              "terms": [
+                {
+                  "type": "Identifier",
+                  "name": "x"
+                },
+                {
+                  "type": "Value",
+                  "value": {
+                    "value": 1
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "output": "2 * abs(x - 1) * abs(x + 1)",
+  "simplified_ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "Product",
+      "factors": [
+        {
+          "type": "Value",
+          "value": {
+            "value": 2
+          }
+        },
+        {
+          "type": "CallExpression",
+          "callee": {
+            "type": "Identifier",
+            "name": "abs"
+          },
+          "args": [
+            {
+              "type": "Sum",
+              "terms": [
+                {
+                  "type": "Value",
+                  "value": {
+                    "value": -1
+                  }
+                },
+                {
+                  "type": "Identifier",
+                  "name": "x"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "CallExpression",
+          "callee": {
+            "type": "Identifier",
+            "name": "abs"
+          },
+          "args": [
+            {
+              "type": "Sum",
+              "terms": [
+                {
+                  "type": "Value",
+                  "value": {
+                    "value": 1
+                  }
+                },
+                {
+                  "type": "Identifier",
+                  "name": "x"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "simplified_output": "2 * abs(-1 + x) * abs(1 + x)"
+}

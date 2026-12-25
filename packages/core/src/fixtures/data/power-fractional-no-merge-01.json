@@ -1,0 +1,110 @@
+{
+  "skip": false,
+  "input": "x**0.5 * x**0.5",
+  "tokens": [
+    {
+      "type": "Identifier",
+      "value": "x",
+      "range": [0, 1]
+    },
+    {
+      "type": "Punctuator",
+      "value": "**",
+      "range": [1, 3]
+    },
+    {
+      "type": "Numeric",
+      "value": "0.5",
+      "range": [3, 6]
+    },
+    {
+      "type": "Punctuator",
+      "value": "*",
+      "range": [7, 8]
+    },
+    {
+      "type": "Identifier",
+      "value": "x",
+      "range": [9, 10]
+    },
+    {
+      "type": "Punctuator",
+      "value": "**",
+      "range": [10, 12]
+    },
+    {
+      "type": "Numeric",
+      "value": "0.5",
+      "range": [12, 15]
+    }
+  ],
+  "ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "Product",
+      "factors": [
+        {
+          "type": "Power",
+          "terms": [
+            {
+              "type": "Identifier",
+              "name": "x"
+            },
+            {
+              "type": "Value",
+              "value": {
+                "value": 0.5
+              }
+            }
+          ]
+        },
+        {
+          "type": "Power",
+          "terms": [
+            {
+              "type": "Identifier",
+              "name": "x"
+            },
+            {
+              "type": "Value",
+              "value": {
+                "value": 0.5
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "output": "x ** 0.5 * x ** 0.5",
+  "simplified_ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "Power",
+      "terms": [
+        {
+          "type": "Power",
+          "terms": [
+            {
+              "type": "Identifier",
+              "name": "x"
+            },
+            {
+              "type": "Value",
+              "value": {
+                "value": 0.5
+              }
+            }
+          ]
+        },
+        {
+          "type": "Value",
+          "value": {
+            "value": 2
+          }
+        }
+      ]
+    }
+  },
+  "simplified_output": "(x ** 0.5) ** 2"
+}

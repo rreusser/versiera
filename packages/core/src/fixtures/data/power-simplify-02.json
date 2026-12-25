@@ -1,0 +1,78 @@
+{
+  "skip": false,
+  "input": "x**2 / x",
+  "tokens": [
+    {
+      "type": "Identifier",
+      "value": "x",
+      "range": [0, 1]
+    },
+    {
+      "type": "Punctuator",
+      "value": "**",
+      "range": [1, 3]
+    },
+    {
+      "type": "Numeric",
+      "value": "2",
+      "range": [3, 4]
+    },
+    {
+      "type": "Punctuator",
+      "value": "/",
+      "range": [5, 6]
+    },
+    {
+      "type": "Identifier",
+      "value": "x",
+      "range": [7, 8]
+    }
+  ],
+  "ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "Product",
+      "factors": [
+        {
+          "type": "Power",
+          "terms": [
+            {
+              "type": "Identifier",
+              "name": "x"
+            },
+            {
+              "type": "Value",
+              "value": {
+                "value": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "Power",
+          "terms": [
+            {
+              "type": "Identifier",
+              "name": "x"
+            },
+            {
+              "type": "Value",
+              "value": {
+                "value": -1
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "output": "x ** 2 / x",
+  "simplified_ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "Identifier",
+      "name": "x"
+    }
+  },
+  "simplified_output": "x"
+}

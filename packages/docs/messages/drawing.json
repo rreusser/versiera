@@ -1,0 +1,963 @@
+[
+  {
+    "code": "never-real",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = x + i"
+        }
+      ]
+    },
+    "message": "nothing is drawn: y is real but `x + i` is never real (its imaginary part is always 1)"
+  },
+  {
+    "code": "never-real",
+    "definition": {
+      "cells": [
+        {
+          "value": "x = i"
+        }
+      ]
+    },
+    "message": "nothing is drawn: x is real but `i` is never real (its imaginary part is always 1)"
+  },
+  {
+    "code": "never-real",
+    "definition": {
+      "cells": [
+        {
+          "value": "x^2 + y^2 = i"
+        }
+      ]
+    },
+    "message": "nothing is drawn: the sides of this equation are never equal, as `x^2 + y^2 - i` is never real (its imaginary part is always -1)"
+  },
+  {
+    "code": "never-real",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = x",
+          "display": {
+            "line-width": "x + 2i"
+          }
+        }
+      ]
+    },
+    "message": "`line-width` is never real (its imaginary part is always 2)",
+    "marks": "x + 2i"
+  },
+  {
+    "code": "complex-value",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = z"
+        }
+      ]
+    },
+    "message": "`z` is complex, and an equation draws a curve where both sides are real; try `re(…)`, `im(…)` or `abs(…)` of it"
+  },
+  {
+    "code": "complex-value",
+    "definition": {
+      "cells": [
+        {
+          "value": "z^2 = 1"
+        }
+      ]
+    },
+    "message": "`z^2` is complex, and an equation draws a curve where both sides are real; try `re(…)`, `im(…)` or `abs(…)` of it"
+  },
+  {
+    "code": "complex-value",
+    "definition": {
+      "cells": [
+        {
+          "value": "{ (k, k * i) : k in 1..3 }"
+        }
+      ]
+    },
+    "message": "a point's coordinates are real, and `k * i` is complex; take its `re(…)`, or write one complex number in place of the pair"
+  },
+  {
+    "code": "complex-value",
+    "definition": {
+      "cells": [
+        {
+          "value": "circle((i, 0), 1)"
+        }
+      ]
+    },
+    "message": "a position's coordinates are real, and `i` is complex; take its `re(…)`, or write one complex number in place of the pair"
+  },
+  {
+    "code": "partly-drawn",
+    "severity": "info",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = sqrt(x)"
+        }
+      ]
+    },
+    "message": "`sqrt(x)` is not real where its argument is outside [0, ∞); those points are not drawn"
+  },
+  {
+    "code": "partly-drawn",
+    "severity": "info",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = log(x)",
+          "numbers": "real"
+        }
+      ]
+    },
+    "message": "computed in ℝ: `log(x)` is undefined in ℝ where its argument is outside [0, ∞); those points are not drawn"
+  },
+  {
+    "code": "partly-drawn",
+    "severity": "info",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = if(x > 1, x)"
+        }
+      ]
+    },
+    "message": "`if(x > 1, x)` has no value where `x > 1` is false; those points are not drawn"
+  },
+  {
+    "code": "partly-drawn",
+    "severity": "info",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = x",
+          "display": {
+            "line-width": "sqrt(x)"
+          }
+        }
+      ]
+    },
+    "message": "`sqrt(x)` is not real where its argument is outside [0, ∞); there the curve is not drawn",
+    "marks": "sqrt(x)"
+  },
+  {
+    "code": "constant-equation",
+    "severity": "warning",
+    "definition": {
+      "cells": [
+        {
+          "value": "1 = 2"
+        }
+      ]
+    },
+    "message": "this equation has no x or y, so it draws no curve; to compare two values write `==`"
+  },
+  {
+    "code": "constant-equation",
+    "severity": "warning",
+    "definition": {
+      "cells": [
+        {
+          "value": "a := 2"
+        },
+        {
+          "value": "a = 3"
+        }
+      ]
+    },
+    "message": "this equation has no x or y, so it draws no curve; to compare two values write `==`"
+  },
+  {
+    "code": "axis-not-mapped",
+    "definition": {
+      "cells": [
+        {
+          "value": "x^2 + y",
+          "display": {
+            "axes": ["x", "t"]
+          }
+        }
+      ]
+    },
+    "message": "`x^2 + y` reads y, and this cell's axes are x and t; write it in x and t, or list y in `display.axes`",
+    "marks": "y"
+  },
+  {
+    "code": "axis-not-mapped",
+    "definition": {
+      "cells": [
+        {
+          "value": "g := x * y"
+        },
+        {
+          "value": "g",
+          "display": {
+            "axes": ["u", "v"]
+          }
+        }
+      ]
+    },
+    "message": "`g` reads x and y, and this cell's axes are u and v; define it as a function, `g(x, y) := x * y`, and write `g(u, v)`",
+    "marks": "g"
+  },
+  {
+    "code": "axis-not-mapped",
+    "definition": {
+      "cells": [
+        {
+          "value": "z^2",
+          "display": {
+            "axes": ["u", "v"]
+          }
+        }
+      ]
+    },
+    "message": "z is x + i * y, and this cell's axes are u and v; write `u + i * v` in place of z",
+    "marks": "z",
+    "fixes": [
+      {
+        "title": "write `u + i * v`",
+        "after": {
+          "cells": [
+            {
+              "value": "(u + i * v)^2",
+              "display": {
+                "axes": ["u", "v"]
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "shader-reads-pixel",
+    "definition": {
+      "cells": [
+        {
+          "value": "g := sin(x)"
+        },
+        {
+          "shader": "fn mainImage(fragCoord: vec2f, p: vec2f) -> vec4f { return vec4f(u.g); }"
+        }
+      ]
+    },
+    "message": "`g` depends on x, so it is different at every pixel, and `u` holds one value for all of them; compute it from `p` in the shader",
+    "marks": "u.g"
+  },
+  {
+    "code": "display-not-applicable",
+    "severity": "warning",
+    "definition": {
+      "cells": [
+        {
+          "shader": "fn mainImage(fragCoord: vec2f, p: vec2f) -> vec4f { return vec4f(1.0); }",
+          "display": {
+            "omit": "x > 0"
+          }
+        }
+      ]
+    },
+    "message": "`omit` does not apply to a shader cell; write the condition in WGSL"
+  },
+  {
+    "code": "display-value",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = x",
+          "display": {
+            "line-width": "color('red')"
+          }
+        }
+      ]
+    },
+    "message": "`line-width` takes a number, and `color('red')` is a color",
+    "marks": "color('red')"
+  },
+  {
+    "code": "display-value",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = x",
+          "display": {
+            "line-width": "x > 0"
+          }
+        }
+      ]
+    },
+    "message": "`line-width` takes a real number, and this is true or false",
+    "marks": "x > 0"
+  },
+  {
+    "code": "display-value",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = x",
+          "display": {
+            "line-width": "z"
+          }
+        }
+      ]
+    },
+    "message": "`line-width` takes a real number, and this is complex",
+    "marks": "z"
+  },
+  {
+    "code": "display-value",
+    "definition": {
+      "cells": [
+        {
+          "value": "z^2",
+          "display": {
+            "complex-field-opacity": "@value"
+          }
+        }
+      ]
+    },
+    "message": "`complex-field-opacity` takes a real number, and this is complex; try `abs(@value)`, `arg(@value)` or `re(@value)`",
+    "marks": "@value"
+  },
+  {
+    "code": "display-value",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = x",
+          "display": {
+            "line-width": "(1, 2)"
+          }
+        }
+      ]
+    },
+    "message": "`line-width` takes one number, and this is not a number"
+  },
+  {
+    "code": "display-value",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = x",
+          "display": {
+            "line-width": "[1, 2]"
+          }
+        }
+      ]
+    },
+    "message": "`line-width` takes one number, and `[1, 2]` is a list",
+    "marks": "[1, 2]"
+  },
+  {
+    "code": "display-value",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = x",
+          "display": {
+            "line-color": "x > 0"
+          }
+        }
+      ]
+    },
+    "message": "`line-color` takes a color, and `x > 0` is a condition",
+    "marks": "x > 0"
+  },
+  {
+    "code": "display-value",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = x",
+          "display": {
+            "omit": "x"
+          }
+        }
+      ]
+    },
+    "message": "`omit` takes a condition, such as `x^2 + y^2 < 1`, and `x` is a number",
+    "marks": "x"
+  },
+  {
+    "code": "display-value",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = x",
+          "display": {
+            "omit": "color('red')"
+          }
+        }
+      ]
+    },
+    "message": "`omit` takes a condition, such as `x^2 + y^2 < 1`, and `color('red')` is a color",
+    "marks": "color('red')"
+  },
+  {
+    "code": "color-argument",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = x",
+          "display": {
+            "line-color": "colormap(x > 0, 'viridis')"
+          }
+        }
+      ]
+    },
+    "message": "`colormap` takes a real number, and `x > 0` is true or false",
+    "marks": "x > 0"
+  },
+  {
+    "code": "color-argument",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = x",
+          "display": {
+            "line-color": "colormap(z, 'viridis')"
+          }
+        }
+      ]
+    },
+    "message": "`colormap` takes a real number, and `z` is complex; try `abs(z)`, `arg(z) / (2 * pi)` or `re(z)`",
+    "marks": "z"
+  },
+  {
+    "code": "wrong-argument",
+    "definition": {
+      "cells": [
+        {
+          "value": "x^2 + y^2 = 1",
+          "display": {
+            "line-width": "@value"
+          }
+        }
+      ]
+    },
+    "message": "`@value` is the number a curve or a field draws, and an implicit curve has none; use `x`, `y` or a parameter of the cell",
+    "marks": "@value"
+  },
+  {
+    "code": "display-reads",
+    "definition": {
+      "cells": [
+        {
+          "value": "{ (k, 0) : k in 1..3 }",
+          "display": {
+            "point-size": "4 + x"
+          }
+        }
+      ]
+    },
+    "message": "`point-size` is computed once for each point, from k, so it can't read x",
+    "marks": "4 + x"
+  },
+  {
+    "code": "display-reads",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = x",
+          "display": {
+            "visible": "x > 0"
+          }
+        }
+      ]
+    },
+    "message": "`visible` shows or hides the whole drawing, so it can't read x; `omit` leaves out the part where its condition is true",
+    "marks": "x > 0"
+  },
+  {
+    "code": "display-reads",
+    "definition": {
+      "cells": [
+        {
+          "value": "a := 3",
+          "slider": {
+            "min": 0,
+            "max": 5
+          },
+          "editable": "x > 0"
+        }
+      ]
+    },
+    "message": "`editable` is true or false for the whole value, so it can't read x; it may read sliders and editable values",
+    "marks": "x > 0"
+  },
+  {
+    "code": "display-not-per-sample",
+    "severity": "warning",
+    "definition": {
+      "cells": [
+        {
+          "value": "(1, 2)",
+          "display": {
+            "point-size": "4 + x"
+          }
+        }
+      ]
+    },
+    "message": "`point-size` varies with x, and here it takes one value, so the plot's default is used; it can vary on a stepped point set or a trajectory",
+    "marks": "4 + x"
+  },
+  {
+    "code": "display-not-per-sample",
+    "severity": "warning",
+    "definition": {
+      "cells": [
+        {
+          "value": "(1, 2)",
+          "display": {
+            "point-color": "colormap(x, 'viridis')"
+          }
+        }
+      ]
+    },
+    "message": "`point-color` varies with x, and here it takes one value, so the plot's default is used; it can vary on a stepped point set or a trajectory",
+    "marks": "x"
+  },
+  {
+    "code": "display-not-per-sample",
+    "severity": "warning",
+    "definition": {
+      "cells": [
+        {
+          "value": "circle((0, 0), 1)",
+          "display": {
+            "omit": "x > 0"
+          }
+        }
+      ]
+    },
+    "message": "`omit` depends on x, and a circle is left out whole or not at all, so it is not applied; a condition on sliders works here, or on the parameters of a set of circles",
+    "marks": "x > 0"
+  },
+  {
+    "code": "display-not-per-sample",
+    "severity": "warning",
+    "definition": {
+      "cells": [
+        {
+          "value": "polygon([(0, 0), (1, 0), (0, 1)])",
+          "display": {
+            "omit": "x > 0.5"
+          }
+        }
+      ]
+    },
+    "message": "`omit` depends on x, and a polygon is left out whole or not at all, so it is not applied; to cut it along a curve, make the curve an edge of the polygon",
+    "marks": "x > 0.5"
+  },
+  {
+    "code": "display-not-per-sample",
+    "severity": "warning",
+    "definition": {
+      "cells": [
+        {
+          "value": "{ circle((k, 0), 1) : k in 1..3 }",
+          "display": {
+            "omit": "x > 0"
+          }
+        }
+      ]
+    },
+    "message": "`omit` depends on x, and here it leaves out whole members, so it is not applied; write a condition on k",
+    "marks": "x > 0"
+  },
+  {
+    "code": "measured-range",
+    "severity": "warning",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = x",
+          "display": {
+            "line-color": "colormap(normalize(3), 'viridis')"
+          }
+        }
+      ]
+    },
+    "message": "`normalize(3)` scales by the smallest and largest value on the drawing, and `3` is the same everywhere, so it is always ½; give the range: `normalize(3, lo, hi)`",
+    "marks": "normalize(3)"
+  },
+  {
+    "code": "measured-range",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = x",
+          "display": {
+            "omit": "normalize(x) > 0.5"
+          }
+        }
+      ]
+    },
+    "message": "`omit` decides which samples are shown, and `normalize(x)` is fitted over the samples shown, so each would need the other first; give the range: `normalize(x, lo, hi)`",
+    "marks": "normalize(x)"
+  },
+  {
+    "code": "omit-everything",
+    "severity": "info",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = x",
+          "display": {
+            "omit": "1 < 2"
+          }
+        }
+      ]
+    },
+    "message": "`omit` is always true, so nothing is drawn"
+  },
+  {
+    "code": "mixed-members",
+    "definition": {
+      "cells": [
+        {
+          "value": "[(1, 2), 3 > 2]"
+        }
+      ]
+    },
+    "message": "`[(1, 2), 3 > 2]` has members of different types (a 2-tuple and true or false); a collection's members have one type",
+    "marks": "[(1, 2), 3 > 2]"
+  },
+  {
+    "code": "number-needed",
+    "definition": {
+      "cells": [
+        {
+          "value": "(1 > 2, 2)"
+        }
+      ]
+    },
+    "message": "a point's coordinates are numbers, and `1 > 2` is true or false"
+  },
+  {
+    "code": "number-needed",
+    "definition": {
+      "cells": [
+        {
+          "value": "circle((1 > 2, 0), 1)"
+        }
+      ]
+    },
+    "message": "a position's coordinates are numbers, and `1 > 2` is true or false"
+  },
+  {
+    "code": "number-needed",
+    "definition": {
+      "cells": [
+        {
+          "value": "circle(1 > 2, 1)"
+        }
+      ]
+    },
+    "message": "a position is a point `(x, y)` or a number, and `1 > 2` is true or false"
+  },
+  {
+    "code": "number-needed",
+    "definition": {
+      "cells": [
+        {
+          "value": "{ (k, 0) : k in 1..(2 > 1) }"
+        }
+      ]
+    },
+    "message": "a range's ends and step are real numbers, and `2 > 1` is true or false"
+  },
+  {
+    "code": "complex-value",
+    "definition": {
+      "cells": [
+        {
+          "value": "{ (k, 0) : k in 1..(2 + i) }"
+        }
+      ]
+    },
+    "message": "a range's ends and step are real numbers, and `2 + i` is complex"
+  },
+  {
+    "code": "wrong-argument",
+    "definition": {
+      "cells": [
+        {
+          "value": "polygon([(0, 0), (1, 1)])"
+        }
+      ]
+    },
+    "message": "a polygon needs at least 3 vertices, points such as `(1, 0)`; `polygon([(0, 0), (1, 1)])` has 2",
+    "marks": "polygon([(0, 0), (1, 1)])"
+  },
+  {
+    "code": "display-type-fallback",
+    "definition": {
+      "cells": [
+        {
+          "value": "[(0, 0), (1, 1), (2, 0)]",
+          "display": {
+            "type": "line"
+          }
+        }
+      ]
+    },
+    "message": "a list of points draws as points; to join them, write `line(…)` around the list and remove `type`"
+  },
+  {
+    "code": "display-type-fallback",
+    "severity": "warning",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = x^2",
+          "display": {
+            "type": "scalar-field"
+          }
+        }
+      ]
+    },
+    "message": "a curve can't be drawn as \"scalar-field\"; here `type` may be \"line\"; for a field, write `y - x^2`",
+    "fixes": [
+      {
+        "title": "draw it as \"line\"",
+        "after": {
+          "cells": [
+            {
+              "value": "y = x^2",
+              "display": {
+                "type": "line"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "display-type-fallback",
+    "severity": "warning",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = x + 1",
+          "display": {
+            "type": "scalar-field"
+          }
+        }
+      ]
+    },
+    "message": "a curve can't be drawn as \"scalar-field\"; here `type` may be \"line\"; for a field, write `y - (x + 1)`",
+    "fixes": [
+      {
+        "title": "draw it as \"line\"",
+        "after": {
+          "cells": [
+            {
+              "value": "y = x + 1",
+              "display": {
+                "type": "line"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "display-type-fallback",
+    "severity": "warning",
+    "definition": {
+      "cells": [
+        {
+          "value": "x^2 + y^2",
+          "display": {
+            "type": "line"
+          }
+        }
+      ]
+    },
+    "message": "a value over the plane can't be drawn as \"line\"; here `type` may be \"scalar-field\" or \"complex-field\"; for a level curve, write `x^2 + y^2 = 1`",
+    "fixes": [
+      {
+        "title": "draw it as \"scalar-field\"",
+        "after": {
+          "cells": [
+            {
+              "value": "x^2 + y^2",
+              "display": {
+                "type": "scalar-field"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "display-type-fallback",
+    "severity": "warning",
+    "definition": {
+      "cells": [
+        {
+          "value": "(1, 2)",
+          "display": {
+            "type": "scalar-field"
+          }
+        }
+      ]
+    },
+    "message": "a point can't be drawn as \"scalar-field\"; here `type` may be \"point\"",
+    "fixes": [
+      {
+        "title": "draw it as \"point\"",
+        "after": {
+          "cells": [
+            {
+              "value": "(1, 2)",
+              "display": {
+                "type": "point"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "complex-value",
+    "definition": {
+      "view": {
+        "complex": null
+      },
+      "cells": [
+        {
+          "value": "{ 1 + i, 2 }"
+        }
+      ]
+    },
+    "message": "this view has no complex plane, so `1 + i` is no point of it; write `(re(1 + i), im(1 + i))`"
+  },
+  {
+    "code": "complex-value",
+    "definition": {
+      "view": {
+        "complex": null
+      },
+      "cells": [
+        {
+          "value": "circle(1 + i, 1)"
+        }
+      ]
+    },
+    "message": "this view has no complex plane, so `1 + i` is no point of it; write `(re(1 + i), im(1 + i))`"
+  },
+  {
+    "code": "display-reads",
+    "definition": {
+      "cells": [
+        {
+          "value": "{ (t, t^2) : 0 <= t <= 1 }",
+          "display": {
+            "line-width": "1 + x"
+          }
+        }
+      ]
+    },
+    "message": "`line-width` is computed at each point of this parametric curve, from t, so it can't read x",
+    "marks": "1 + x"
+  },
+  {
+    "code": "not-supported",
+    "limit": "function-target",
+    "definition": {
+      "cells": [
+        {
+          "value": "am(x, y)"
+        }
+      ]
+    },
+    "message": "`am` can't run on the GPU yet, and this field computes it for every pixel, from x and y; draw a curve, or let it depend on a single axis",
+    "marks": "am(x, y)"
+  },
+  {
+    "code": "not-supported",
+    "limit": "function-target",
+    "definition": {
+      "cells": [
+        {
+          "value": "x * y",
+          "display": {
+            "scalar-field-opacity": "am(x, y)^2"
+          }
+        }
+      ]
+    },
+    "message": "`scalar-field-opacity` calls a function that can't run on the GPU yet, where this field computes it for every pixel",
+    "marks": "am(x, y)^2"
+  },
+  {
+    "code": "number-needed",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = x = 2"
+        }
+      ]
+    },
+    "message": "`y = x` is true or false, and an equation draws a curve where two numbers are equal; a cell holds one equation, so give each its own",
+    "marks": "y = x"
+  },
+  {
+    "code": "number-needed",
+    "definition": {
+      "cells": [
+        {
+          "value": "(x > 0) = 1"
+        }
+      ]
+    },
+    "message": "`x > 0` is true or false, and an equation draws a curve where two numbers are equal; to choose a number write `if(x > 0, 1, 0)`",
+    "marks": "x > 0"
+  },
+  {
+    "code": "equality-region",
+    "definition": {
+      "cells": [
+        {
+          "value": "x == y"
+        }
+      ]
+    },
+    "message": "`==` is a test and draws nothing; for the curve, write `x = y`",
+    "marks": "==",
+    "fixes": [
+      {
+        "title": "write `=` for the curve",
+        "after": {
+          "cells": [
+            {
+              "value": "x = y"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "equality-region",
+    "definition": {
+      "cells": [
+        {
+          "value": "x == 1 && y > 0"
+        }
+      ]
+    },
+    "message": "a region is given by `<` and `>`, not `==` or `!=`; for a curve write `=`, as in `x = 1`"
+  }
+]

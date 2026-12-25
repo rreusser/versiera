@@ -1,0 +1,107 @@
+{
+  "skip": false,
+  "input": "sin(y) - sin(y)",
+  "tokens": [
+    {
+      "type": "Identifier",
+      "value": "sin",
+      "range": [0, 3]
+    },
+    {
+      "type": "Punctuator",
+      "value": "(",
+      "range": [3, 4]
+    },
+    {
+      "type": "Identifier",
+      "value": "y",
+      "range": [4, 5]
+    },
+    {
+      "type": "Punctuator",
+      "value": ")",
+      "range": [5, 6]
+    },
+    {
+      "type": "Punctuator",
+      "value": "-",
+      "range": [7, 8]
+    },
+    {
+      "type": "Identifier",
+      "value": "sin",
+      "range": [9, 12]
+    },
+    {
+      "type": "Punctuator",
+      "value": "(",
+      "range": [12, 13]
+    },
+    {
+      "type": "Identifier",
+      "value": "y",
+      "range": [13, 14]
+    },
+    {
+      "type": "Punctuator",
+      "value": ")",
+      "range": [14, 15]
+    }
+  ],
+  "ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "Sum",
+      "terms": [
+        {
+          "type": "CallExpression",
+          "callee": {
+            "type": "Identifier",
+            "name": "sin"
+          },
+          "args": [
+            {
+              "type": "Identifier",
+              "name": "y"
+            }
+          ]
+        },
+        {
+          "type": "Product",
+          "factors": [
+            {
+              "type": "Value",
+              "value": {
+                "value": -1
+              }
+            },
+            {
+              "type": "CallExpression",
+              "callee": {
+                "type": "Identifier",
+                "name": "sin"
+              },
+              "args": [
+                {
+                  "type": "Identifier",
+                  "name": "y"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "output": "sin(y) - sin(y)",
+  "simplified_ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "Value",
+      "value": {
+        "value": 0
+      }
+    }
+  },
+  "simplified_output": "0"
+}

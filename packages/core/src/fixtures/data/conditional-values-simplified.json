@@ -1,0 +1,181 @@
+{
+  "skip": false,
+  "input": "if(x > 0, y + y, 2 * 3)",
+  "tokens": [
+    {
+      "type": "Identifier",
+      "value": "if",
+      "range": [0, 2]
+    },
+    {
+      "type": "Punctuator",
+      "value": "(",
+      "range": [2, 3]
+    },
+    {
+      "type": "Identifier",
+      "value": "x",
+      "range": [3, 4]
+    },
+    {
+      "type": "Punctuator",
+      "value": ">",
+      "range": [5, 6]
+    },
+    {
+      "type": "Numeric",
+      "value": "0",
+      "range": [7, 8]
+    },
+    {
+      "type": "Punctuator",
+      "value": ",",
+      "range": [8, 9]
+    },
+    {
+      "type": "Identifier",
+      "value": "y",
+      "range": [10, 11]
+    },
+    {
+      "type": "Punctuator",
+      "value": "+",
+      "range": [12, 13]
+    },
+    {
+      "type": "Identifier",
+      "value": "y",
+      "range": [14, 15]
+    },
+    {
+      "type": "Punctuator",
+      "value": ",",
+      "range": [15, 16]
+    },
+    {
+      "type": "Numeric",
+      "value": "2",
+      "range": [17, 18]
+    },
+    {
+      "type": "Punctuator",
+      "value": "*",
+      "range": [19, 20]
+    },
+    {
+      "type": "Numeric",
+      "value": "3",
+      "range": [21, 22]
+    },
+    {
+      "type": "Punctuator",
+      "value": ")",
+      "range": [22, 23]
+    }
+  ],
+  "ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "CallExpression",
+      "callee": {
+        "type": "Identifier",
+        "name": "if"
+      },
+      "args": [
+        {
+          "type": "Comparison",
+          "operator": ">",
+          "left": {
+            "type": "Identifier",
+            "name": "x"
+          },
+          "right": {
+            "type": "Value",
+            "value": {
+              "value": 0
+            }
+          }
+        },
+        {
+          "type": "Sum",
+          "terms": [
+            {
+              "type": "Identifier",
+              "name": "y"
+            },
+            {
+              "type": "Identifier",
+              "name": "y"
+            }
+          ]
+        },
+        {
+          "type": "Product",
+          "factors": [
+            {
+              "type": "Value",
+              "value": {
+                "value": 2
+              }
+            },
+            {
+              "type": "Value",
+              "value": {
+                "value": 3
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "output": "if(x > 0, y + y, 2 * 3)",
+  "simplified_ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "CallExpression",
+      "callee": {
+        "type": "Identifier",
+        "name": "if"
+      },
+      "args": [
+        {
+          "type": "Comparison",
+          "operator": ">",
+          "left": {
+            "type": "Identifier",
+            "name": "x"
+          },
+          "right": {
+            "type": "Value",
+            "value": {
+              "value": 0
+            }
+          }
+        },
+        {
+          "type": "Product",
+          "factors": [
+            {
+              "type": "Value",
+              "value": {
+                "value": 2
+              }
+            },
+            {
+              "type": "Identifier",
+              "name": "y"
+            }
+          ]
+        },
+        {
+          "type": "Value",
+          "value": {
+            "value": 6
+          }
+        }
+      ]
+    }
+  },
+  "simplified_output": "if(x > 0, 2 * y, 6)"
+}

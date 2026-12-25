@@ -1,0 +1,10 @@
+{
+  "1008": "A scalar field's contour ring is as wide on a diagonal as across it (its width once came from fwidth, up to √2 thicker).",
+  "2015": "A text halo wider than half the font atlas's distance range outlines the glyphs instead of filling each glyph's box.",
+  "2145": "A dashed curve that runs off to infinity where its domain ends draws even dashes up its asymptote, not tapered slivers: a segment leaving the view keeps one pixel of length per pixel.",
+  "2227": "Translucent members of one set that share an edge fill each pixel along it once, with no lighter seam, and two such polygons agree exactly on which side of the edge a pixel lies.",
+  "2276": "An equation f = L and a field's listed level L with the same style draw the same pixels.",
+  "2310": "A halo width that varies along a curve draws per vertex, on every curve kind, and a slider moving it builds nothing.",
+  "2386": "A zero the sides only touch draws a solid line at its full width, including 1 − cos(u), which f32 on the GPU cannot resolve.",
+  "2432": "Closely spaced listed contour levels draw solid, with no one-pixel dashes between them and no bump at a closed contour's top (SF_TOUCH_ACROSS)."
+}

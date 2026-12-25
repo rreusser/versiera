@@ -1,0 +1,1149 @@
+{
+  "title": "Lines",
+  "about": "Every way a line is drawn: widths, dashes, joins and caps, heads, breaks, values per point, halos, and curves that run off to infinity. Each tile labels its configurations in the plot.",
+  "covers": [
+    "packages/plot/src/render/webgpu/data-lines.ts",
+    "packages/plot/src/render/webgpu/uniform-layout.ts",
+    "packages/plot/src/plot-types/shapes.ts",
+    "packages/plot/src/render/webgpu/dash.ts",
+    "packages/plot/src/render/webgpu/implicit-field.ts",
+    "packages/plot/src/declarative/dash.ts",
+    "packages/plot/src/plot-types/explicit2d.ts",
+    "packages/plot/src/plot-types/implicit2d.ts",
+    "packages/plot/src/plot-types/set-lines.ts",
+    "packages/plot/src/plot-types/stage-requests.ts",
+    "packages/plot/src/plot-types/line-paint.ts",
+    "packages/plot/src/plot-types/line-heads.ts",
+    "packages/plot/src/plot-types/halo.ts",
+    "packages/plot/src/plot-types/per-element.ts",
+    "packages/core/src/evaluator/sample-curve.ts",
+    "packages/core/src/evaluator/sample-parametric.ts",
+    "packages/core/src/evaluator/omit-edges.ts",
+    "packages/core/src/analysis/display.ts",
+    "packages/core/src/analysis/conditional.ts",
+    "packages/core/src/analysis/realness.ts"
+  ],
+  "theme": "dark",
+  "columns": 3,
+  "pick": true,
+  "tiles": [
+    {
+      "caption": "Widths",
+      "pins": "line-width from hairline to 12 px on a gently curving line: even width along the curve, round ends, no gaps at sample joins.",
+      "definition": {
+        "view": {
+          "x-range": [-1.8, 6.3],
+          "y-range": [-0.7, 5.7]
+        },
+        "style": {
+          "grid-major-visible": false,
+          "grid-minor-visible": false,
+          "axis-visible": false,
+          "tick-visible": false,
+          "label-visible": false
+        },
+        "cells": [
+          {
+            "value": "{ (t, 5 + 0.2 * sin(2 * t)) : 0 <= t <= 6 }",
+            "display": {
+              "line-width": 0.5
+            }
+          },
+          {
+            "value": "{ (t, 4 + 0.2 * sin(2 * t)) : 0 <= t <= 6 }",
+            "display": {
+              "line-width": 1
+            }
+          },
+          {
+            "value": "{ (t, 3 + 0.2 * sin(2 * t)) : 0 <= t <= 6 }",
+            "display": {
+              "line-width": 2
+            }
+          },
+          {
+            "value": "{ (t, 2 + 0.2 * sin(2 * t)) : 0 <= t <= 6 }",
+            "display": {
+              "line-width": 4
+            }
+          },
+          {
+            "value": "{ (t, 1 + 0.2 * sin(2 * t)) : 0 <= t <= 6 }",
+            "display": {
+              "line-width": 8
+            }
+          },
+          {
+            "value": "{ (t, 0 + 0.2 * sin(2 * t)) : 0 <= t <= 6 }",
+            "display": {
+              "line-width": 12
+            }
+          },
+          {
+            "value": "{ text('0.5 px', (-0.25, 5)), text('1 px', (-0.25, 4)), text('2 px', (-0.25, 3)), text('4 px', (-0.25, 2)), text('8 px', (-0.25, 1)), text('12 px', (-0.25, 0)) }",
+            "display": {
+              "text-anchor": "right"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "caption": "Dash patterns",
+      "pins": "line-dash keywords and lists in CSS px; dotted and dashed scale with the width; the pattern runs on along a curve.",
+      "definition": {
+        "view": {
+          "x-range": [-3.4, 6.3],
+          "y-range": [-0.6, 7.6]
+        },
+        "style": {
+          "grid-major-visible": false,
+          "grid-minor-visible": false,
+          "axis-visible": false,
+          "tick-visible": false,
+          "label-visible": false
+        },
+        "cells": [
+          {
+            "value": "{ (t, 7 + 0.15 * sin(2 * t)) : 0 <= t <= 6 }",
+            "display": {
+              "line-width": 2,
+              "line-dash": "solid"
+            }
+          },
+          {
+            "value": "{ (t, 6 + 0.15 * sin(2 * t)) : 0 <= t <= 6 }",
+            "display": {
+              "line-width": 2,
+              "line-dash": "dashed"
+            }
+          },
+          {
+            "value": "{ (t, 5 + 0.15 * sin(2 * t)) : 0 <= t <= 6 }",
+            "display": {
+              "line-width": 2,
+              "line-dash": "dotted"
+            }
+          },
+          {
+            "value": "{ (t, 4 + 0.15 * sin(2 * t)) : 0 <= t <= 6 }",
+            "display": {
+              "line-width": 2,
+              "line-dash": [12, 4]
+            }
+          },
+          {
+            "value": "{ (t, 3 + 0.15 * sin(2 * t)) : 0 <= t <= 6 }",
+            "display": {
+              "line-width": 2,
+              "line-dash": [12, 4, 2, 4]
+            }
+          },
+          {
+            "value": "{ (t, 2 + 0.15 * sin(2 * t)) : 0 <= t <= 6 }",
+            "display": {
+              "line-width": 2,
+              "line-dash": [1, 5]
+            }
+          },
+          {
+            "value": "{ (t, 1 + 0.15 * sin(2 * t)) : 0 <= t <= 6 }",
+            "display": {
+              "line-width": 5,
+              "line-dash": "dashed"
+            }
+          },
+          {
+            "value": "{ (t, 0 + 0.15 * sin(2 * t)) : 0 <= t <= 6 }",
+            "display": {
+              "line-width": 5,
+              "line-dash": "dotted"
+            }
+          },
+          {
+            "value": "{ text('solid', (-0.25, 7)), text('dashed', (-0.25, 6)), text('dotted', (-0.25, 5)), text('[12, 4]', (-0.25, 4)), text('[12, 4, 2, 4]', (-0.25, 3)), text('[1, 5]', (-0.25, 2)), text('dashed, 5 px', (-0.25, 1)), text('dotted, 5 px', (-0.25, 0)) }",
+            "display": {
+              "text-anchor": "right"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "caption": "Dash scale per element",
+      "pins": "One dash pattern per set, scaled per element by line-dash-scale (0 = solid): rings s·(k % 2), spokes s·(1 + k/4) with heads, triangles s·(k % 3).",
+      "definition": {
+        "view": {
+          "x-range": [-5.6, 5.6],
+          "y-range": [-5.6, 5.6],
+          "aspect": 1
+        },
+        "style": {
+          "grid-major-visible": false,
+          "grid-minor-visible": false,
+          "axis-visible": false,
+          "tick-visible": false,
+          "label-visible": false
+        },
+        "cells": [
+          {
+            "value": "s := 1",
+            "slider": {
+              "min": 0,
+              "max": 3
+            }
+          },
+          {
+            "value": "{ circle((0, 0), k) : k in 1..4..1 }",
+            "display": {
+              "circle-line-color": "#2a9d8f",
+              "circle-line-width": 2,
+              "circle-line-dash": [8, 5],
+              "circle-line-dash-scale": "s * (k % 2)"
+            }
+          },
+          {
+            "value": "{ segment((cos(k*pi/6), sin(k*pi/6)), (4.5*cos(k*pi/6), 4.5*sin(k*pi/6))) : k in 0..11..1 }",
+            "display": {
+              "line-head": "end",
+              "line-color": "#e76f51",
+              "line-width": 2.5,
+              "line-head-size": 10,
+              "line-dash": "dotted",
+              "line-dash-scale": "s * (1 + k/4)"
+            }
+          },
+          {
+            "value": "{ polygon([(5.3*cos(k*pi/3 + 0.26), 5.3*sin(k*pi/3 + 0.26)), (4.3*cos(k*pi/3 + 0.06), 4.3*sin(k*pi/3 + 0.06)), (4.3*cos(k*pi/3 + 0.46), 4.3*sin(k*pi/3 + 0.46))]) : k in 0..5..1 }",
+            "display": {
+              "polygon-line-color": "#9b5de5",
+              "polygon-line-width": 2,
+              "polygon-fill-color": "#9b5de533",
+              "polygon-fill-opacity": 1,
+              "polygon-line-dash": [4, 3],
+              "polygon-line-dash-scale": "s * (k % 3)"
+            }
+          },
+          {
+            "value": "{ text('rings s·(k % 2)', (-7.2, 5.2)), text('spokes s·(1 + k/4)', (-7.2, -4.4)), text('triangles s·(k % 3)', (-7.2, -5.2)) }",
+            "display": {
+              "text-anchor": "left"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "caption": "Opacity along; s → 2, a → 1.5",
+      "pins": "line-opacity varying along every kind of line (undefined = unset), line-dash-scale on a line; moving s and a rebuilds nothing.",
+      "moves": {
+        "s": 2,
+        "a": 1.5
+      },
+      "definition": {
+        "view": {
+          "x-range": [-6, 6],
+          "y-range": [-6.3, 4.5]
+        },
+        "style": {
+          "grid-major-visible": false,
+          "grid-minor-visible": false,
+          "axis-visible": false,
+          "tick-visible": false,
+          "label-visible": false
+        },
+        "cells": [
+          {
+            "value": "a := 3",
+            "slider": {
+              "min": 1,
+              "max": 6
+            }
+          },
+          {
+            "value": "s := 1",
+            "slider": {
+              "min": 0,
+              "max": 3
+            }
+          },
+          {
+            "value": "{ (t, k / 2 + 1 + sin(t + k / 2)) : -6 <= t <= 6, k in 0..4 }",
+            "display": {
+              "line-width": 3,
+              "line-dash": "dashed",
+              "line-dash-scale": "s * (k % 2)",
+              "line-opacity": "exp(-(t / a)^2)"
+            }
+          },
+          {
+            "value": "y = sin(x) - 2",
+            "display": {
+              "line-width": 3,
+              "line-opacity": "sqrt(x)"
+            }
+          },
+          {
+            "value": "x^2 + (y + 2)^2 = 4",
+            "display": {
+              "line-width": 3,
+              "line-opacity": "abs(x) / 2"
+            }
+          },
+          {
+            "value": "{ line((k - 5, -4 + sin(k)), (k - 4, -4 + sin(k + 1))) : k in 0..9 }",
+            "display": {
+              "line-width": "1 + k / 2",
+              "line-opacity": "k / 10"
+            }
+          },
+          {
+            "value": "y = -5.5",
+            "display": {
+              "line-width": 2,
+              "line-dash": [8, 4],
+              "line-dash-scale": "s"
+            }
+          },
+          {
+            "value": "{ text('exp(-(t/a)²), dashed s·(k % 2)', (-5.8, 4)), text('|x| / 2', (2.2, -0.3)), text('width 1 + k/2, opacity k/10', (-5.8, -3)), text('dash scale s', (-5.8, -5)) }",
+            "display": {
+              "text-anchor": "left"
+            }
+          },
+          {
+            "value": "text('sqrt(x)', (5.8, -1.3))",
+            "display": {
+              "text-anchor": "right"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "caption": "Joins, caps, overlap",
+      "pins": "line-join round, miter and bevel at sharp corners, and a hairpin past line-miter-limit, beveled; line-cap round, butt and square, over the points they end at, with a halo round each, and on a segment's ends and its dashes' as on a line's; a dash running across joins; a translucent line with a translucent halo and a head, crossing itself: line and halo as strong at the crossing and under the head as elsewhere (overlaps must not darken).",
+      "definition": {
+        "view": {
+          "x-range": [-4.6, 4.6],
+          "y-range": [-3.4, 3.4]
+        },
+        "style": {
+          "grid-major-visible": false,
+          "grid-minor-visible": false,
+          "axis-visible": false,
+          "tick-visible": false,
+          "label-visible": false
+        },
+        "cells": [
+          {
+            "value": "line([(-4.2, 1.5), (-3.75, 2.6), (-3.30, 1.5), (-2.85, 2.6)])",
+            "display": {
+              "line-width": 11
+            }
+          },
+          {
+            "value": "line([(-2.5, 1.5), (-2.05, 2.6), (-1.60, 1.5), (-1.15, 2.6)])",
+            "display": {
+              "line-width": 11,
+              "line-join": "miter",
+              "line-cap": "butt"
+            }
+          },
+          {
+            "value": "line([(-0.8, 1.5), (-0.35, 2.6), (0.10, 1.5), (0.55, 2.6)])",
+            "display": {
+              "line-width": 11,
+              "line-join": "bevel",
+              "line-cap": "square"
+            }
+          },
+          {
+            "value": "line([(-4.2, -0.2), (-0.6, 0.1), (-4.2, 0.4)])",
+            "display": {
+              "line-width": 10,
+              "line-join": "miter"
+            }
+          },
+          {
+            "value": "line([(1.4, 2.6), (2.6, 2.6)])",
+            "display": {
+              "line-width": 12,
+              "line-cap": "round",
+              "line-halo-width": 3,
+              "line-halo-color": "#e6a23c"
+            }
+          },
+          {
+            "value": "segment((3.1, 2.4), (4.3, 2.8))",
+            "display": {
+              "line-width": 8,
+              "line-cap": "round",
+              "line-dash": [14, 9]
+            }
+          },
+          {
+            "value": "line([(1.4, 2.0), (2.6, 2.0)])",
+            "display": {
+              "line-width": 12,
+              "line-cap": "butt",
+              "line-halo-width": 3,
+              "line-halo-color": "#e6a23c"
+            }
+          },
+          {
+            "value": "segment((3.1, 1.8), (4.3, 2.2))",
+            "display": {
+              "line-width": 8,
+              "line-cap": "butt",
+              "line-dash": [14, 9]
+            }
+          },
+          {
+            "value": "line([(1.4, 1.4), (2.6, 1.4)])",
+            "display": {
+              "line-width": 12,
+              "line-cap": "square",
+              "line-halo-width": 3,
+              "line-halo-color": "#e6a23c"
+            }
+          },
+          {
+            "value": "segment((3.1, 1.2), (4.3, 1.6))",
+            "display": {
+              "line-width": 8,
+              "line-cap": "square",
+              "line-dash": [14, 9]
+            }
+          },
+          {
+            "value": "{ (x0, 2.6 - 0.6 * k) : x0 in [1.4, 2.6], k in 0..2 }",
+            "display": {
+              "point-size": 3,
+              "point-color": "#ffffff"
+            }
+          },
+          {
+            "value": "{ (2.4 + 1.6 * sin(2 * t), -1.6 + 1.1 * sin(t)) : -0.5 <= t <= 4.9 }",
+            "display": {
+              "line-width": 10,
+              "line-opacity": 0.5,
+              "line-halo-width": 4,
+              "line-halo-color": "#e6a23c",
+              "line-head": "end",
+              "line-head-size": 24
+            }
+          },
+          {
+            "value": "line([ (0.6 * k - 4.2, -2.3 + 0.5 * (-1)^k) : k in 0..6 ])",
+            "display": {
+              "line-width": 4,
+              "line-dash": [10, 6]
+            }
+          },
+          {
+            "value": "{ text('round, miter, bevel', (-4.4, 3.15)), text('hairpin, past the miter limit', (-4.4, 0.95)), text('caps: round, butt, square', (1.0, 3.15)), text('opacity 0.5, crossing itself', (0.6, -0.15)), text('dash across joins', (-4.4, -1.35)) }",
+            "display": {
+              "text-anchor": "left"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "caption": "Heads",
+      "pins": "line-head end, start, both; line-head-size per element; heads on a curve, on each line of one `line` call and on a dashed line, in the line's color.",
+      "definition": {
+        "view": {
+          "x-range": [-4.6, 4.6],
+          "y-range": [-3.4, 3.4]
+        },
+        "style": {
+          "grid-major-visible": false,
+          "grid-minor-visible": false,
+          "axis-visible": false,
+          "tick-visible": false,
+          "label-visible": false
+        },
+        "cells": [
+          {
+            "value": "segment((-4.2, 2.6), (-1.2, 2.6))",
+            "display": {
+              "line-head": "end",
+              "line-width": 2
+            }
+          },
+          {
+            "value": "segment((-4.2, 1.6), (-1.2, 1.6))",
+            "display": {
+              "line-head": "start",
+              "line-width": 2
+            }
+          },
+          {
+            "value": "segment((-4.2, 0.6), (-1.2, 0.6))",
+            "display": {
+              "line-head": "both",
+              "line-width": 2
+            }
+          },
+          {
+            "value": "{ segment((-4.2 + 1.2 * k, -2.6), (-3.4 + 1.2 * k, -1)) : k in 0..2 }",
+            "display": {
+              "line-head": "end",
+              "line-width": 2,
+              "line-head-size": "6 + 5 * k"
+            }
+          },
+          {
+            "value": "{ (2.2 + 1.6 * cos(t), 1.2 + 1.6 * sin(t)) : 0 <= t <= 3 * pi / 2 }",
+            "display": {
+              "line-head": "both",
+              "line-width": 3
+            }
+          },
+          {
+            "value": "line([ [ (0.9 + 0.7 * k, -2.2 + 0.8 * j + 0.3 * (-1)^k) : k in 0..4 ] : j in 0..1 ])",
+            "display": {
+              "line-head": "end",
+              "line-width": 2,
+              "line-head-size": 12
+            }
+          },
+          {
+            "value": "segment((-0.6, -0.4), (1.6, -0.4))",
+            "display": {
+              "line-head": "end",
+              "line-width": 2,
+              "line-dash": "dashed"
+            }
+          },
+          {
+            "value": "{ text('end', (-1.0, 2.6)), text('start', (-1.0, 1.6)), text('both', (-1.0, 0.6)), text('size 6, 11, 16', (-4.4, -3.05)), text('dashed', (-0.6, -0.05)), text('two lines, one call', (0.9, -3.05)), text('on a curve', (2.2, 3.05)) }",
+            "display": {
+              "text-anchor": "left"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "caption": "Breaks; a → −0.5",
+      "pins": "A line stops where its value is undefined and starts again where it is defined: a sqrt, an asin, a joined point that is undefined, a log that runs off; a condition clause cuts arches exactly on y = a; moving a rebuilds nothing.",
+      "moves": {
+        "a": -0.5
+      },
+      "definition": {
+        "view": {
+          "x-range": [-4, 4],
+          "y-range": [-3.2, 3.2]
+        },
+        "style": {
+          "grid-major-visible": false,
+          "grid-minor-visible": false,
+          "axis-visible": false,
+          "tick-visible": false,
+          "label-visible": false
+        },
+        "cells": [
+          {
+            "value": "a := 0.3",
+            "slider": {
+              "min": -1,
+              "max": 1,
+              "step": 0.05
+            }
+          },
+          {
+            "value": "{ (t, 2.1 + 0.5 * a) : -3.6 <= t <= 3.6 }",
+            "display": {
+              "line-width": 1,
+              "line-opacity": 0.4
+            }
+          },
+          {
+            "value": "{ (t, 2.1 + 0.5 * sin(2 * t)) : -3.6 <= t <= 3.6, sin(2 * t) > a }",
+            "display": {
+              "line-width": 3
+            }
+          },
+          {
+            "value": "{ (t, 0.7 + 0.5 * sqrt(t + 1)) : -3.6 <= t <= 3.6 }",
+            "display": {
+              "line-width": 3
+            }
+          },
+          {
+            "value": "{ (t, -0.4 + 0.3 * asin(t / 1.5)) : -3.6 <= t <= 3.6 }",
+            "display": {
+              "line-width": 3
+            }
+          },
+          {
+            "value": "line([ (0.7 * k - 3.5, -1.5 + 0.3 * sin(2 * k) + 0.01 * sqrt(abs(k - 5) - 0.5)) : k in 0..10 ])",
+            "display": {
+              "line-width": 3
+            }
+          },
+          {
+            "value": "{ (t, -2.9 + 0.35 * log(t + 0.5)) : -3.6 <= t <= 3.6 }",
+            "display": {
+              "line-width": 3
+            }
+          },
+          {
+            "value": "{ text('sin > a', (-3.9, 2.85)), text('sqrt', (-3.9, 0.9)), text('asin', (-3.9, -0.05)), text('k = 5 undefined', (-3.9, -1.05)), text('log, to −∞', (-3.9, -2.4)) }",
+            "display": {
+              "text-anchor": "left"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "caption": "omit edges; r → 2.2",
+      "pins": "display.omit bisects to the edge of the hole on parametric curves, families and y = f(x): every curve stops on the dashed circle; moving r re-clips on the CPU and builds nothing.",
+      "moves": {
+        "r": 2.2
+      },
+      "definition": {
+        "view": {
+          "x-range": [-3.2, 3.2],
+          "y-range": [-3.2, 3.2],
+          "aspect": 1
+        },
+        "style": {
+          "grid-major-visible": false,
+          "grid-minor-visible": false,
+          "axis-visible": false,
+          "tick-visible": false,
+          "label-visible": false
+        },
+        "cells": [
+          {
+            "value": "r := 1.3",
+            "slider": {
+              "min": 0,
+              "max": 2.5
+            }
+          },
+          {
+            "value": "{ (u*cos(v), u*sin(v)) : u in 0..3..0.3, -pi <= v <= pi }",
+            "display": {
+              "omit": "x^2 + y^2 < r^2",
+              "line-color": "#1f77b4",
+              "line-width": 1
+            }
+          },
+          {
+            "value": "{ (u*cos(v), u*sin(v)) : 0 <= u <= 3, v in -pi..pi..pi/5 }",
+            "display": {
+              "omit": "x^2 + y^2 < r^2",
+              "line-color": "#1f77b4",
+              "line-width": 1
+            }
+          },
+          {
+            "value": "{ (t*cos(t)/6, t*sin(t)/6) : 0 <= t <= 18 }",
+            "display": {
+              "omit": "x^2 + y^2 < r^2",
+              "line-color": "#d62728",
+              "line-width": 3
+            }
+          },
+          {
+            "value": "y = 2.5 * sin(3*x)",
+            "display": {
+              "omit": "x^2 + y^2 < r^2",
+              "line-color": "#2ca02c"
+            }
+          },
+          {
+            "value": "{ (r*cos(s), r*sin(s)) : 0 <= s <= 2*pi }",
+            "display": {
+              "line-color": "#999999",
+              "line-dash": [4, 3]
+            }
+          },
+          {
+            "value": "{ text('omit x² + y² < r²', (0, 0)) }",
+            "display": {
+              "text-anchor": "center",
+              "text-halo-width": 3
+            }
+          }
+        ]
+      }
+    },
+    {
+      "caption": "Per point: width, color; a → 0.8",
+      "pins": "Expressions per sample: a width and a color along a curve, a pinned normalize range with no seam where the Lissajous curve closes, a color by height; the circle's one-color oklch(…, 360·a) turns with a and builds nothing.",
+      "moves": {
+        "a": 0.8
+      },
+      "definition": {
+        "view": {
+          "x-range": [-4.6, 4.6],
+          "y-range": [-3.4, 3.4]
+        },
+        "style": {
+          "grid-major-visible": false,
+          "grid-minor-visible": false,
+          "axis-visible": false,
+          "tick-visible": false,
+          "label-visible": false
+        },
+        "cells": [
+          {
+            "value": "a := 0.3",
+            "slider": {
+              "min": 0,
+              "max": 1
+            }
+          },
+          {
+            "value": "(x + 2.6)^2 + (y - 1.4)^2 = 1.4",
+            "display": {
+              "line-width": 5,
+              "line-color": "oklch(0.7, 0.15, 360 * a)"
+            }
+          },
+          {
+            "value": "{ (2.4 + 1.6 * cos(3 * t), 1.4 + 1.3 * sin(2 * t)) : 0 <= t <= 2 * pi }",
+            "display": {
+              "line-width": 5,
+              "line-color": "colormap(normalize(t, 0, 2 * pi), 'sinebow')"
+            }
+          },
+          {
+            "value": "{ (t, -1.6 + 0.8 * sin(1.5 * t)) : -4.2 <= t <= 4.2 }",
+            "display": {
+              "line-width": "1 + 5 * (t + 4.2) / 8.4",
+              "line-color": "colormap(normalize(t, -4.2, 4.2), 'viridis')"
+            }
+          },
+          {
+            "value": "{ text('oklch(0.7, 0.15, 360·a)', (-2.6, -0.25)), text('sinebow along t', (2.4, -0.25)), text('width 1 to 6, viridis along t', (0, -3.05)) }",
+            "display": {
+              "text-anchor": "center"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "caption": "Partly real display values, if; a → −1",
+      "pins": "A display value undefined or not real somewhere: a width 2√x draws nothing for x < 0; a color log(x) takes fallback's gray for x ≤ 0 and fits its range to x > 0. A display expression is computed in its cell's numbers: over ℂ sqrt(x)² is x, in an ℝ cell it is undefined for x < 0. A conditional reads a sum's index (the odd harmonics of a square wave) and picks a width per sample; one reads a parametric set's t (the closed D); a point if(a > 0, …) has no value at a = −1 and is not drawn, with no warning and nothing rebuilt, beside one that keeps its value.",
+      "moves": {
+        "a": -1
+      },
+      "definition": {
+        "view": {
+          "x-range": [-4, 4],
+          "y-range": [-3.2, 3.2]
+        },
+        "style": {
+          "grid-major-visible": false,
+          "grid-minor-visible": false,
+          "axis-visible": false,
+          "tick-visible": false,
+          "label-visible": false
+        },
+        "cells": [
+          {
+            "value": "a := 1",
+            "slider": {
+              "min": -2,
+              "max": 2
+            }
+          },
+          {
+            "value": "y = 2.55 + 0.2 * sin(3 * x)",
+            "display": {
+              "line-width": "2 * sqrt(x)",
+              "line-color": "#d62728"
+            }
+          },
+          {
+            "value": "y = 1.55 + 0.2 * sin(3 * x)",
+            "display": {
+              "line-width": 4,
+              "line-color": "fallback(colormap(normalize(log(x)), 'plasma'), color('#888888'))"
+            }
+          },
+          {
+            "value": "y = 0.55 + 0.2 * sin(3 * x)",
+            "display": {
+              "line-width": 4,
+              "line-color": "fallback(colormap(normalize(sqrt(x)^2, -3, 3), 'viridis'), color('#888888'))"
+            }
+          },
+          {
+            "value": "y = -0.45 + 0.2 * sin(3 * x)",
+            "numbers": "real",
+            "display": {
+              "line-width": 4,
+              "line-color": "fallback(colormap(normalize(sqrt(x)^2, -3, 3), 'viridis'), color('#888888'))"
+            }
+          },
+          {
+            "value": "y = -1.45 + 0.4 * sum(if(k % 2 == 1, sin(k * x) / k, 0), k in 1..9)",
+            "display": {
+              "line-width": "if(abs(x) < 1, 4, 1)",
+              "line-color": "#1f77b4"
+            }
+          },
+          {
+            "value": "{ (2.9 + 0.7 * cos(t), -2.95 + 0.7 * if(t < pi, sin(t), 0)) : 0 <= t <= 2 * pi }",
+            "display": {
+              "line-width": 2,
+              "line-color": "#1f77b4"
+            }
+          },
+          {
+            "value": "(-1.6, -2.95 + 0.4 * if(a > 0, sqrt(a)))",
+            "display": {
+              "point-color": "#2ca02c",
+              "point-size": 10
+            }
+          },
+          {
+            "value": "(0.5, -2.95 + 0.2 * if(a > -2, sqrt(a + 2)))",
+            "display": {
+              "point-color": "#2ca02c",
+              "point-size": 10
+            }
+          },
+          {
+            "value": "{ text('width 2√x', (-3.9, 2.55)), text('color log(x), gray if undefined', (-3.9, 1.95)), text('complex: sqrt(x)² is x', (-3.9, 0.95)), text('numbers real: undefined, gray', (-3.9, -0.05)), text('if in a sum; width if(|x| < 1, 4, 1)', (-3.9, -0.95)), text('if(a > 0)', (-2.2, -2.2)), text('if(a > −2)', (0, -2.2)), text('if(t < π)', (2.2, -2.05)) }",
+            "display": {
+              "text-anchor": "left"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "caption": "Halos over a field",
+      "pins": "line-halo-width 0, 2, 4, 8 in the theme's background color, a colored halo and a halo on a dashed line, over a filled field.",
+      "definition": {
+        "view": {
+          "x-range": [-4.6, 4.6],
+          "y-range": [-3.4, 3.4]
+        },
+        "style": {
+          "grid-major-visible": false,
+          "grid-minor-visible": false,
+          "axis-visible": false,
+          "tick-visible": false,
+          "label-visible": false
+        },
+        "cells": [
+          {
+            "value": "{ (t, 2.60 + 0.2 * sin(2 * t)) : -1.6 <= t <= 4.3 }",
+            "display": {
+              "line-width": 2,
+              "line-color": "#ffffff",
+              "line-halo-width": 0
+            }
+          },
+          {
+            "value": "{ (t, 1.55 + 0.2 * sin(2 * t)) : -1.6 <= t <= 4.3 }",
+            "display": {
+              "line-width": 2,
+              "line-color": "#ffffff",
+              "line-halo-width": 2
+            }
+          },
+          {
+            "value": "{ (t, 0.50 + 0.2 * sin(2 * t)) : -1.6 <= t <= 4.3 }",
+            "display": {
+              "line-width": 2,
+              "line-color": "#ffffff",
+              "line-halo-width": 4
+            }
+          },
+          {
+            "value": "{ (t, -0.55 + 0.2 * sin(2 * t)) : -1.6 <= t <= 4.3 }",
+            "display": {
+              "line-width": 2,
+              "line-color": "#ffffff",
+              "line-halo-width": 8
+            }
+          },
+          {
+            "value": "{ (t, -1.6 + 0.2 * sin(2 * t)) : -1.6 <= t <= 4.3 }",
+            "display": {
+              "line-width": 2,
+              "line-color": "#ffffff",
+              "line-halo-width": 4,
+              "line-halo-color": "#ff3366"
+            }
+          },
+          {
+            "value": "{ (t, -2.65 + 0.2 * sin(2 * t)) : -1.6 <= t <= 4.3 }",
+            "display": {
+              "line-width": 2,
+              "line-color": "#ffffff",
+              "line-halo-width": 4,
+              "line-dash": "dashed"
+            }
+          },
+          {
+            "value": "{ text('halo 0', (-1.8, 2.6)), text('halo 2', (-1.8, 1.55)), text('halo 4', (-1.8, 0.5)), text('halo 8', (-1.8, -0.55)), text('red halo 4', (-1.8, -1.6)), text('dashed, 4', (-1.8, -2.65)) }",
+            "display": {
+              "text-anchor": "right",
+              "text-halo-width": 3
+            }
+          },
+          {
+            "value": "sin(1.5 * x) * cos(1.5 * y)",
+            "display": {
+              "scalar-field-legend": false
+            }
+          }
+        ]
+      }
+    },
+    {
+      "caption": "Halo width along; s → 2",
+      "pins": "A halo width that varies along every curve kind (explicit, implicit, parametric, per line of a set of `line`s with heads) and per text; moving s builds no shader or pipeline. A halo was once one width per cell; the per-vertex widths ride a buffer only the halo pipeline binds, and with it off this tile alone fails.",
+      "guard": "2310",
+      "moves": {
+        "s": 2
+      },
+      "definition": {
+        "view": {
+          "x-range": [-4, 4],
+          "y-range": [-3, 3]
+        },
+        "style": {
+          "grid-major-visible": false,
+          "grid-minor-visible": false,
+          "axis-visible": false,
+          "tick-visible": false,
+          "label-visible": false
+        },
+        "cells": [
+          {
+            "value": "s := 1",
+            "slider": {
+              "min": 0,
+              "max": 2
+            }
+          },
+          {
+            "value": "y = sin(x)",
+            "display": {
+              "line-width": 2,
+              "line-halo-width": "4 * s * exp(-x^2)"
+            }
+          },
+          {
+            "value": "(x + 2.6)^2 + (y - 1.6)^2 = 0.8",
+            "display": {
+              "line-width": 2,
+              "line-halo-width": "s * 5 * max(0, y - 1.6)"
+            }
+          },
+          {
+            "value": "{ (1.6 + 0.4 * t * cos(t), 1.4 + 0.4 * t * sin(t)) : 0 <= t <= 3 * pi / 2 }",
+            "display": {
+              "line-width": 2,
+              "line-halo-width": "s * t / 2"
+            }
+          },
+          {
+            "value": "{ line((1.4 * k - 3.6, -1.8), (1.4 * k - 3, -1.4), (1.4 * k - 2.4, -1.8)) : k in 0..4 }",
+            "display": {
+              "line-width": 2,
+              "line-head": "end",
+              "line-head-size": 12,
+              "line-halo-width": "s * k"
+            }
+          },
+          {
+            "value": "{ text('halo', (k + 0.5, -2.2)) : k in 0..2 }",
+            "display": {
+              "text-halo-width": "s * 2 * k",
+              "text-color": "#000000"
+            }
+          },
+          {
+            "value": "sin(1.5 * x) * cos(1.5 * y)",
+            "display": {
+              "scalar-field-legend": false
+            }
+          }
+        ]
+      }
+    },
+    {
+      "caption": "Off to infinity",
+      "pins": "Curves that leave the view toward infinity: a pole (no line joining its branches), tan's poles, exp, a steep line, a segment to (1e8, 1e7), a spiral whose radius 1/t grows without bound; nothing smears across the view. A dashed curve that runs off to −∞ where its domain ends keeps even dashes of its width to the view's edge, where its segments leaving the view once stretched them into long tapered slivers. Two lines across the view from ±8e12, dashed, with a width and a color each: nothing was drawn.",
+      "guard": "2145",
+      "definition": {
+        "view": {
+          "x-range": [-4, 4],
+          "y-range": [-3, 3]
+        },
+        "style": {
+          "grid-major-visible": false,
+          "grid-minor-visible": false,
+          "axis-visible": false,
+          "tick-visible": false,
+          "label-visible": false
+        },
+        "cells": [
+          {
+            "value": "y = 1 / (x - 2)",
+            "display": {
+              "line-width": 2,
+              "line-color": "#4ea1ff"
+            }
+          },
+          {
+            "value": "y = tan(x)",
+            "display": {
+              "line-width": 2,
+              "line-color": "#ff6b6b"
+            }
+          },
+          {
+            "value": "y = exp(2 * x) - 2.5",
+            "display": {
+              "line-width": 2,
+              "line-color": "#51cf66"
+            }
+          },
+          {
+            "value": "y = 50 * (x + 3.2)",
+            "display": {
+              "line-width": 2,
+              "line-color": "#ffd43b"
+            }
+          },
+          {
+            "value": "segment((-3.6, -2.6), (1e8, 1e7))",
+            "display": {
+              "line-width": 2,
+              "line-color": "#cc5de8"
+            }
+          },
+          {
+            "value": "{ line((-8e12, 1e12 + 1.4 + 0.3 * k), (8e12, 1.4 + 0.3 * k - 1e12)) : k in 1..2 }",
+            "display": {
+              "line-width": "1 + 2 * k",
+              "line-color": "colormap(k / 2, 'viridis')",
+              "line-dash": "dashed"
+            }
+          },
+          {
+            "value": "y = 0.1 - 0.4 / (0.16 - (x + 2.45)^2)^(1 / 4)",
+            "display": {
+              "line-width": 3,
+              "line-color": "#e9ecef",
+              "line-dash": "dashed"
+            }
+          },
+          {
+            "value": "{ (2.9 + cos(t) / t, -1.6 + sin(t) / t) : 0.05 <= t <= 30 }",
+            "display": {
+              "line-width": 1.5,
+              "line-color": "#ffa94d"
+            }
+          },
+          {
+            "value": "{ text('1/(x − 2)', (2.2, 2.6)), text('tan x', (-1.3, 2.6)), text('exp(2x)', (0.75, 0.6)), text('slope 50', (-3.05, 2.6)), text('segment to (1e8, 1e7)', (-1.95, -2.1)), text('dashed', (-1.95, -1.0)), text('joined from ±8e12', (-2.6, 1.6)) }",
+            "display": {
+              "text-anchor": "left",
+              "text-halo-width": 3
+            }
+          },
+          {
+            "value": "{ text('1/t spiral', (3.95, -2.8)) }",
+            "display": {
+              "text-anchor": "right",
+              "text-halo-width": 3
+            }
+          }
+        ]
+      }
+    },
+    {
+      "caption": "Every kind of line, 3 px",
+      "pins": "The same width and look from each way of writing a line: y = f(x), x = f(y), an implicit curve, a parametric curve, a family, `line`, a segment.",
+      "definition": {
+        "view": {
+          "x-range": [-4.6, 4.6],
+          "y-range": [-3.4, 3.6]
+        },
+        "style": {
+          "grid-major-visible": false,
+          "grid-minor-visible": false,
+          "axis-visible": false,
+          "tick-visible": false,
+          "label-visible": false
+        },
+        "cells": [
+          {
+            "value": "y = 3 + 0.3 * sin(2 * x)",
+            "display": {
+              "line-width": 3
+            }
+          },
+          {
+            "value": "x = -3.9 + 0.3 * sin(2 * y)",
+            "display": {
+              "line-width": 3
+            }
+          },
+          {
+            "value": "(x + 0.6)^2 / 2 + (y - 0.6)^2 = 1",
+            "display": {
+              "line-width": 3
+            }
+          },
+          {
+            "value": "{ (2.8 + cos(t) - 0.3 * cos(4 * t), 0.5 + sin(t) - 0.3 * sin(4 * t)) : 0 <= t <= 2 * pi }",
+            "display": {
+              "line-width": 3
+            }
+          },
+          {
+            "value": "{ (t, -1.4 + 0.3 * k + 0.2 * sin(t + k)) : -3.2 <= t <= 0.8, k in 0..2 }",
+            "display": {
+              "line-width": 3
+            }
+          },
+          {
+            "value": "line((1.8, -1.6), (2.3, -2.8), (2.8, -1.6), (3.3, -2.8), (3.8, -1.6))",
+            "display": {
+              "line-width": 3
+            }
+          },
+          {
+            "value": "segment((-3.2, -2.8), (0.8, -2.8))",
+            "display": {
+              "line-width": 3
+            }
+          },
+          {
+            "value": "{ text('y = f(x)', (-3.4, 2.4)), text('x = f(y)', (-3.4, 1.4)), text('family', (-3.4, -0.3)) }",
+            "display": {
+              "text-anchor": "left",
+              "text-halo-width": 3
+            }
+          },
+          {
+            "value": "{ text('implicit', (-0.6, 0.6)), text('parametric', (2.8, 2.25)), text('line(p, q, …)', (2.8, -3.15)), text('segment', (-1.2, -3.15)) }",
+            "display": {
+              "text-anchor": "center",
+              "text-halo-width": 3
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

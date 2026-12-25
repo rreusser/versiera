@@ -1,0 +1,132 @@
+{
+  "skip": false,
+  "input": "sin(2 + 3) / cos(7)",
+  "tokens": [
+    {
+      "type": "Identifier",
+      "value": "sin",
+      "range": [0, 3]
+    },
+    {
+      "type": "Punctuator",
+      "value": "(",
+      "range": [3, 4]
+    },
+    {
+      "type": "Numeric",
+      "value": "2",
+      "range": [4, 5]
+    },
+    {
+      "type": "Punctuator",
+      "value": "+",
+      "range": [6, 7]
+    },
+    {
+      "type": "Numeric",
+      "value": "3",
+      "range": [8, 9]
+    },
+    {
+      "type": "Punctuator",
+      "value": ")",
+      "range": [9, 10]
+    },
+    {
+      "type": "Punctuator",
+      "value": "/",
+      "range": [11, 12]
+    },
+    {
+      "type": "Identifier",
+      "value": "cos",
+      "range": [13, 16]
+    },
+    {
+      "type": "Punctuator",
+      "value": "(",
+      "range": [16, 17]
+    },
+    {
+      "type": "Numeric",
+      "value": "7",
+      "range": [17, 18]
+    },
+    {
+      "type": "Punctuator",
+      "value": ")",
+      "range": [18, 19]
+    }
+  ],
+  "ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "Product",
+      "factors": [
+        {
+          "type": "CallExpression",
+          "callee": {
+            "type": "Identifier",
+            "name": "sin"
+          },
+          "args": [
+            {
+              "type": "Sum",
+              "terms": [
+                {
+                  "type": "Value",
+                  "value": {
+                    "value": 2
+                  }
+                },
+                {
+                  "type": "Value",
+                  "value": {
+                    "value": 3
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "Power",
+          "terms": [
+            {
+              "type": "CallExpression",
+              "callee": {
+                "type": "Identifier",
+                "name": "cos"
+              },
+              "args": [
+                {
+                  "type": "Value",
+                  "value": {
+                    "value": 7
+                  }
+                }
+              ]
+            },
+            {
+              "type": "Value",
+              "value": {
+                "value": -1
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "output": "sin(2 + 3) / cos(7)",
+  "simplified_ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "Value",
+      "value": {
+        "value": -1.2719477480517958
+      }
+    }
+  },
+  "simplified_output": "-1.2719477480517958"
+}

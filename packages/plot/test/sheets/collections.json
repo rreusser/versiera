@@ -1,0 +1,1135 @@
+{
+  "title": "Collections and families",
+  "about": "Lists and sets of values and drawings: lifting over sets and lists (lattices, pairs, nesting, where a collection is required), ranges, comprehensions binding axis names, indices, filters and display expressions that follow a slider, and the value model's acceptance cells. Each tile labels what each cell draws.",
+  "covers": [
+    "packages/core/src/analysis/elaborate.ts",
+    "packages/core/src/analysis/stepped.ts",
+    "packages/core/src/analysis/drawings.ts",
+    "packages/core/src/analysis/drawable.ts",
+    "packages/core/src/evaluator/general.ts",
+    "packages/core/src/evaluator/evaluator.ts",
+    "packages/plot/src/plot-types/per-element.ts",
+    "packages/plot/src/plot-types/set-lines.ts"
+  ],
+  "theme": "dark",
+  "columns": 3,
+  "tiles": [
+    {
+      "caption": "Sets make lattices, lists pair",
+      "pins": "Two sets make a lattice of every pair (15 points), each sized by its member of b, and a set read twice is still one factor; lists pair by position, a list of strings labels each point in one text call, and a list whose length follows a slider pairs while the lengths agree.",
+      "definition": {
+        "view": {
+          "x-range": [-3.0, 7.6],
+          "y-range": [-0.8, 5.0]
+        },
+        "style": {
+          "grid-major-visible": false,
+          "grid-minor-visible": false,
+          "axis-visible": false,
+          "tick-visible": false,
+          "label-visible": false
+        },
+        "cells": [
+          {
+            "value": "a := {-2, -1, 0, 1, 2}"
+          },
+          {
+            "value": "b := {1, 2, 3}"
+          },
+          {
+            "value": "(a, b)",
+            "display": {
+              "point-size": "2 + 4 * b"
+            }
+          },
+          {
+            "value": "(a + 0.25, b^2 / 2)",
+            "display": {
+              "point-size": 5,
+              "point-color": "#c0392b"
+            }
+          },
+          {
+            "value": "xs := [3.6, 4.6, 5.6, 6.6]"
+          },
+          {
+            "value": "ys := [1, 3, 2, 3.5]"
+          },
+          {
+            "value": "names := ['A', 'B', 'C', 'D']"
+          },
+          {
+            "value": "(xs, ys)",
+            "display": {
+              "point-size": 9,
+              "point-color": "#2a9d8f"
+            }
+          },
+          {
+            "value": "text(names, (xs, ys + 0.45))",
+            "display": {
+              "text-color": "#2a9d8f"
+            }
+          },
+          {
+            "value": "n := 3",
+            "slider": {
+              "min": 1,
+              "max": 5,
+              "step": 1
+            }
+          },
+          {
+            "value": "L := [ k : k in 1..n ]"
+          },
+          {
+            "value": "(L + 3.6, [1, 2, 3] / 4 - 0.2)",
+            "display": {
+              "point-color": "#3a86ff",
+              "point-size": 8
+            }
+          },
+          {
+            "value": "{ text('(a, b): 5 × 3 = 15', (-2.9, -0.2)), text('(a + 0.25, b²/2): still 15, red', (-2.9, -0.55)) }",
+            "display": {
+              "text-anchor": "left",
+              "text-size": 11
+            }
+          },
+          {
+            "value": "{ text('(xs, ys) + text(names, …)', (3.4, 4.65)), text('(L, [1, 2, 3]), L of length n', (3.4, -0.55)) }",
+            "display": {
+              "text-anchor": "left",
+              "text-size": 11
+            }
+          }
+        ]
+      }
+    },
+    {
+      "caption": "Nested lists",
+      "pins": "A member that is a list is read once per member again: a list of two rows of points shifted row by row (blue), scaled member by member by a list of lists (red), and R[1] read whole, lifted and summed to one point at x = 3 (green). A list of lists whose length, and each member's, follows a slider is lifted and drawn (orange, N → 3: 6 points).",
+      "moves": { "N": 3 },
+      "definition": {
+        "view": {
+          "x-range": [-0.5, 7.5],
+          "y-range": [-0.8, 4.2]
+        },
+        "style": {
+          "grid-major-visible": false,
+          "grid-minor-visible": false,
+          "axis-visible": false,
+          "tick-visible": false,
+          "label-visible": false
+        },
+        "cells": [
+          {
+            "value": "R := [[(0, 0), (1, 0), (2, 0)], [(0, 1), (1, 1)]]"
+          },
+          { "value": "N := 1", "slider": { "min": 1, "max": 3, "step": 1 } },
+          {
+            "value": "[ [(k, j) : j in 1..k] : k in 1..N ] / 2 + (5.2, 0.4)",
+            "display": { "point-color": "#fb8500", "point-size": 10 }
+          },
+          {
+            "value": "{ text('N = 3 lists, orange', (3.4, 1.3)) }",
+            "display": { "text-anchor": "left", "text-size": 11, "text-color": "#fb8500" }
+          },
+          {
+            "value": "R",
+            "display": {
+              "point-color": "#888888",
+              "point-size": 12
+            }
+          },
+          {
+            "value": "R + [(0, 2), (1, 2)]",
+            "display": {
+              "point-color": "#3a86ff",
+              "point-size": 10
+            }
+          },
+          {
+            "value": "R * [[1, 1, 1], [2, 3]] + (3, 0)",
+            "display": {
+              "point-color": "#c0392b",
+              "point-size": 10
+            }
+          },
+          {
+            "value": "(sum(R[1] + (1, 0))[0], 3.5)",
+            "display": {
+              "point-color": "#2a9d4f",
+              "point-size": 14
+            }
+          },
+          {
+            "value": "{ text('R, gray', (-0.3, -0.45)), text('R + [(0, 2), (1, 2)], blue', (-0.3, 3.95)), text('R * [[1, 1, 1], [2, 3]] + (3, 0), red', (3.0, -0.45)), text('sum(R[1] + (1, 0))[0] = 3, green', (3.4, 3.5)) }",
+            "display": {
+              "text-anchor": "left",
+              "text-size": 11
+            }
+          }
+        ]
+      }
+    },
+    {
+      "caption": "Where a collection is required",
+      "pins": "Nothing lifts where a collection is required: polygon(P) is one triangle; sum, length and an index read their collection whole and the value computed from them lifts (three red points, one green); a position lifts (three circles). A set reads each member of a list of complex numbers (three circles, colored by the member, and three loops) and of strings (two labels of three, kept by a condition, each the theme's color of its position).",
+      "definition": {
+        "view": {
+          "x-range": [-0.5, 7],
+          "y-range": [-1.1, 4]
+        },
+        "style": {
+          "grid-major-visible": false,
+          "grid-minor-visible": false,
+          "axis-visible": false,
+          "tick-visible": false,
+          "label-visible": false
+        },
+        "cells": [
+          {
+            "value": "a := {1, 2, 3}"
+          },
+          {
+            "value": "m := [1, 2, 3]"
+          },
+          {
+            "value": "P := [(0, 0), (2, 0), (1, 2)]"
+          },
+          {
+            "value": "polygon(P)",
+            "display": {
+              "polygon-line-color": "#3a86ff",
+              "polygon-opacity": 0.4
+            }
+          },
+          {
+            "value": "circle(P, 0.25)",
+            "display": {
+              "circle-line-color": "#888888"
+            }
+          },
+          {
+            "value": "(sum(a) * a / 3, 3)",
+            "display": {
+              "point-color": "#c0392b",
+              "point-size": 10
+            }
+          },
+          {
+            "value": "(length(P), m[2])",
+            "display": {
+              "point-color": "#2a9d4f",
+              "point-size": 14
+            }
+          },
+          {
+            "value": "{ text('polygon(P): one triangle', (-0.3, -0.5)), text('circle(P, 0.25): three', (-0.3, -0.85)) }",
+            "display": {
+              "text-anchor": "left",
+              "text-size": 11
+            }
+          },
+          {
+            "value": "{ text('(sum(a)·a/3, 3): x = 2, 4, 6', (2.0, 3.45)), text('(length(P), m[2]) = (3, 3)', (3.3, 2.55)) }",
+            "display": {
+              "text-anchor": "left",
+              "text-size": 11
+            }
+          },
+          {
+            "value": "{ circle(5 + i + w, 0.2) : w in [1, i, -1] }",
+            "display": {
+              "circle-line-color": "colormap(normalize(re(w)), 'viridis')"
+            }
+          },
+          {
+            "value": "{ 5 + i + w * (0.45 + 0.2 * exp(i * t)) : w in [1, i, -1], 0 <= t <= 2 * pi }",
+            "display": {
+              "line-color": "#e76f51"
+            }
+          },
+          {
+            "value": "{ text(s, (if(s == 'w in [1, i, −1]', 3.6, 5.6), -0.1)) : s in ['no', 'w in [1, i, −1]', 's in […]'], s != 'no' }",
+            "display": {
+              "text-anchor": "left",
+              "text-color": "themeColor(@index)",
+              "text-size": 11
+            }
+          }
+        ]
+      }
+    },
+    {
+      "caption": "Ranges: empty, reading a binding",
+      "pins": "A range that cannot reach its end in its step's direction is empty and draws nothing with no error; a stepped range that reads an earlier binding keeps exactly its members (a triangle that follows a slider, N → 5: 15 points), and so does a list that reads one (six red points); an interval that reads a binding runs between that member's ends, empty where they cross.",
+      "moves": { "N": 5 },
+      "definition": {
+        "view": {
+          "x-range": [-0.6, 7.6],
+          "y-range": [-1.1, 6.3]
+        },
+        "style": {
+          "grid-major-visible": false,
+          "grid-minor-visible": false,
+          "axis-visible": false,
+          "tick-visible": false,
+          "label-visible": false
+        },
+        "cells": [
+          {
+            "value": "{ (3.7 + j, v / 2 - 0.9) : j in 1..3, v in [j, 2*j] }",
+            "display": { "point-color": "#d62828", "point-size": 8 }
+          },
+          {
+            "value": "{ text('v in [j, 2j]: 6', (4.4, 2.45)) }",
+            "display": { "text-anchor": "left", "text-size": 11, "text-color": "#d62828" }
+          },
+          {
+            "value": "{ (k, 5.9) : k in 3..1 }",
+            "display": {
+              "point-color": "#e76f51",
+              "point-size": 10
+            }
+          },
+          {
+            "value": "{ (k, 5.9) : k in 1..3..-1 }",
+            "display": {
+              "point-color": "#e76f51",
+              "point-size": 10
+            }
+          },
+          {
+            "value": "{ (k, 5.9) : k in 1..3 }",
+            "display": {
+              "point-color": "#3a86ff",
+              "point-size": 10
+            }
+          },
+          {
+            "value": "N := 3",
+            "slider": { "min": 1, "max": 5, "step": 1 }
+          },
+          {
+            "value": "{ (j, k) : j in 1..N, k in j..N }",
+            "display": {
+              "point-color": "#e76f51",
+              "point-size": 10
+            }
+          },
+          {
+            "value": "{ (t, k) : k in 1..3, 0 <= t <= k }",
+            "display": {
+              "line-color": "#3a86ff",
+              "line-width": 3
+            }
+          },
+          {
+            "value": "{ (t, k - 0.5) : k in 0..2, k < t < 2 }",
+            "display": {
+              "line-color": "#2a9d8f",
+              "line-width": 3
+            }
+          },
+          {
+            "value": "{ text('1..3; 3..1 and 1..3..-1 draw nothing', (3.4, 5.9)) }",
+            "display": {
+              "text-anchor": "left",
+              "text-size": 11
+            }
+          },
+          {
+            "value": "{ text('(j, k), k in j..5: 15', (4.4, 4.0)) }",
+            "display": {
+              "text-anchor": "left",
+              "text-size": 11,
+              "text-color": "#e76f51"
+            }
+          },
+          {
+            "value": "{ text('0 ≤ t ≤ k: lengths 1, 2, 3', (-0.4, 3.45)) }",
+            "display": {
+              "text-anchor": "left",
+              "text-size": 11,
+              "text-color": "#3a86ff"
+            }
+          },
+          {
+            "value": "{ text('k < t < 2: k = 2 empty', (-0.4, -0.85)) }",
+            "display": {
+              "text-anchor": "left",
+              "text-size": 11,
+              "text-color": "#2a9d8f"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "caption": "Comprehensions bind axis names and patterns",
+      "pins": "A comprehension or a sum may bind a name that is an axis: inside it the name is its own (a parametric parabola, three vertical segments, nine points, and three points of four, read by the nested pattern ((x, y), n) in a list and kept where n > 0), outside it x is still the axis (the purple curve through (0, 4) and (−1, 3)); nothing is reported.",
+      "definition": {
+        "view": {
+          "x-range": [-2, 3.5],
+          "y-range": [-1, 5]
+        },
+        "style": {
+          "grid-major-visible": false,
+          "grid-minor-visible": false,
+          "axis-visible": false,
+          "tick-visible": false,
+          "label-visible": false
+        },
+        "cells": [
+          {
+            "value": "{ (x, x**2) : -1 <= x <= 1 }",
+            "display": {
+              "line-color": "#3a86ff"
+            }
+          },
+          {
+            "value": "{ (k, x) : k in 1..3, 0 < x < 1 }",
+            "display": {
+              "line-color": "#e76f51"
+            }
+          },
+          {
+            "value": "{ (x / 2 + 2, y / 2 + 3) : x in 0..2, y in 0..2 }",
+            "display": {
+              "point-color": "#2a9d8f",
+              "point-size": 8
+            }
+          },
+          {
+            "value": "{ (x, y) : ((x, y), n) in [((2, 1.8), 1), ((2.6, 2.3), 1), ((3.2, 1.8), 1), ((2.6, 1.8), 0)], n > 0 }",
+            "display": {
+              "point-color": "#d62828",
+              "point-size": 8
+            }
+          },
+          {
+            "value": "{ text('((x, y), n) in […], n > 0', (1.8, 1.4)) }",
+            "display": {
+              "text-anchor": "left",
+              "text-size": 11,
+              "text-color": "#d62828"
+            }
+          },
+          {
+            "value": "y = sum(x**k, k in 0..3) + sum(x, x in 1..2)",
+            "display": {
+              "line-color": "#8338ec"
+            }
+          },
+          {
+            "value": "{ text('(x, x²), −1 ≤ x ≤ 1', (-1.9, 1.35)) }",
+            "display": {
+              "text-anchor": "left",
+              "text-size": 11,
+              "text-color": "#3a86ff"
+            }
+          },
+          {
+            "value": "{ text('(k, x), 0 < x < 1', (1.0, -0.4)) }",
+            "display": {
+              "text-anchor": "left",
+              "text-size": 11,
+              "text-color": "#e76f51"
+            }
+          },
+          {
+            "value": "{ text('x in 0..2, y in 0..2', (1.8, 4.3)) }",
+            "display": {
+              "text-anchor": "left",
+              "text-size": 11,
+              "text-color": "#2a9d8f"
+            }
+          },
+          {
+            "value": "{ text('sum(x, x in 1..2) + axis x', (-1.9, 4.6)) }",
+            "display": {
+              "text-anchor": "left",
+              "text-size": 11,
+              "text-color": "#8338ec"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "caption": "Index and max by slider; k → 2, n → 5",
+      "pins": "A joined list grows with n, as a line through its points in order and as points sized by their place in it (green). A list read by an index known only when it runs, and a list whose length follows a slider: k → 2 picks another member (blue line steeper, orange point moves), an index past the end is NaN and draws nothing with no report, n → 5 adds two points and raises the max line. A drawing of one kind or another by the same k (purple, top right): a triangle at k = 1, a circle at k = 2; and beside it one curve or another, an arc and then a line. The green label is a string with a number in it or one without (n > 3). Nothing builds a shader.",
+      "moves": {
+        "k": 2,
+        "n": 5
+      },
+      "definition": {
+        "view": {
+          "x-range": [0, 6],
+          "y-range": [0, 7]
+        },
+        "style": {
+          "grid-major-visible": false,
+          "grid-minor-visible": false,
+          "axis-visible": false,
+          "tick-visible": false,
+          "label-visible": false
+        },
+        "cells": [
+          {
+            "value": "k := 1",
+            "slider": {
+              "min": 0,
+              "max": 3,
+              "step": 1
+            }
+          },
+          {
+            "value": "n := 3",
+            "slider": {
+              "min": 1,
+              "max": 5,
+              "step": 1
+            }
+          },
+          {
+            "value": "L := [1, 4, 9]"
+          },
+          {
+            "value": "y = L[k] * x / 4",
+            "display": {
+              "line-color": "#3a86ff"
+            }
+          },
+          {
+            "value": "y = L[k + 2] * x / 4",
+            "display": {
+              "line-color": "#ff70a6"
+            }
+          },
+          {
+            "value": "P := [ (j, j^2 / 4) : j in 1..n ]"
+          },
+          {
+            "value": "P",
+            "display": {
+              "point-color": "#888888",
+              "point-size": 8
+            }
+          },
+          {
+            "value": "P[k]",
+            "display": {
+              "point-color": "#fb8500",
+              "point-size": 14
+            }
+          },
+          {
+            "value": "y = max([ j^2 : j in 1..n ]) / 4",
+            "display": {
+              "line-color": "#e63946"
+            }
+          },
+          {
+            "value": "J := join([(0.3, 5)], [ (j, 5 + 0.5 * (j % 2)) : j in 1..n ], [(5.7, 5)])"
+          },
+          {
+            "value": "line(J)",
+            "display": { "line-color": "#2a9d8f" }
+          },
+          {
+            "value": "J",
+            "display": { "point-color": "#2a9d8f", "point-size": "4 + @index" }
+          },
+          {
+            "value": "[circle((5.4, 6.2), 0.3), polygon([(5.1, 5.9), (5.7, 5.9), (5.4, 6.6)]), circle((5.4, 6.2), 0.4)][k]",
+            "display": { "circle-line-color": "#8338ec", "polygon-line-color": "#8338ec" }
+          },
+          {
+            "value": "[{ (4.4 + 0.3 * cos(t), 6.5 + 0.3 * sin(t)) : 0 <= t <= pi }, { (s, 6.7) : 4 <= s <= 4.8 }][k - 1]",
+            "display": { "line-color": "#8338ec", "line-width": 3 }
+          },
+          {
+            "value": "{ text(if(n > 3, 'join(…), ${n} + 2 points', 'join(…)'), (0.2, 4.5)) }",
+            "display": { "text-anchor": "left", "text-size": 11, "text-color": "#2a9d8f" }
+          },
+          {
+            "value": "{ text('y = L[k]·x/4', (3.0, 1.5)) }",
+            "display": {
+              "text-anchor": "left",
+              "text-size": 11,
+              "text-color": "#3a86ff"
+            }
+          },
+          {
+            "value": "{ text('L[k + 2]: past the end, not drawn', (3.0, 1.1)) }",
+            "display": {
+              "text-anchor": "left",
+              "text-size": 11,
+              "text-color": "#ff70a6"
+            }
+          },
+          {
+            "value": "{ text('P, length n; P[k] orange', (3.0, 0.7)) }",
+            "display": {
+              "text-anchor": "left",
+              "text-size": 11,
+              "text-color": "#fb8500"
+            }
+          },
+          {
+            "value": "{ text('y = max(j²)/4 over 1..n', (3.0, 0.3)) }",
+            "display": {
+              "text-anchor": "left",
+              "text-size": 11,
+              "text-color": "#e63946"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "caption": "Filtered by a slider; a → 11",
+      "pins": "A comprehension whose condition reads a slider keeps the members it finds at run time; length, an index, sum, min and max read the kept members: at a = 11 all ten are kept, the lines sit at 5, 5.5, 5 and 1; nothing builds a shader.",
+      "moves": {
+        "a": 11
+      },
+      "definition": {
+        "view": {
+          "x-range": [0, 11],
+          "y-range": [-0.5, 6]
+        },
+        "style": {
+          "grid-major-visible": false,
+          "grid-minor-visible": false,
+          "axis-visible": false,
+          "tick-visible": false,
+          "label-visible": false
+        },
+        "cells": [
+          {
+            "value": "a := 6",
+            "slider": {
+              "min": 0,
+              "max": 12,
+              "step": 1
+            }
+          },
+          {
+            "value": "k := 2",
+            "slider": {
+              "min": 0,
+              "max": 10,
+              "step": 1
+            }
+          },
+          {
+            "value": "P := [ (j, j^2 / 20) : j in 1..10, j < a ]"
+          },
+          {
+            "value": "P",
+            "display": {
+              "point-color": "#888888",
+              "point-size": 8
+            }
+          },
+          {
+            "value": "P[k]",
+            "display": {
+              "point-color": "#fb8500",
+              "point-size": 14
+            }
+          },
+          {
+            "value": "y = length(P) / 2",
+            "display": {
+              "line-color": "#3a86ff"
+            }
+          },
+          {
+            "value": "y = sum(j, j in 1..10, j < a) / 10",
+            "display": {
+              "line-color": "#2a9d8f"
+            }
+          },
+          {
+            "value": "y = max([ p[1] : p in P ])",
+            "display": {
+              "line-color": "#e63946"
+            }
+          },
+          {
+            "value": "y = min([ 6 - j / 2 : j in 1..10, j < a ])",
+            "display": {
+              "line-color": "#8338ec"
+            }
+          },
+          {
+            "value": "{ text('length/2', (0.2, 4.2)) }",
+            "display": {
+              "text-anchor": "left",
+              "text-size": 11,
+              "text-color": "#3a86ff"
+            }
+          },
+          {
+            "value": "{ text('sum/10', (0.2, 3.85)) }",
+            "display": {
+              "text-anchor": "left",
+              "text-size": 11,
+              "text-color": "#2a9d8f"
+            }
+          },
+          {
+            "value": "{ text('max height', (0.2, 3.5)) }",
+            "display": {
+              "text-anchor": "left",
+              "text-size": 11,
+              "text-color": "#e63946"
+            }
+          },
+          {
+            "value": "{ text('min of 6 − j/2', (0.2, 3.15)) }",
+            "display": {
+              "text-anchor": "left",
+              "text-size": 11,
+              "text-color": "#8338ec"
+            }
+          },
+          {
+            "value": "{ text('P[k] orange', (0.2, 2.8)) }",
+            "display": {
+              "text-anchor": "left",
+              "text-size": 11,
+              "text-color": "#fb8500"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "caption": "Filtered to nothing; a → 1",
+      "pins": "With a = 1 no member is kept: length and sum are 0 (blue and teal at 0), max, min and an index of no members are NaN, so the red and purple lines and the orange point are not drawn, with nothing reported.",
+      "moves": {
+        "a": 1
+      },
+      "definition": {
+        "view": {
+          "x-range": [0, 11],
+          "y-range": [-0.5, 6]
+        },
+        "style": {
+          "grid-major-visible": false,
+          "grid-minor-visible": false,
+          "axis-visible": false,
+          "tick-visible": false,
+          "label-visible": false
+        },
+        "cells": [
+          {
+            "value": "a := 6",
+            "slider": {
+              "min": 0,
+              "max": 12,
+              "step": 1
+            }
+          },
+          {
+            "value": "k := 2",
+            "slider": {
+              "min": 0,
+              "max": 10,
+              "step": 1
+            }
+          },
+          {
+            "value": "P := [ (j, j^2 / 20) : j in 1..10, j < a ]"
+          },
+          {
+            "value": "P",
+            "display": {
+              "point-color": "#888888",
+              "point-size": 8
+            }
+          },
+          {
+            "value": "P[k]",
+            "display": {
+              "point-color": "#fb8500",
+              "point-size": 14
+            }
+          },
+          {
+            "value": "y = length(P) / 2",
+            "display": {
+              "line-color": "#3a86ff"
+            }
+          },
+          {
+            "value": "y = sum(j, j in 1..10, j < a) / 10",
+            "display": {
+              "line-color": "#2a9d8f"
+            }
+          },
+          {
+            "value": "y = max([ p[1] : p in P ])",
+            "display": {
+              "line-color": "#e63946"
+            }
+          },
+          {
+            "value": "y = min([ 6 - j / 2 : j in 1..10, j < a ])",
+            "display": {
+              "line-color": "#8338ec"
+            }
+          },
+          {
+            "value": "{ text('length/2', (0.2, 4.2)) }",
+            "display": {
+              "text-anchor": "left",
+              "text-size": 11,
+              "text-color": "#3a86ff"
+            }
+          },
+          {
+            "value": "{ text('sum/10', (0.2, 3.85)) }",
+            "display": {
+              "text-anchor": "left",
+              "text-size": 11,
+              "text-color": "#2a9d8f"
+            }
+          },
+          {
+            "value": "{ text('max height', (0.2, 3.5)) }",
+            "display": {
+              "text-anchor": "left",
+              "text-size": 11,
+              "text-color": "#e63946"
+            }
+          },
+          {
+            "value": "{ text('min of 6 − j/2', (0.2, 3.15)) }",
+            "display": {
+              "text-anchor": "left",
+              "text-size": 11,
+              "text-color": "#8338ec"
+            }
+          },
+          {
+            "value": "{ text('P[k] orange', (0.2, 2.8)) }",
+            "display": {
+              "text-anchor": "left",
+              "text-size": 11,
+              "text-color": "#fb8500"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "caption": "Display reads the member; k → 7",
+      "pins": "A display expression reads the same member as the value and a slider: the bump of size follows k along the list, the color follows the height; a family of circles whose radius reads k; moving k builds no new plan.",
+      "moves": {
+        "k": 7
+      },
+      "definition": {
+        "view": {
+          "x-range": [-0.5, 10.5],
+          "y-range": [-1.95, 1.65]
+        },
+        "style": {
+          "grid-major-visible": false,
+          "grid-minor-visible": false,
+          "axis-visible": false,
+          "tick-visible": false,
+          "label-visible": false
+        },
+        "cells": [
+          {
+            "value": "k := 4",
+            "slider": {
+              "min": 0,
+              "max": 10,
+              "step": 0.5
+            }
+          },
+          {
+            "value": "s := [ j : j in 0..20 ]"
+          },
+          {
+            "value": "(s / 2, sin(s / 2))",
+            "display": {
+              "point-size": "4 + 10 * exp(-(s / 2 - k)^2)",
+              "point-color": "colormap(normalize(sin(s / 2)), 'viridis')"
+            }
+          },
+          {
+            "value": "{ circle((j / 2, -1.25), 0.15 + 0.1 * exp(-(j / 2 - k)^2)) : j in 0..20 }",
+            "display": {
+              "circle-line-color": "colormap(normalize(j), 'viridis')"
+            }
+          },
+          {
+            "value": "{ text('point-size 4 + 10·exp(−(s/2 − k)²), viridis by height', (-0.3, 1.4)) }",
+            "display": {
+              "text-anchor": "left",
+              "text-size": 11
+            }
+          },
+          {
+            "value": "{ text('a family of circles, radius by k', (-0.3, -1.7)) }",
+            "display": {
+              "text-anchor": "left",
+              "text-size": 11
+            }
+          }
+        ]
+      }
+    },
+    {
+      "caption": "The value model; T → 5",
+      "pins": "Epic 1330's acceptance cells: a named point, two red circles whose centers and radii are a list of (point, number) tuples, a circle from a function of two points, lines lifted over two sets (6), paired over two lists (3) and a comprehension over both (9), a named curve, a flow's state at T following its trajectory, circles from a drawing function, a polygon from joined lists, a text with sum and length, a lone complex number as a point, and a list of drawings of several kinds (tickets 1374, 2785), a layer for each: two filled circles, a segment and a text, the fill on the circles only, and beside them the circles' centers (red points) and two curves (orange), one above and one shorter below.",
+      "moves": {
+        "T": 5
+      },
+      "definition": {
+        "view": {
+          "x-range": [-6, 10],
+          "y-range": [-2, 10],
+          "aspect": 1
+        },
+        "style": {
+          "grid-major-visible": false,
+          "grid-minor-visible": false,
+          "axis-visible": false,
+          "tick-visible": false,
+          "label-visible": false
+        },
+        "cells": [
+          {
+            "value": "p := (1, 2)"
+          },
+          {
+            "value": "{ circle(p, r) : (p, r) in [((6, 8.5), 1), ((8.5, 8.5), 0.5)] }",
+            "display": {
+              "circle-line-color": "#d62828"
+            }
+          },
+          {
+            "value": "q := p + (1, 0)"
+          },
+          {
+            "value": "q",
+            "display": {
+              "point-size": 10
+            }
+          },
+          {
+            "value": "mid(a, b) := (a + b) / 2"
+          },
+          {
+            "value": "circle(mid(p, q), 0.5)"
+          },
+          {
+            "value": "a := {1, 2, 3}"
+          },
+          {
+            "value": "b := {4, 5}"
+          },
+          {
+            "value": "y = a*x + b",
+            "display": {
+              "line-color": "#bbbbbb"
+            }
+          },
+          {
+            "value": "m := [1, 2, 3]"
+          },
+          {
+            "value": "c := [4, 5, 6]"
+          },
+          {
+            "value": "y = m*x + c",
+            "display": {
+              "line-color": "#3a86ff"
+            }
+          },
+          {
+            "value": "[ y = s*x + t : s in m, t in c ]",
+            "display": {
+              "line-color": "#3a86ff",
+              "line-opacity": 0.3
+            }
+          },
+          {
+            "value": "C := { (cos(t), sin(t)) : 0 <= t <= 2*pi }"
+          },
+          {
+            "value": "C"
+          },
+          {
+            "value": "F(u, v) := (v, -sin(u))"
+          },
+          {
+            "value": "T := 2",
+            "slider": {
+              "min": 0,
+              "max": 10
+            }
+          },
+          {
+            "value": "s := flow(F, (1, 0), T)"
+          },
+          {
+            "value": "circle(s, 0.1)",
+            "display": {
+              "circle-line-color": "#c0392b"
+            }
+          },
+          {
+            "value": "{ flow(F, (1, 0), t) : 0 <= t <= 10 }",
+            "display": {
+              "line-color": "#c0392b"
+            }
+          },
+          {
+            "value": "dot(p) := circle(p, 0.1)"
+          },
+          {
+            "value": "{ dot((k, k^2)) : k in 1..5 }",
+            "display": {
+              "circle-line-color": "#2a9d4f"
+            }
+          },
+          {
+            "value": "polygon(join([ (t, t^2) : t in 0..1..0.1 ], [ (t, t) : t in 1..0..-0.1 ]))",
+            "display": {
+              "polygon-fill-opacity": 0, "polygon-line-color": "#2a9d4f",
+              "polygon-opacity": 0.4
+            }
+          },
+          {
+            "value": "text('sum = ${sum([1, 2, 3])}, n = ${length(1..5)}', (3, -1))"
+          },
+          {
+            "value": "1 + 2i",
+            "display": {
+              "point-size": 10,
+              "point-color": "#8338ec"
+            }
+          },
+          {
+            "value": "[ circle((-4, 7), 1), segment((-4, 7), (-3.3, 7.7)), text('r', (-3.4, 7.1)), circle((-1.5, 7), 0.5), (-4, 7), (-1.5, 7), { (t, 8.7 + sin(t) / 3) : -5 <= t <= -0.5 }, { (t, 5.3 - sin(t) / 3) : -5 <= t <= -2 } ]",
+            "display": {
+              "point-size": 9,
+              "point-color": "#d62828",
+              "line-color": "#fb8500",
+              "circle-fill-opacity": 0.3
+            }
+          }
+        ]
+      }
+    },
+    {
+      "caption": "Curves lifted over collections",
+      "pins": "A collection written inside an equation draws every member (three circles, two lines); a sum over a list held in another cell; a list of two graphs that read x, a staircase whose sum runs to x and the parabola under it (yellow); a circle around each point of a list (pink); a family of explicit curves colored per member; the five roots of z^5 - z + t followed along t, each one unbroken curve colored by t, through the point where two meet (left).",
+      "definition": {
+        "view": {
+          "x-range": [-6.5, 6.5],
+          "y-range": [-3.5, 3.5]
+        },
+        "style": {
+          "grid-major-visible": false,
+          "grid-minor-visible": false,
+          "axis-visible": false,
+          "tick-visible": false,
+          "label-visible": false
+        },
+        "cells": [
+          {
+            "value": "x^2 + y^2 = {1, 2, 4}",
+            "display": {
+              "line-color": "#e76f51"
+            }
+          },
+          {
+            "value": "y = [1, -1] * x / 2",
+            "display": {
+              "line-color": "#2a9d8f"
+            }
+          },
+          {
+            "value": "C := [1, 3, 5, 7]"
+          },
+          {
+            "value": "y = sum(sin(c * x) / c, c in C) / 2 - 2.6",
+            "display": {
+              "line-color": "#8ecae6"
+            }
+          },
+          {
+            "value": "y = [sum(k, k in 1..x), x^2 / 2] / 12 - 1.95",
+            "display": {
+              "line-color": "#e9c46a"
+            }
+          },
+          {
+            "value": "{ text('sum(k, k in 1..x), x²/2', (2.3, -1.95)) }",
+            "display": {
+              "text-anchor": "left",
+              "text-size": 11,
+              "text-color": "#e9c46a"
+            }
+          },
+          {
+            "value": "abs((x, y) - [(4.4, 0.2), (5.5, 0.2)]) = 0.4",
+            "display": { "line-color": "#f472b6" }
+          },
+          {
+            "value": "{ y = sin(x + k) / 4 + 2.6 : k in 0..3 }",
+            "display": {
+              "line-color": "colormap(normalize(k), 'viridis')"
+            }
+          },
+          {
+            "value": "{ r - 4.6 + 0.2 * i : 0 <= t <= 1, r in roots(z^5 - z + t) }",
+            "display": { "line-color": "colormap(t, 'plasma')", "line-width": 3 }
+          },
+          {
+            "value": "{ text('x² + y² = {1, 2, 4}', (2.2, 1.75)) }",
+            "display": {
+              "text-anchor": "left",
+              "text-size": 11,
+              "text-color": "#e76f51"
+            }
+          },
+          {
+            "value": "{ text('y = [1, −1]·x/2', (-6.3, -1.7)) }",
+            "display": {
+              "text-anchor": "left",
+              "text-size": 11,
+              "text-color": "#2a9d8f"
+            }
+          },
+          {
+            "value": "{ text('sum over C := [1, 3, 5, 7]', (-6.3, -3.25)) }",
+            "display": {
+              "text-anchor": "left",
+              "text-size": 11,
+              "text-color": "#8ecae6"
+            }
+          },
+          {
+            "value": "{ text('a family y = sin(x + k)/4, viridis(k)', (-6.3, 3.2)) }",
+            "display": {
+              "text-anchor": "left",
+              "text-size": 11
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

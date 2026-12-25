@@ -1,0 +1,98 @@
+{
+  "skip": false,
+  "input": "(a, sin(a))",
+  "tokens": [
+    {
+      "type": "Punctuator",
+      "value": "(",
+      "range": [0, 1]
+    },
+    {
+      "type": "Identifier",
+      "value": "a",
+      "range": [1, 2]
+    },
+    {
+      "type": "Punctuator",
+      "value": ",",
+      "range": [2, 3]
+    },
+    {
+      "type": "Identifier",
+      "value": "sin",
+      "range": [4, 7]
+    },
+    {
+      "type": "Punctuator",
+      "value": "(",
+      "range": [7, 8]
+    },
+    {
+      "type": "Identifier",
+      "value": "a",
+      "range": [8, 9]
+    },
+    {
+      "type": "Punctuator",
+      "value": ")",
+      "range": [9, 10]
+    },
+    {
+      "type": "Punctuator",
+      "value": ")",
+      "range": [10, 11]
+    }
+  ],
+  "ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "Tuple",
+      "elements": [
+        {
+          "type": "Identifier",
+          "name": "a"
+        },
+        {
+          "type": "CallExpression",
+          "callee": {
+            "type": "Identifier",
+            "name": "sin"
+          },
+          "args": [
+            {
+              "type": "Identifier",
+              "name": "a"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "output": "(a, sin(a))",
+  "simplified_ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "Tuple",
+      "elements": [
+        {
+          "type": "Identifier",
+          "name": "a"
+        },
+        {
+          "type": "CallExpression",
+          "callee": {
+            "type": "Identifier",
+            "name": "sin"
+          },
+          "args": [
+            {
+              "type": "Identifier",
+              "name": "a"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "simplified_output": "(a, sin(a))"
+}

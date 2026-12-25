@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Versiera: the renderer alone</title>
+    <style>
+      body {
+        font:
+          15px/1.5 system-ui,
+          sans-serif;
+        max-width: 820px;
+        margin: 2rem auto;
+        padding: 0 1rem;
+        color: #222;
+        background: #fff;
+      }
+      #plot {
+        position: relative;
+        height: 480px;
+        touch-action: none;
+      }
+      #labels span {
+        position: absolute;
+        font-size: 12px;
+        color: #555;
+        pointer-events: none;
+        white-space: nowrap;
+      }
+      #status {
+        color: #666;
+        font-size: 13px;
+      }
+      code {
+        font-size: 0.92em;
+      }
+    </style>
+  </head>
+  <body>
+    <p><a href="./examples/renderer-alone">← The renderer alone (example)</a></p>
+    <h1>The renderer alone</h1>
+    <p>
+      Two lines and the axes, drawn by <code>@versiera/plot/render</code> from plain arrays of
+      numbers: no definition, no compiler, no evaluator. Drag to pan, scroll to zoom, double-click
+      to reset. The source is <code>packages/docs/src/render-alone/main.ts</code>; the docs test
+      builds this page and checks that its bundle holds no code from <code>@versiera/core</code>.
+    </p>
+    <div id="plot"><div id="labels"></div></div>
+    <p id="status"></p>
+    <script type="module" src="./src/render-alone/main.ts"></script>
+  </body>
+</html>

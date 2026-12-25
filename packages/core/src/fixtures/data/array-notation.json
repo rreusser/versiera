@@ -1,0 +1,116 @@
+{
+  "skip": false,
+  "input": "[1+1, 2, 3]",
+  "tokens": [
+    {
+      "type": "Punctuator",
+      "value": "[",
+      "range": [0, 1]
+    },
+    {
+      "type": "Numeric",
+      "value": "1",
+      "range": [1, 2]
+    },
+    {
+      "type": "Punctuator",
+      "value": "+",
+      "range": [2, 3]
+    },
+    {
+      "type": "Numeric",
+      "value": "1",
+      "range": [3, 4]
+    },
+    {
+      "type": "Punctuator",
+      "value": ",",
+      "range": [4, 5]
+    },
+    {
+      "type": "Numeric",
+      "value": "2",
+      "range": [6, 7]
+    },
+    {
+      "type": "Punctuator",
+      "value": ",",
+      "range": [7, 8]
+    },
+    {
+      "type": "Numeric",
+      "value": "3",
+      "range": [9, 10]
+    },
+    {
+      "type": "Punctuator",
+      "value": "]",
+      "range": [10, 11]
+    }
+  ],
+  "ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "ArrayExpression",
+      "elements": [
+        {
+          "type": "Sum",
+          "terms": [
+            {
+              "type": "Value",
+              "value": {
+                "value": 1
+              }
+            },
+            {
+              "type": "Value",
+              "value": {
+                "value": 1
+              }
+            }
+          ]
+        },
+        {
+          "type": "Value",
+          "value": {
+            "value": 2
+          }
+        },
+        {
+          "type": "Value",
+          "value": {
+            "value": 3
+          }
+        }
+      ]
+    }
+  },
+  "output": "[1 + 1, 2, 3]",
+  "simplified_ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "ArrayExpression",
+      "elements": [
+        {
+          "type": "Value",
+          "value": {
+            "value": 2
+          }
+        },
+        {
+          "type": "Value",
+          "value": {
+            "value": 2
+          }
+        },
+        {
+          "type": "Value",
+          "value": {
+            "value": 3
+          }
+        }
+      ]
+    }
+  },
+  "simplified_output": "[2, 2, 3]"
+}

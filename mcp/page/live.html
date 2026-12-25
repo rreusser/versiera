@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Plot</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./live.css" />
+  </head>
+  <body>
+    <header>
+      <strong id="name"></strong>
+      <span id="status" role="status"></span>
+    </header>
+    <div id="notice" role="alert" hidden></div>
+    <main>
+      <div id="editor"></div>
+      <div id="right">
+        <div id="plot"></div>
+        <div id="time"></div>
+      </div>
+    </main>
+    <script type="module" src="./live.ts"></script>
+  </body>
+</html>

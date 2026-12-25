@@ -1,0 +1,530 @@
+{
+  "f: f(t) := sin(t) / t; m: m := 4; g: g := sin(x)": {
+    "f": {
+      "summary": {
+        "stage": "none"
+      },
+      "slots": []
+    },
+    "m": {
+      "summary": {
+        "stage": "none"
+      },
+      "slots": []
+    },
+    "g": {
+      "summary": {
+        "stage": "none"
+      },
+      "slots": []
+    }
+  },
+  "eq: y = sin(x); bare: sin(x)": {
+    "eq": {
+      "summary": {
+        "stage": "cpu-sample-curve",
+        "independent": "x"
+      },
+      "slots": []
+    },
+    "bare": {
+      "summary": {
+        "stage": "cpu-sample-curve",
+        "independent": "x"
+      },
+      "slots": []
+    }
+  },
+  "c: x = cos(y)": {
+    "c": {
+      "summary": {
+        "stage": "cpu-sample-curve",
+        "independent": "y"
+      },
+      "slots": []
+    }
+  },
+  "curve: y = f(x + 1); f: f(t) := exp(-t * t); k: k := 3": {
+    "curve": {
+      "summary": {
+        "stage": "cpu-sample-curve",
+        "independent": "x"
+      },
+      "slots": []
+    },
+    "f": {
+      "summary": {
+        "stage": "none"
+      },
+      "slots": []
+    },
+    "k": {
+      "summary": {
+        "stage": "none"
+      },
+      "slots": []
+    }
+  },
+  "circle: x^2 + y^2 = 1; field: 1 / z; scalar: x * y; constant: 3 + 4; ineq: x < 1": {
+    "circle": {
+      "summary": "implicit-curve",
+      "slots": []
+    },
+    "field": {
+      "summary": {
+        "stage": "gpu-field",
+        "valueType": "complex",
+        "sliders": []
+      },
+      "slots": []
+    },
+    "scalar": {
+      "summary": "scalar-field",
+      "slots": []
+    },
+    "constant": {
+      "summary": {
+        "stage": "none"
+      },
+      "slots": []
+    },
+    "ineq": {
+      "summary": {
+        "stage": "gpu-field",
+        "valueType": "boolean",
+        "sliders": []
+      },
+      "slots": []
+    }
+  },
+  "a: a := 1 + 2i; c: y = a * x; yonly: sin(y); eq: 3 = 4": {
+    "a": {
+      "summary": {
+        "stage": "none"
+      },
+      "slots": []
+    },
+    "c": {
+      "summary": {
+        "stage": "error"
+      },
+      "slots": []
+    },
+    "yonly": {
+      "summary": {
+        "stage": "none"
+      },
+      "slots": []
+    },
+    "eq": {
+      "summary": {
+        "stage": "none"
+      },
+      "slots": []
+    }
+  },
+  "bad: y = nope * x": {
+    "bad": {
+      "summary": {
+        "stage": "error"
+      },
+      "slots": []
+    }
+  },
+  "c: v = sin(u); d: cos(u) | axes u,v | complex null": {
+    "c": {
+      "summary": {
+        "stage": "cpu-sample-curve",
+        "independent": "u"
+      },
+      "slots": []
+    },
+    "d": {
+      "summary": {
+        "stage": "cpu-sample-curve",
+        "independent": "u"
+      },
+      "slots": []
+    }
+  },
+  "f: (z - 1) / (z + 1)": {
+    "f": {
+      "summary": {
+        "stage": "gpu-field",
+        "valueType": "complex",
+        "sliders": []
+      },
+      "slots": []
+    }
+  },
+  "a: a := -1 + 0.5i; f: (z - a) / (z + a)": {
+    "a": {
+      "summary": {
+        "stage": "none"
+      },
+      "slots": []
+    },
+    "f": {
+      "summary": {
+        "stage": "gpu-field",
+        "valueType": "complex",
+        "sliders": []
+      },
+      "slots": []
+    }
+  },
+  "f: z * z; c: y = sin(x)": {
+    "f": {
+      "summary": {
+        "stage": "gpu-field",
+        "valueType": "complex",
+        "sliders": []
+      },
+      "slots": []
+    },
+    "c": {
+      "summary": {
+        "stage": "cpu-sample-curve",
+        "independent": "x"
+      },
+      "slots": []
+    }
+  },
+  "f: z * z; g: z ** 3": {
+    "f": {
+      "summary": {
+        "stage": "gpu-field",
+        "valueType": "complex",
+        "sliders": []
+      },
+      "slots": []
+    },
+    "g": {
+      "summary": {
+        "stage": "gpu-field",
+        "valueType": "complex",
+        "sliders": []
+      },
+      "slots": []
+    }
+  },
+  "f: x + 1i * y": {
+    "f": {
+      "summary": {
+        "stage": "gpu-field",
+        "valueType": "complex",
+        "sliders": []
+      },
+      "slots": []
+    }
+  },
+  "b: b := 0.5; f: (z * z - b * i) / (z * z + 1)": {
+    "b": {
+      "summary": {
+        "stage": "none"
+      },
+      "slots": []
+    },
+    "f": {
+      "summary": {
+        "stage": "gpu-field",
+        "valueType": "complex",
+        "sliders": []
+      },
+      "slots": []
+    }
+  },
+  "f: floor(z); c: y = x": {
+    "f": {
+      "summary": {
+        "stage": "error"
+      },
+      "slots": []
+    },
+    "c": {
+      "summary": {
+        "stage": "cpu-sample-curve",
+        "independent": "x"
+      },
+      "slots": []
+    }
+  },
+  "yx: y = x; xy: x = y; both: y = y + x; sides: sin(x) = y": {
+    "yx": {
+      "summary": {
+        "stage": "cpu-sample-curve",
+        "independent": "x"
+      },
+      "slots": []
+    },
+    "xy": {
+      "summary": {
+        "stage": "cpu-sample-curve",
+        "independent": "y"
+      },
+      "slots": []
+    },
+    "both": {
+      "summary": "implicit-curve",
+      "slots": []
+    },
+    "sides": {
+      "summary": {
+        "stage": "cpu-sample-curve",
+        "independent": "x"
+      },
+      "slots": []
+    }
+  },
+  "a: a := 2; rel: a = x; cx: x = 1i; zc: z = 1": {
+    "a": {
+      "summary": {
+        "stage": "none"
+      },
+      "slots": []
+    },
+    "rel": {
+      "summary": {
+        "stage": "cpu-sample-curve",
+        "independent": "y"
+      },
+      "slots": []
+    },
+    "cx": {
+      "summary": {
+        "stage": "error"
+      },
+      "slots": []
+    },
+    "zc": {
+      "summary": {
+        "stage": "error"
+      },
+      "slots": []
+    }
+  },
+  "cz: 1i; cx: x * 1i; both: x * y + 1; and: x < 1 && y < 1; not: !(x < 1)": {
+    "cz": {
+      "summary": {
+        "stage": "none"
+      },
+      "slots": []
+    },
+    "cx": {
+      "summary": {
+        "stage": "none"
+      },
+      "slots": []
+    },
+    "both": {
+      "summary": "scalar-field",
+      "slots": []
+    },
+    "and": {
+      "summary": {
+        "stage": "gpu-field",
+        "valueType": "boolean",
+        "sliders": []
+      },
+      "slots": []
+    },
+    "not": {
+      "summary": {
+        "stage": "gpu-field",
+        "valueType": "boolean",
+        "sliders": []
+      },
+      "slots": []
+    }
+  },
+  "a: y = (x > 0 && x < 1); o: y = (x > 0 || x < -1); c: y = x > 0": {
+    "a": {
+      "summary": {
+        "stage": "cpu-sample-curve",
+        "independent": "x"
+      },
+      "slots": []
+    },
+    "o": {
+      "summary": {
+        "stage": "cpu-sample-curve",
+        "independent": "x"
+      },
+      "slots": []
+    },
+    "c": {
+      "summary": {
+        "stage": "cpu-sample-curve",
+        "independent": "x"
+      },
+      "slots": []
+    }
+  },
+  "w: w := x + 1; c: y = w * w; s: w * y": {
+    "w": {
+      "summary": {
+        "stage": "none"
+      },
+      "slots": []
+    },
+    "c": {
+      "summary": {
+        "stage": "cpu-sample-curve",
+        "independent": "x"
+      },
+      "slots": []
+    },
+    "s": {
+      "summary": "scalar-field",
+      "slots": []
+    }
+  },
+  "c: sin(x); d: v | axes x,v | complex w": {
+    "c": {
+      "summary": {
+        "stage": "cpu-sample-curve",
+        "independent": "x"
+      },
+      "slots": []
+    },
+    "d": {
+      "summary": {
+        "stage": "none"
+      },
+      "slots": []
+    }
+  },
+  "a: a := b; b: b := a; m: m := 3; line: y = m * x": {
+    "a": {
+      "summary": {
+        "stage": "error"
+      },
+      "slots": []
+    },
+    "b": {
+      "summary": {
+        "stage": "error"
+      },
+      "slots": []
+    },
+    "m": {
+      "summary": {
+        "stage": "none"
+      },
+      "slots": []
+    },
+    "line": {
+      "summary": {
+        "stage": "cpu-sample-curve",
+        "independent": "x"
+      },
+      "slots": []
+    }
+  },
+  "a: a := 0.5; f: (z - a) / (z + a) | sliders a": {
+    "a": {
+      "summary": {
+        "stage": "none"
+      },
+      "slots": []
+    },
+    "f": {
+      "summary": {
+        "stage": "gpu-field",
+        "valueType": "complex",
+        "sliders": ["a"]
+      },
+      "slots": ["u_a"]
+    }
+  },
+  "a: a := 0.5; b: b := 2; f: z * z - a; c: y = a * sin(b * x) | sliders a,b": {
+    "a": {
+      "summary": {
+        "stage": "none"
+      },
+      "slots": []
+    },
+    "b": {
+      "summary": {
+        "stage": "none"
+      },
+      "slots": []
+    },
+    "f": {
+      "summary": {
+        "stage": "gpu-field",
+        "valueType": "complex",
+        "sliders": ["a"]
+      },
+      "slots": ["u_a"]
+    },
+    "c": {
+      "summary": {
+        "stage": "cpu-sample-curve",
+        "independent": "x"
+      },
+      "slots": []
+    }
+  },
+  "a: a := 1; k: k := 2 * a; f: z / k + a | sliders a": {
+    "a": {
+      "summary": {
+        "stage": "none"
+      },
+      "slots": []
+    },
+    "k": {
+      "summary": {
+        "stage": "none"
+      },
+      "slots": []
+    },
+    "f": {
+      "summary": {
+        "stage": "gpu-field",
+        "valueType": "complex",
+        "sliders": ["a"]
+      },
+      "slots": ["u_a"]
+    }
+  },
+  "a: a := 1; f: z + 2; c: y = x * a | sliders a": {
+    "a": {
+      "summary": {
+        "stage": "none"
+      },
+      "slots": []
+    },
+    "f": {
+      "summary": {
+        "stage": "gpu-field",
+        "valueType": "complex",
+        "sliders": []
+      },
+      "slots": []
+    },
+    "c": {
+      "summary": {
+        "stage": "cpu-sample-curve",
+        "independent": "x"
+      },
+      "slots": []
+    }
+  },
+  "fn: fn := 1; f: z * fn | sliders fn": {
+    "fn": {
+      "summary": {
+        "stage": "none"
+      },
+      "slots": []
+    },
+    "f": {
+      "summary": {
+        "stage": "gpu-field",
+        "valueType": "complex",
+        "sliders": ["fn"]
+      },
+      "slots": ["u_fn"]
+    }
+  }
+}

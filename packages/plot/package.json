@@ -1,0 +1,72 @@
+{
+  "name": "@versiera/plot",
+  "version": "1.0.0",
+  "main": "./dist/main.js",
+  "types": "./dist/main.d.ts",
+  "module": "./dist/main.js",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/main.d.ts",
+      "import": "./dist/main.js",
+      "default": "./dist/main.js"
+    },
+    "./render": {
+      "types": "./dist/render/main.d.ts",
+      "import": "./dist/render/main.js",
+      "default": "./dist/render/main.js"
+    },
+    "./editor-support": {
+      "types": "./dist/editor-support.d.ts",
+      "import": "./dist/editor-support.js",
+      "default": "./dist/editor-support.js"
+    },
+    "./internals": {
+      "types": "./dist/internals.d.ts",
+      "import": "./dist/internals.js",
+      "default": "./dist/internals.js"
+    },
+    "./properties": {
+      "types": "./dist/properties.d.ts",
+      "import": "./dist/properties.js",
+      "default": "./dist/properties.js"
+    },
+    "./properties.json": "./dist/properties.json",
+    "./font/*": "./dist/font/*",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "tsc && node ../../scripts/strip-comments.mjs . && node scripts/copy-font.mjs && node scripts/write-properties.mjs && node ../../scripts/third-party-notices.mjs .",
+    "clean": "rimraf dist",
+    "prepublishOnly": "npm run build",
+    "lint": "eslint . --ext .ts --cache --cache-strategy content --cache-location node_modules/.cache/eslint/",
+    "test:lint": "eslint . --ext .ts --cache --cache-strategy content --cache-location node_modules/.cache/eslint/",
+    "lint:fix": "eslint . --ext .ts --fix && prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",
+    "test:types": "tsc --noEmit --incremental --tsBuildInfoFile node_modules/.cache/tsc/noemit.tsbuildinfo",
+    "test:unit": "node ../../scripts/test-unit.mjs",
+    "test": "npm run test:lint && npm run test:types && npm run test:unit",
+    "test:device-loss": "tsx test/device-loss/run.ts",
+    "test:sheets": "tsx test/sheets/run.ts"
+  },
+  "files": [
+    "dist"
+  ],
+  "keywords": [],
+  "author": "Ricky Reusser",
+  "license": "MIT",
+  "description": "",
+  "dependencies": {
+    "@versiera/core": "*",
+    "@webgpu/types": "^0.1.69",
+    "webgpu-instanced-lines": "1.1.0"
+  },
+  "devDependencies": {
+    "@versiera/mathlib-extended": "*",
+    "@versiera/tex": "*",
+    "@types/pngjs": "^6.0.5",
+    "esbuild": "^0.25.3",
+    "pixelmatch": "^8.0.0",
+    "playwright": "^1.66.0",
+    "pngjs": "^7.0.0"
+  }
+}

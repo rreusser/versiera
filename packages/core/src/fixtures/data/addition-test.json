@@ -1,0 +1,138 @@
+{
+  "skip": false,
+  "input": "5+4-3+2-1+0",
+  "tokens": [
+    {
+      "type": "Numeric",
+      "value": "5",
+      "range": [0, 1]
+    },
+    {
+      "type": "Punctuator",
+      "value": "+",
+      "range": [1, 2]
+    },
+    {
+      "type": "Numeric",
+      "value": "4",
+      "range": [2, 3]
+    },
+    {
+      "type": "Punctuator",
+      "value": "-",
+      "range": [3, 4]
+    },
+    {
+      "type": "Numeric",
+      "value": "3",
+      "range": [4, 5]
+    },
+    {
+      "type": "Punctuator",
+      "value": "+",
+      "range": [5, 6]
+    },
+    {
+      "type": "Numeric",
+      "value": "2",
+      "range": [6, 7]
+    },
+    {
+      "type": "Punctuator",
+      "value": "-",
+      "range": [7, 8]
+    },
+    {
+      "type": "Numeric",
+      "value": "1",
+      "range": [8, 9]
+    },
+    {
+      "type": "Punctuator",
+      "value": "+",
+      "range": [9, 10]
+    },
+    {
+      "type": "Numeric",
+      "value": "0",
+      "range": [10, 11]
+    }
+  ],
+  "ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "Sum",
+      "terms": [
+        {
+          "type": "Value",
+          "value": {
+            "value": 5
+          }
+        },
+        {
+          "type": "Value",
+          "value": {
+            "value": 4
+          }
+        },
+        {
+          "type": "Product",
+          "factors": [
+            {
+              "type": "Value",
+              "value": {
+                "value": -1
+              }
+            },
+            {
+              "type": "Value",
+              "value": {
+                "value": 3
+              }
+            }
+          ]
+        },
+        {
+          "type": "Value",
+          "value": {
+            "value": 2
+          }
+        },
+        {
+          "type": "Product",
+          "factors": [
+            {
+              "type": "Value",
+              "value": {
+                "value": -1
+              }
+            },
+            {
+              "type": "Value",
+              "value": {
+                "value": 1
+              }
+            }
+          ]
+        },
+        {
+          "type": "Value",
+          "value": {
+            "value": 0
+          }
+        }
+      ]
+    }
+  },
+  "output": "5 + 4 - 3 + 2 - 1 + 0",
+  "simplified_ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "Value",
+      "value": {
+        "value": 7
+      }
+    }
+  },
+  "simplified_output": "7"
+}

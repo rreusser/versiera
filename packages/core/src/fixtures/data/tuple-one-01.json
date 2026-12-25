@@ -1,0 +1,56 @@
+{
+  "skip": false,
+  "input": "(1,)",
+  "tokens": [
+    {
+      "type": "Punctuator",
+      "value": "(",
+      "range": [0, 1]
+    },
+    {
+      "type": "Numeric",
+      "value": "1",
+      "range": [1, 2]
+    },
+    {
+      "type": "Punctuator",
+      "value": ",",
+      "range": [2, 3]
+    },
+    {
+      "type": "Punctuator",
+      "value": ")",
+      "range": [3, 4]
+    }
+  ],
+  "ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "Tuple",
+      "elements": [
+        {
+          "type": "Value",
+          "value": {
+            "value": 1
+          }
+        }
+      ]
+    }
+  },
+  "output": "(1,)",
+  "simplified_ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "Tuple",
+      "elements": [
+        {
+          "type": "Value",
+          "value": {
+            "value": 1
+          }
+        }
+      ]
+    }
+  },
+  "simplified_output": "(1,)"
+}

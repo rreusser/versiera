@@ -1,0 +1,221 @@
+{
+  "skip": false,
+  "input": "[ a + n : ((a, b), n) in L ]",
+  "tokens": [
+    {
+      "type": "Punctuator",
+      "value": "[",
+      "range": [0, 1]
+    },
+    {
+      "type": "Identifier",
+      "value": "a",
+      "range": [2, 3]
+    },
+    {
+      "type": "Punctuator",
+      "value": "+",
+      "range": [4, 5]
+    },
+    {
+      "type": "Identifier",
+      "value": "n",
+      "range": [6, 7]
+    },
+    {
+      "type": "Punctuator",
+      "value": ":",
+      "range": [8, 9]
+    },
+    {
+      "type": "Punctuator",
+      "value": "(",
+      "range": [10, 11]
+    },
+    {
+      "type": "Punctuator",
+      "value": "(",
+      "range": [11, 12]
+    },
+    {
+      "type": "Identifier",
+      "value": "a",
+      "range": [12, 13]
+    },
+    {
+      "type": "Punctuator",
+      "value": ",",
+      "range": [13, 14]
+    },
+    {
+      "type": "Identifier",
+      "value": "b",
+      "range": [15, 16]
+    },
+    {
+      "type": "Punctuator",
+      "value": ")",
+      "range": [16, 17]
+    },
+    {
+      "type": "Punctuator",
+      "value": ",",
+      "range": [17, 18]
+    },
+    {
+      "type": "Identifier",
+      "value": "n",
+      "range": [19, 20]
+    },
+    {
+      "type": "Punctuator",
+      "value": ")",
+      "range": [20, 21]
+    },
+    {
+      "type": "Keyword",
+      "value": "in",
+      "range": [22, 24]
+    },
+    {
+      "type": "Identifier",
+      "value": "L",
+      "range": [25, 26]
+    },
+    {
+      "type": "Punctuator",
+      "value": "]",
+      "range": [27, 28]
+    }
+  ],
+  "ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "SetBuilder",
+      "element": {
+        "type": "Sum",
+        "terms": [
+          {
+            "type": "Identifier",
+            "name": "a"
+          },
+          {
+            "type": "Identifier",
+            "name": "n"
+          }
+        ]
+      },
+      "bindings": [
+        {
+          "type": "Binding",
+          "variable": {
+            "type": "Identifier",
+            "name": "((a, b), n)"
+          },
+          "domain": {
+            "type": "Identifier",
+            "name": "L"
+          }
+        }
+      ],
+      "ordered": true,
+      "clauses": [
+        {
+          "type": "Destructure",
+          "pattern": {
+            "type": "Tuple",
+            "elements": [
+              {
+                "type": "Tuple",
+                "elements": [
+                  {
+                    "type": "Identifier",
+                    "name": "a"
+                  },
+                  {
+                    "type": "Identifier",
+                    "name": "b"
+                  }
+                ]
+              },
+              {
+                "type": "Identifier",
+                "name": "n"
+              }
+            ]
+          },
+          "right": {
+            "type": "Identifier",
+            "name": "((a, b), n)"
+          }
+        }
+      ]
+    }
+  },
+  "output": "[ a + n : ((a, b), n) in L ]",
+  "simplified_ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "SetBuilder",
+      "element": {
+        "type": "Sum",
+        "terms": [
+          {
+            "type": "Identifier",
+            "name": "a"
+          },
+          {
+            "type": "Identifier",
+            "name": "n"
+          }
+        ]
+      },
+      "bindings": [
+        {
+          "type": "Binding",
+          "variable": {
+            "type": "Identifier",
+            "name": "((a, b), n)"
+          },
+          "domain": {
+            "type": "Identifier",
+            "name": "L"
+          }
+        }
+      ],
+      "ordered": true,
+      "clauses": [
+        {
+          "type": "Destructure",
+          "pattern": {
+            "type": "Tuple",
+            "elements": [
+              {
+                "type": "Tuple",
+                "elements": [
+                  {
+                    "type": "Identifier",
+                    "name": "a"
+                  },
+                  {
+                    "type": "Identifier",
+                    "name": "b"
+                  }
+                ]
+              },
+              {
+                "type": "Identifier",
+                "name": "n"
+              }
+            ]
+          },
+          "right": {
+            "type": "Identifier",
+            "name": "((a, b), n)"
+          }
+        }
+      ]
+    }
+  },
+  "simplified_output": "[ a + n : ((a, b), n) in L ]"
+}

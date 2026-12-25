@@ -1,0 +1,808 @@
+{
+ "aspect-locked-circle": {
+  "aspect-locked-circle `y = sqrt(4 - x * x)` 640×480 [-5,5]² fit": {
+   "points": 642,
+   "breaks": 0,
+   "poles": 0,
+   "fingerprint": "08b783e8"
+  },
+  "aspect-locked-circle `y = sqrt(4 - x * x)` 640×480 [-5,5]²": {
+   "points": 642,
+   "breaks": 0,
+   "poles": 0,
+   "fingerprint": "08b783e8"
+  },
+  "aspect-locked-circle `y = sqrt(4 - x * x)` 800×600 zoomed fit": {
+   "points": 2801,
+   "breaks": 0,
+   "poles": 0,
+   "fingerprint": "0950bd11"
+  },
+  "aspect-locked-circle `y = sqrt(4 - x * x)` 800×600 zoomed": {
+   "points": 2801,
+   "breaks": 0,
+   "poles": 0,
+   "fingerprint": "0950bd11"
+  },
+  "aspect-locked-circle `y = -sqrt(4 - x * x)` 640×480 [-5,5]² fit": {
+   "points": 642,
+   "breaks": 0,
+   "poles": 0,
+   "fingerprint": "b4ceb3e8"
+  },
+  "aspect-locked-circle `y = -sqrt(4 - x * x)` 640×480 [-5,5]²": {
+   "points": 642,
+   "breaks": 0,
+   "poles": 0,
+   "fingerprint": "b4ceb3e8"
+  },
+  "aspect-locked-circle `y = -sqrt(4 - x * x)` 800×600 zoomed fit": {
+   "points": 2801,
+   "breaks": 0,
+   "poles": 0,
+   "fingerprint": "90574491"
+  },
+  "aspect-locked-circle `y = -sqrt(4 - x * x)` 800×600 zoomed": {
+   "points": 2801,
+   "breaks": 0,
+   "poles": 0,
+   "fingerprint": "90574491"
+  }
+ },
+ "complex-field-negative-slider": {},
+ "complex-field-slider": {},
+ "complex-power-slider": {},
+ "complex-sine": {},
+ "custom-layer": {
+  "custom-layer `y = sin(x)` 640×480 [-5,5]² fit": {
+   "points": 4800,
+   "breaks": 0,
+   "poles": 0,
+   "fingerprint": "2f0e8150"
+  },
+  "custom-layer `y = sin(x)` 640×480 [-5,5]²": {
+   "points": 4800,
+   "breaks": 0,
+   "poles": 0,
+   "fingerprint": "2f0e8150"
+  },
+  "custom-layer `y = sin(x)` 800×600 zoomed fit": {
+   "points": 4800,
+   "breaks": 0,
+   "poles": 0,
+   "fingerprint": "4ec6f8a8"
+  },
+  "custom-layer `y = sin(x)` 800×600 zoomed": {
+   "points": 4800,
+   "breaks": 0,
+   "poles": 0,
+   "fingerprint": "4ec6f8a8"
+  },
+  "custom-layer `y = cos(x)` 640×480 [-5,5]² fit": {
+   "points": 4800,
+   "breaks": 0,
+   "poles": 0,
+   "fingerprint": "0db12861"
+  },
+  "custom-layer `y = cos(x)` 640×480 [-5,5]²": {
+   "points": 4800,
+   "breaks": 0,
+   "poles": 0,
+   "fingerprint": "0db12861"
+  },
+  "custom-layer `y = cos(x)` 800×600 zoomed fit": {
+   "points": 4800,
+   "breaks": 0,
+   "poles": 0,
+   "fingerprint": "fa9fa277"
+  },
+  "custom-layer `y = cos(x)` 800×600 zoomed": {
+   "points": 4800,
+   "breaks": 0,
+   "poles": 0,
+   "fingerprint": "fa9fa277"
+  }
+ },
+ "definition-cycle": {
+  "definition-cycle `y = m * x` 640×480 [-5,5]² fit": {
+   "points": 4800,
+   "breaks": 0,
+   "poles": 0,
+   "fingerprint": "b59eadc2"
+  },
+  "definition-cycle `y = m * x` 640×480 [-5,5]²": {
+   "points": 4800,
+   "breaks": 0,
+   "poles": 0,
+   "fingerprint": "b59eadc2"
+  },
+  "definition-cycle `y = m * x` 800×600 zoomed fit": {
+   "points": 4800,
+   "breaks": 0,
+   "poles": 0,
+   "fingerprint": "f8bfa4fc"
+  },
+  "definition-cycle `y = m * x` 800×600 zoomed": {
+   "points": 4800,
+   "breaks": 0,
+   "poles": 0,
+   "fingerprint": "f8bfa4fc"
+  }
+ },
+ "definitions-across-cells": {
+  "definitions-across-cells `y = a * sin(k * x)` 640×480 [-5,5]² fit": {
+   "points": 4800,
+   "breaks": 0,
+   "poles": 0,
+   "fingerprint": "386ce962"
+  },
+  "definitions-across-cells `y = a * sin(k * x)` 640×480 [-5,5]²": {
+   "points": 4800,
+   "breaks": 0,
+   "poles": 0,
+   "fingerprint": "386ce962"
+  },
+  "definitions-across-cells `y = a * sin(k * x)` 800×600 zoomed fit": {
+   "points": 4800,
+   "breaks": 0,
+   "poles": 0,
+   "fingerprint": "7cb1f174"
+  },
+  "definitions-across-cells `y = a * sin(k * x)` 800×600 zoomed": {
+   "points": 4800,
+   "breaks": 0,
+   "poles": 0,
+   "fingerprint": "7cb1f174"
+  }
+ },
+ "essential-singularity": {},
+ "function-definition": {
+  "function-definition `y = f(x + 1.5) + f(x - 1.5)` 640×480 [-5,5]² fit": {
+   "points": 4800,
+   "breaks": 0,
+   "poles": 0,
+   "fingerprint": "03959c89"
+  },
+  "function-definition `y = f(x + 1.5) + f(x - 1.5)` 640×480 [-5,5]²": {
+   "points": 4800,
+   "breaks": 0,
+   "poles": 0,
+   "fingerprint": "03959c89"
+  },
+  "function-definition `y = f(x + 1.5) + f(x - 1.5)` 800×600 zoomed fit": {
+   "points": 4800,
+   "breaks": 0,
+   "poles": 0,
+   "fingerprint": "f005c30a"
+  },
+  "function-definition `y = f(x + 1.5) + f(x - 1.5)` 800×600 zoomed": {
+   "points": 4800,
+   "breaks": 0,
+   "poles": 0,
+   "fingerprint": "f005c30a"
+  }
+ },
+ "integer-power-slider": {},
+ "library-shadow": {
+  "library-shadow `y = e * x` 640×480 [-5,5]² fit": {
+   "points": 4800,
+   "breaks": 0,
+   "poles": 0,
+   "fingerprint": "f9ad7051"
+  },
+  "library-shadow `y = e * x` 640×480 [-5,5]²": {
+   "points": 4800,
+   "breaks": 0,
+   "poles": 0,
+   "fingerprint": "f9ad7051"
+  },
+  "library-shadow `y = e * x` 800×600 zoomed fit": {
+   "points": 4800,
+   "breaks": 0,
+   "poles": 0,
+   "fingerprint": "ab114757"
+  },
+  "library-shadow `y = e * x` 800×600 zoomed": {
+   "points": 4800,
+   "breaks": 0,
+   "poles": 0,
+   "fingerprint": "ab114757"
+  }
+ },
+ "notes": {
+  "notes `y = exp(-(x / width)^2)` 640×480 [-5,5]² fit": {
+   "points": 4800,
+   "breaks": 0,
+   "poles": 0,
+   "fingerprint": "5d432dfd"
+  },
+  "notes `y = exp(-(x / width)^2)` 640×480 [-5,5]²": {
+   "points": 4800,
+   "breaks": 0,
+   "poles": 0,
+   "fingerprint": "5d432dfd"
+  },
+  "notes `y = exp(-(x / width)^2)` 800×600 zoomed fit": {
+   "points": 4800,
+   "breaks": 0,
+   "poles": 0,
+   "fingerprint": "5eea0b97"
+  },
+  "notes `y = exp(-(x / width)^2)` 800×600 zoomed": {
+   "points": 4800,
+   "breaks": 0,
+   "poles": 0,
+   "fingerprint": "5eea0b97"
+  },
+  "notes `y = exp(-(x / width)^2) * sin(6 * x)` 640×480 [-5,5]² fit": {
+   "points": 4800,
+   "breaks": 0,
+   "poles": 0,
+   "fingerprint": "663cb707"
+  },
+  "notes `y = exp(-(x / width)^2) * sin(6 * x)` 640×480 [-5,5]²": {
+   "points": 4800,
+   "breaks": 0,
+   "poles": 0,
+   "fingerprint": "663cb707"
+  },
+  "notes `y = exp(-(x / width)^2) * sin(6 * x)` 800×600 zoomed fit": {
+   "points": 4800,
+   "breaks": 0,
+   "poles": 0,
+   "fingerprint": "4bd6e1d7"
+  },
+  "notes `y = exp(-(x / width)^2) * sin(6 * x)` 800×600 zoomed": {
+   "points": 4800,
+   "breaks": 0,
+   "poles": 0,
+   "fingerprint": "4bd6e1d7"
+  }
+ },
+ "pan-and-zoom": {
+  "pan-and-zoom `y = sin(1 / x)` 640×480 [-5,5]² fit": {
+   "points": 4850,
+   "breaks": 1,
+   "poles": 0,
+   "fingerprint": "860ec15b"
+  },
+  "pan-and-zoom `y = sin(1 / x)` 640×480 [-5,5]²": {
+   "points": 4850,
+   "breaks": 1,
+   "poles": 0,
+   "fingerprint": "860ec15b"
+  },
+  "pan-and-zoom `y = sin(1 / x)` 800×600 zoomed fit": {
+   "points": 4988,
+   "breaks": 0,
+   "poles": 0,
+   "fingerprint": "a19abc9a"
+  },
+  "pan-and-zoom `y = sin(1 / x)` 800×600 zoomed": {
+   "points": 4973,
+   "breaks": 0,
+   "poles": 0,
+   "fingerprint": "66644d11"
+  }
+ },
+ "plot-style": {
+  "plot-style `y = sin(x)` 640×480 [-5,5]² fit": {
+   "points": 4800,
+   "breaks": 0,
+   "poles": 0,
+   "fingerprint": "2f0e8150"
+  },
+  "plot-style `y = sin(x)` 640×480 [-5,5]²": {
+   "points": 4800,
+   "breaks": 0,
+   "poles": 0,
+   "fingerprint": "2f0e8150"
+  },
+  "plot-style `y = sin(x)` 800×600 zoomed fit": {
+   "points": 4800,
+   "breaks": 0,
+   "poles": 0,
+   "fingerprint": "4ec6f8a8"
+  },
+  "plot-style `y = sin(x)` 800×600 zoomed": {
+   "points": 4800,
+   "breaks": 0,
+   "poles": 0,
+   "fingerprint": "4ec6f8a8"
+  },
+  "plot-style `y = exp(-x / 4)` 640×480 [-5,5]² fit": {
+   "points": 4800,
+   "breaks": 0,
+   "poles": 0,
+   "fingerprint": "beccb838"
+  },
+  "plot-style `y = exp(-x / 4)` 640×480 [-5,5]²": {
+   "points": 4800,
+   "breaks": 0,
+   "poles": 0,
+   "fingerprint": "beccb838"
+  },
+  "plot-style `y = exp(-x / 4)` 800×600 zoomed fit": {
+   "points": 4800,
+   "breaks": 0,
+   "poles": 0,
+   "fingerprint": "27dd2f6c"
+  },
+  "plot-style `y = exp(-x / 4)` 800×600 zoomed": {
+   "points": 4800,
+   "breaks": 0,
+   "poles": 0,
+   "fingerprint": "27dd2f6c"
+  },
+  "plot-style `y = exp(-x / 4) * cos(2 * x)` 640×480 [-5,5]² fit": {
+   "points": 4800,
+   "breaks": 0,
+   "poles": 0,
+   "fingerprint": "a3e231e5"
+  },
+  "plot-style `y = exp(-x / 4) * cos(2 * x)` 640×480 [-5,5]²": {
+   "points": 4800,
+   "breaks": 0,
+   "poles": 0,
+   "fingerprint": "a3e231e5"
+  },
+  "plot-style `y = exp(-x / 4) * cos(2 * x)` 800×600 zoomed fit": {
+   "points": 4800,
+   "breaks": 0,
+   "poles": 0,
+   "fingerprint": "ff7e9a02"
+  },
+  "plot-style `y = exp(-x / 4) * cos(2 * x)` 800×600 zoomed": {
+   "points": 4800,
+   "breaks": 0,
+   "poles": 0,
+   "fingerprint": "ff7e9a02"
+  }
+ },
+ "poles": {
+  "poles `y = tan(x)` 640×480 [-5,5]² fit": {
+   "points": 4886,
+   "breaks": 10,
+   "poles": 10,
+   "fingerprint": "4ff6115f"
+  },
+  "poles `y = tan(x)` 640×480 [-5,5]²": {
+   "points": 4886,
+   "breaks": 10,
+   "poles": 10,
+   "fingerprint": "4ff6115f"
+  },
+  "poles `y = tan(x)` 800×600 zoomed fit": {
+   "points": 4807,
+   "breaks": 1,
+   "poles": 1,
+   "fingerprint": "45cc61d9"
+  },
+  "poles `y = tan(x)` 800×600 zoomed": {
+   "points": 4807,
+   "breaks": 1,
+   "poles": 1,
+   "fingerprint": "45cc61d9"
+  },
+  "poles `y = 1 / x` 640×480 [-5,5]² fit": {
+   "points": 4804,
+   "breaks": 1,
+   "poles": 1,
+   "fingerprint": "77376525"
+  },
+  "poles `y = 1 / x` 640×480 [-5,5]²": {
+   "points": 4804,
+   "breaks": 1,
+   "poles": 1,
+   "fingerprint": "77376525"
+  },
+  "poles `y = 1 / x` 800×600 zoomed fit": {
+   "points": 4807,
+   "breaks": 1,
+   "poles": 1,
+   "fingerprint": "79bf6391"
+  },
+  "poles `y = 1 / x` 800×600 zoomed": {
+   "points": 4807,
+   "breaks": 1,
+   "poles": 1,
+   "fingerprint": "79bf6391"
+  }
+ },
+ "several-curves": {
+  "several-curves `y = sin(x)` 640×480 [-5,5]² fit": {
+   "points": 4800,
+   "breaks": 0,
+   "poles": 0,
+   "fingerprint": "2f0e8150"
+  },
+  "several-curves `y = sin(x)` 640×480 [-5,5]²": {
+   "points": 4800,
+   "breaks": 0,
+   "poles": 0,
+   "fingerprint": "2f0e8150"
+  },
+  "several-curves `y = sin(x)` 800×600 zoomed fit": {
+   "points": 4800,
+   "breaks": 0,
+   "poles": 0,
+   "fingerprint": "4ec6f8a8"
+  },
+  "several-curves `y = sin(x)` 800×600 zoomed": {
+   "points": 4800,
+   "breaks": 0,
+   "poles": 0,
+   "fingerprint": "4ec6f8a8"
+  },
+  "several-curves `y = cos(x)` 640×480 [-5,5]² fit": {
+   "points": 4800,
+   "breaks": 0,
+   "poles": 0,
+   "fingerprint": "0db12861"
+  },
+  "several-curves `y = cos(x)` 640×480 [-5,5]²": {
+   "points": 4800,
+   "breaks": 0,
+   "poles": 0,
+   "fingerprint": "0db12861"
+  },
+  "several-curves `y = cos(x)` 800×600 zoomed fit": {
+   "points": 4800,
+   "breaks": 0,
+   "poles": 0,
+   "fingerprint": "fa9fa277"
+  },
+  "several-curves `y = cos(x)` 800×600 zoomed": {
+   "points": 4800,
+   "breaks": 0,
+   "poles": 0,
+   "fingerprint": "fa9fa277"
+  },
+  "several-curves `y = exp(-0.2 * x) * sin(3 * x)` 640×480 [-5,5]² fit": {
+   "points": 4800,
+   "breaks": 0,
+   "poles": 0,
+   "fingerprint": "7821a5fd"
+  },
+  "several-curves `y = exp(-0.2 * x) * sin(3 * x)` 640×480 [-5,5]²": {
+   "points": 4800,
+   "breaks": 0,
+   "poles": 0,
+   "fingerprint": "7821a5fd"
+  },
+  "several-curves `y = exp(-0.2 * x) * sin(3 * x)` 800×600 zoomed fit": {
+   "points": 4800,
+   "breaks": 0,
+   "poles": 0,
+   "fingerprint": "3b55d608"
+  },
+  "several-curves `y = exp(-0.2 * x) * sin(3 * x)` 800×600 zoomed": {
+   "points": 4800,
+   "breaks": 0,
+   "poles": 0,
+   "fingerprint": "3b55d608"
+  }
+ },
+ "sine-wave": {
+  "sine-wave `y = sin(x)` 640×480 [-5,5]² fit": {
+   "points": 4800,
+   "breaks": 0,
+   "poles": 0,
+   "fingerprint": "2f0e8150"
+  },
+  "sine-wave `y = sin(x)` 640×480 [-5,5]²": {
+   "points": 4800,
+   "breaks": 0,
+   "poles": 0,
+   "fingerprint": "2f0e8150"
+  },
+  "sine-wave `y = sin(x)` 800×600 zoomed fit": {
+   "points": 4800,
+   "breaks": 0,
+   "poles": 0,
+   "fingerprint": "4ec6f8a8"
+  },
+  "sine-wave `y = sin(x)` 800×600 zoomed": {
+   "points": 4800,
+   "breaks": 0,
+   "poles": 0,
+   "fingerprint": "4ec6f8a8"
+  }
+ },
+ "step-function": {
+  "step-function `y = floor(x)` 640×480 [-5,5]² fit": {
+   "points": 4859,
+   "breaks": 30,
+   "poles": 0,
+   "fingerprint": "88a7c920"
+  },
+  "step-function `y = floor(x)` 640×480 [-5,5]²": {
+   "points": 4859,
+   "breaks": 30,
+   "poles": 0,
+   "fingerprint": "88a7c920"
+  },
+  "step-function `y = floor(x)` 800×600 zoomed fit": {
+   "points": 4827,
+   "breaks": 6,
+   "poles": 0,
+   "fingerprint": "85271a9a"
+  },
+  "step-function `y = floor(x)` 800×600 zoomed": {
+   "points": 4827,
+   "breaks": 6,
+   "poles": 0,
+   "fingerprint": "85271a9a"
+  }
+ },
+ "unknown-function": {
+  "unknown-function `y = k * sin(x)` 640×480 [-5,5]² fit": {
+   "points": 4800,
+   "breaks": 0,
+   "poles": 0,
+   "fingerprint": "a764f010"
+  },
+  "unknown-function `y = k * sin(x)` 640×480 [-5,5]²": {
+   "points": 4800,
+   "breaks": 0,
+   "poles": 0,
+   "fingerprint": "a764f010"
+  },
+  "unknown-function `y = k * sin(x)` 800×600 zoomed fit": {
+   "points": 4800,
+   "breaks": 0,
+   "poles": 0,
+   "fingerprint": "b9326108"
+  },
+  "unknown-function `y = k * sin(x)` 800×600 zoomed": {
+   "points": 4800,
+   "breaks": 0,
+   "poles": 0,
+   "fingerprint": "b9326108"
+  }
+ },
+ "unresolved-name": {
+  "unresolved-name `y = 2 * sin(x)` 640×480 [-5,5]² fit": {
+   "points": 4800,
+   "breaks": 0,
+   "poles": 0,
+   "fingerprint": "a764f010"
+  },
+  "unresolved-name `y = 2 * sin(x)` 640×480 [-5,5]²": {
+   "points": 4800,
+   "breaks": 0,
+   "poles": 0,
+   "fingerprint": "a764f010"
+  },
+  "unresolved-name `y = 2 * sin(x)` 800×600 zoomed fit": {
+   "points": 4800,
+   "breaks": 0,
+   "poles": 0,
+   "fingerprint": "b9326108"
+  },
+  "unresolved-name `y = 2 * sin(x)` 800×600 zoomed": {
+   "points": 4800,
+   "breaks": 0,
+   "poles": 0,
+   "fingerprint": "b9326108"
+  }
+ },
+ "0071": {
+  "0071 `y = tan(x)` 640×480 [-5,5]² fit": {
+   "points": 4886,
+   "breaks": 10,
+   "poles": 10,
+   "fingerprint": "4ff6115f"
+  },
+  "0071 `y = tan(x)` 640×480 [-5,5]²": {
+   "points": 4886,
+   "breaks": 10,
+   "poles": 10,
+   "fingerprint": "4ff6115f"
+  },
+  "0071 `y = tan(x)` 800×600 zoomed fit": {
+   "points": 4807,
+   "breaks": 1,
+   "poles": 1,
+   "fingerprint": "45cc61d9"
+  },
+  "0071 `y = tan(x)` 800×600 zoomed": {
+   "points": 4807,
+   "breaks": 1,
+   "poles": 1,
+   "fingerprint": "45cc61d9"
+  },
+  "0071 `y = 1 / x` 640×480 [-5,5]² fit": {
+   "points": 4804,
+   "breaks": 1,
+   "poles": 1,
+   "fingerprint": "77376525"
+  },
+  "0071 `y = 1 / x` 640×480 [-5,5]²": {
+   "points": 4804,
+   "breaks": 1,
+   "poles": 1,
+   "fingerprint": "77376525"
+  },
+  "0071 `y = 1 / x` 800×600 zoomed fit": {
+   "points": 4807,
+   "breaks": 1,
+   "poles": 1,
+   "fingerprint": "79bf6391"
+  },
+  "0071 `y = 1 / x` 800×600 zoomed": {
+   "points": 4807,
+   "breaks": 1,
+   "poles": 1,
+   "fingerprint": "79bf6391"
+  },
+  "0071 `y = floor(x)` 640×480 [-5,5]² fit": {
+   "points": 4859,
+   "breaks": 30,
+   "poles": 0,
+   "fingerprint": "88a7c920"
+  },
+  "0071 `y = floor(x)` 640×480 [-5,5]²": {
+   "points": 4859,
+   "breaks": 30,
+   "poles": 0,
+   "fingerprint": "88a7c920"
+  },
+  "0071 `y = floor(x)` 800×600 zoomed fit": {
+   "points": 4827,
+   "breaks": 6,
+   "poles": 0,
+   "fingerprint": "85271a9a"
+  },
+  "0071 `y = floor(x)` 800×600 zoomed": {
+   "points": 4827,
+   "breaks": 6,
+   "poles": 0,
+   "fingerprint": "85271a9a"
+  },
+  "0071 `y = atan(1000 * x)` 640×480 [-5,5]² fit": {
+   "points": 4800,
+   "breaks": 0,
+   "poles": 0,
+   "fingerprint": "f545148f"
+  },
+  "0071 `y = atan(1000 * x)` 640×480 [-5,5]²": {
+   "points": 4800,
+   "breaks": 0,
+   "poles": 0,
+   "fingerprint": "f545148f"
+  },
+  "0071 `y = atan(1000 * x)` 800×600 zoomed fit": {
+   "points": 4800,
+   "breaks": 0,
+   "poles": 0,
+   "fingerprint": "d95b90ee"
+  },
+  "0071 `y = atan(1000 * x)` 800×600 zoomed": {
+   "points": 4800,
+   "breaks": 0,
+   "poles": 0,
+   "fingerprint": "d95b90ee"
+  },
+  "0071 `y = sin(1 / x)` 640×480 [-5,5]² fit": {
+   "points": 4850,
+   "breaks": 1,
+   "poles": 0,
+   "fingerprint": "860ec15b"
+  },
+  "0071 `y = sin(1 / x)` 640×480 [-5,5]²": {
+   "points": 4850,
+   "breaks": 1,
+   "poles": 0,
+   "fingerprint": "860ec15b"
+  },
+  "0071 `y = sin(1 / x)` 800×600 zoomed fit": {
+   "points": 4988,
+   "breaks": 0,
+   "poles": 0,
+   "fingerprint": "a19abc9a"
+  },
+  "0071 `y = sin(1 / x)` 800×600 zoomed": {
+   "points": 4973,
+   "breaks": 0,
+   "poles": 0,
+   "fingerprint": "66644d11"
+  },
+  "0071 `y = sqrt(4 - x * x)` 640×480 [-5,5]² fit": {
+   "points": 642,
+   "breaks": 0,
+   "poles": 0,
+   "fingerprint": "08b783e8"
+  },
+  "0071 `y = sqrt(4 - x * x)` 640×480 [-5,5]²": {
+   "points": 642,
+   "breaks": 0,
+   "poles": 0,
+   "fingerprint": "08b783e8"
+  },
+  "0071 `y = sqrt(4 - x * x)` 800×600 zoomed fit": {
+   "points": 2801,
+   "breaks": 0,
+   "poles": 0,
+   "fingerprint": "0950bd11"
+  },
+  "0071 `y = sqrt(4 - x * x)` 800×600 zoomed": {
+   "points": 2801,
+   "breaks": 0,
+   "poles": 0,
+   "fingerprint": "0950bd11"
+  },
+  "0071 `y = sqrt(x * x - 4)` 640×480 [-5,5]² fit": {
+   "points": 4162,
+   "breaks": 1,
+   "poles": 0,
+   "fingerprint": "40e4cb64"
+  },
+  "0071 `y = sqrt(x * x - 4)` 640×480 [-5,5]²": {
+   "points": 4162,
+   "breaks": 1,
+   "poles": 0,
+   "fingerprint": "40e4cb64"
+  },
+  "0071 `y = sqrt(x * x - 4)` 800×600 zoomed fit": {
+   "points": 2001,
+   "breaks": 0,
+   "poles": 0,
+   "fingerprint": "fabf47f5"
+  },
+  "0071 `y = sqrt(x * x - 4)` 800×600 zoomed": {
+   "points": 2001,
+   "breaks": 0,
+   "poles": 0,
+   "fingerprint": "fabf47f5"
+  },
+  "0071 `y = log(x)` 640×480 [-5,5]² fit": {
+   "points": 2401,
+   "breaks": 0,
+   "poles": 0,
+   "fingerprint": "7b722aaf"
+  },
+  "0071 `y = log(x)` 640×480 [-5,5]²": {
+   "points": 2401,
+   "breaks": 0,
+   "poles": 0,
+   "fingerprint": "7b722aaf"
+  },
+  "0071 `y = log(x)` 800×600 zoomed fit": {
+   "points": 3601,
+   "breaks": 0,
+   "poles": 0,
+   "fingerprint": "7f00fe2c"
+  },
+  "0071 `y = log(x)` 800×600 zoomed": {
+   "points": 3601,
+   "breaks": 0,
+   "poles": 0,
+   "fingerprint": "7f00fe2c"
+  },
+  "0071 `y = x - floor(x)` 640×480 [-5,5]² fit": {
+   "points": 4859,
+   "breaks": 30,
+   "poles": 0,
+   "fingerprint": "e05de6a8"
+  },
+  "0071 `y = x - floor(x)` 640×480 [-5,5]²": {
+   "points": 4859,
+   "breaks": 30,
+   "poles": 0,
+   "fingerprint": "e05de6a8"
+  },
+  "0071 `y = x - floor(x)` 800×600 zoomed fit": {
+   "points": 4827,
+   "breaks": 6,
+   "poles": 0,
+   "fingerprint": "8328948e"
+  },
+  "0071 `y = x - floor(x)` 800×600 zoomed": {
+   "points": 4827,
+   "breaks": 6,
+   "poles": 0,
+   "fingerprint": "8328948e"
+  }
+ }
+}

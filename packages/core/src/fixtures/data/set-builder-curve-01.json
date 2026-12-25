@@ -1,0 +1,261 @@
+{
+  "skip": false,
+  "input": "{ (cos(t), sin(t)) : 0 <= t <= 2*pi }",
+  "tokens": [
+    {
+      "type": "Punctuator",
+      "value": "{",
+      "range": [0, 1]
+    },
+    {
+      "type": "Punctuator",
+      "value": "(",
+      "range": [2, 3]
+    },
+    {
+      "type": "Identifier",
+      "value": "cos",
+      "range": [3, 6]
+    },
+    {
+      "type": "Punctuator",
+      "value": "(",
+      "range": [6, 7]
+    },
+    {
+      "type": "Identifier",
+      "value": "t",
+      "range": [7, 8]
+    },
+    {
+      "type": "Punctuator",
+      "value": ")",
+      "range": [8, 9]
+    },
+    {
+      "type": "Punctuator",
+      "value": ",",
+      "range": [9, 10]
+    },
+    {
+      "type": "Identifier",
+      "value": "sin",
+      "range": [11, 14]
+    },
+    {
+      "type": "Punctuator",
+      "value": "(",
+      "range": [14, 15]
+    },
+    {
+      "type": "Identifier",
+      "value": "t",
+      "range": [15, 16]
+    },
+    {
+      "type": "Punctuator",
+      "value": ")",
+      "range": [16, 17]
+    },
+    {
+      "type": "Punctuator",
+      "value": ")",
+      "range": [17, 18]
+    },
+    {
+      "type": "Punctuator",
+      "value": ":",
+      "range": [19, 20]
+    },
+    {
+      "type": "Numeric",
+      "value": "0",
+      "range": [21, 22]
+    },
+    {
+      "type": "Punctuator",
+      "value": "<=",
+      "range": [23, 25]
+    },
+    {
+      "type": "Identifier",
+      "value": "t",
+      "range": [26, 27]
+    },
+    {
+      "type": "Punctuator",
+      "value": "<=",
+      "range": [28, 30]
+    },
+    {
+      "type": "Numeric",
+      "value": "2",
+      "range": [31, 32]
+    },
+    {
+      "type": "Punctuator",
+      "value": "*",
+      "range": [32, 33]
+    },
+    {
+      "type": "Identifier",
+      "value": "pi",
+      "range": [33, 35]
+    },
+    {
+      "type": "Punctuator",
+      "value": "}",
+      "range": [36, 37]
+    }
+  ],
+  "ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "SetBuilder",
+      "element": {
+        "type": "Tuple",
+        "elements": [
+          {
+            "type": "CallExpression",
+            "callee": {
+              "type": "Identifier",
+              "name": "cos"
+            },
+            "args": [
+              {
+                "type": "Identifier",
+                "name": "t"
+              }
+            ]
+          },
+          {
+            "type": "CallExpression",
+            "callee": {
+              "type": "Identifier",
+              "name": "sin"
+            },
+            "args": [
+              {
+                "type": "Identifier",
+                "name": "t"
+              }
+            ]
+          }
+        ]
+      },
+      "bindings": [
+        {
+          "type": "Binding",
+          "variable": {
+            "type": "Identifier",
+            "name": "t"
+          },
+          "domain": {
+            "type": "Range",
+            "start": {
+              "type": "Value",
+              "value": {
+                "value": 0
+              }
+            },
+            "end": {
+              "type": "Product",
+              "factors": [
+                {
+                  "type": "Value",
+                  "value": {
+                    "value": 2
+                  }
+                },
+                {
+                  "type": "Identifier",
+                  "name": "pi"
+                }
+              ]
+            }
+          },
+          "interval": {
+            "openStart": false,
+            "openEnd": false
+          }
+        }
+      ]
+    }
+  },
+  "output": "{ (cos(t), sin(t)) : 0 <= t <= 2 * pi }",
+  "simplified_ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "SetBuilder",
+      "element": {
+        "type": "Tuple",
+        "elements": [
+          {
+            "type": "CallExpression",
+            "callee": {
+              "type": "Identifier",
+              "name": "cos"
+            },
+            "args": [
+              {
+                "type": "Identifier",
+                "name": "t"
+              }
+            ]
+          },
+          {
+            "type": "CallExpression",
+            "callee": {
+              "type": "Identifier",
+              "name": "sin"
+            },
+            "args": [
+              {
+                "type": "Identifier",
+                "name": "t"
+              }
+            ]
+          }
+        ]
+      },
+      "bindings": [
+        {
+          "type": "Binding",
+          "variable": {
+            "type": "Identifier",
+            "name": "t"
+          },
+          "domain": {
+            "type": "Range",
+            "start": {
+              "type": "Value",
+              "value": {
+                "value": 0
+              }
+            },
+            "end": {
+              "type": "Product",
+              "factors": [
+                {
+                  "type": "Value",
+                  "value": {
+                    "value": 2
+                  }
+                },
+                {
+                  "type": "Identifier",
+                  "name": "pi"
+                }
+              ]
+            }
+          },
+          "interval": {
+            "openStart": false,
+            "openEnd": false
+          }
+        }
+      ]
+    }
+  },
+  "simplified_output": "{ (cos(t), sin(t)) : 0 <= t <= 2 * pi }"
+}

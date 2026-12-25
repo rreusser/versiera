@@ -1,0 +1,44 @@
+{
+  "name": "@versiera/editor",
+  "version": "1.0.0",
+  "description": "The editor UI for a Versiera plot: its cells, style panel, JSON view and time bar. It imports nothing else of Versiera's; a page passes it the plot.",
+  "main": "./dist/main.js",
+  "types": "./dist/main.d.ts",
+  "module": "./dist/main.js",
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/main.d.ts",
+      "import": "./dist/main.js",
+      "default": "./dist/main.js"
+    },
+    "./style.css": "./dist/style.css",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "tsc && node ../../scripts/strip-comments.mjs . && node -e \"fs.copyFileSync('src/style.css', 'dist/style.css')\" && node ../../scripts/third-party-notices.mjs .",
+    "clean": "rimraf dist",
+    "prepublishOnly": "npm run build",
+    "lint": "eslint . --ext .ts --cache --cache-strategy content --cache-location node_modules/.cache/eslint/",
+    "test:lint": "eslint . --ext .ts --cache --cache-strategy content --cache-location node_modules/.cache/eslint/",
+    "lint:fix": "eslint . --ext .ts --fix && prettier --write \"src/**/*.{ts,css}\" \"test/**/*.ts\"",
+    "test:types": "tsc --noEmit --incremental --tsBuildInfoFile node_modules/.cache/tsc/noemit.tsbuildinfo && tsc --noEmit -p test/tsconfig.json --incremental --tsBuildInfoFile node_modules/.cache/tsc/test.tsbuildinfo",
+    "test:embed": "tsx test/embed/run.ts",
+    "test:unit": "node ../../scripts/test-unit.mjs",
+    "test": "npm run test:lint && npm run test:types && npm run test:unit"
+  },
+  "files": [
+    "dist"
+  ],
+  "keywords": [],
+  "author": "Ricky Reusser",
+  "license": "MIT",
+  "devDependencies": {
+    "@versiera/core": "*",
+    "@versiera/plot": "*",
+    "happy-dom": "^21.0.4"
+  }
+}

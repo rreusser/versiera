@@ -1,0 +1,1893 @@
+[
+ {
+  "name": "tan",
+  "definition": {
+   "cells": [
+    {
+     "value": "y = tan(x)",
+     "display": {
+      "line-color": "#ff0000"
+     }
+    }
+   ]
+  },
+  "ref": {
+   "kind": "explicit",
+   "f": "x => Math.tan(x)"
+  },
+  "views": [
+   {
+    "name": "w",
+    "x-range": [
+     -10,
+     10
+    ],
+    "y-range": [
+     -7.5,
+     7.5
+    ]
+   },
+   {
+    "name": "zo",
+    "x-range": [
+     -1000,
+     1000
+    ],
+    "y-range": [
+     -7.5,
+     7.5
+    ]
+   },
+   {
+    "name": "zo2",
+    "x-range": [
+     -100,
+     100
+    ],
+    "y-range": [
+     -7.5,
+     7.5
+    ]
+   }
+  ]
+ },
+ {
+  "name": "recip",
+  "definition": {
+   "cells": [
+    {
+     "value": "y = 1/x",
+     "display": {
+      "line-color": "#ff0000"
+     }
+    }
+   ]
+  },
+  "ref": {
+   "kind": "explicit",
+   "f": "x => 1/x"
+  },
+  "views": [
+   {
+    "name": "w",
+    "x-range": [
+     -10,
+     10
+    ],
+    "y-range": [
+     -7.5,
+     7.5
+    ]
+   },
+   {
+    "name": "u",
+    "x-range": [
+     -2,
+     2
+    ],
+    "y-range": [
+     -1.5,
+     1.5
+    ]
+   },
+   {
+    "name": "tiny",
+    "x-range": [
+     -0.000001,
+     0.000001
+    ],
+    "y-range": [
+     -7.5,
+     7.5
+    ]
+   },
+   {
+    "name": "huge",
+    "x-range": [
+     -1000000,
+     1000000
+    ],
+    "y-range": [
+     -0.0000075,
+     0.0000075
+    ]
+   }
+  ]
+ },
+ {
+  "name": "recip2",
+  "definition": {
+   "cells": [
+    {
+     "value": "y = 1/x^2",
+     "display": {
+      "line-color": "#ff0000"
+     }
+    }
+   ]
+  },
+  "ref": {
+   "kind": "explicit",
+   "f": "x => 1/(x*x)"
+  },
+  "views": [
+   {
+    "name": "w",
+    "x-range": [
+     -10,
+     10
+    ],
+    "y-range": [
+     -7.5,
+     7.5
+    ]
+   },
+   {
+    "name": "u",
+    "x-range": [
+     -2,
+     2
+    ],
+    "y-range": [
+     -1.5,
+     1.5
+    ]
+   }
+  ]
+ },
+ {
+  "name": "recip-pi",
+  "definition": {
+   "cells": [
+    {
+     "value": "y = 1/(x - pi)",
+     "display": {
+      "line-color": "#ff0000"
+     }
+    }
+   ]
+  },
+  "ref": {
+   "kind": "explicit",
+   "f": "x => 1/(x-Math.PI)"
+  },
+  "views": [
+   {
+    "name": "w",
+    "x-range": [
+     -10,
+     10
+    ],
+    "y-range": [
+     -7.5,
+     7.5
+    ]
+   }
+  ]
+ },
+ {
+  "name": "floor",
+  "definition": {
+   "cells": [
+    {
+     "value": "y = floor(x)",
+     "display": {
+      "line-color": "#ff0000"
+     }
+    }
+   ]
+  },
+  "ref": {
+   "kind": "explicit",
+   "f": "x => Math.floor(x)"
+  },
+  "views": [
+   {
+    "name": "w",
+    "x-range": [
+     -10,
+     10
+    ],
+    "y-range": [
+     -7.5,
+     7.5
+    ]
+   },
+   {
+    "name": "zo",
+    "x-range": [
+     -100,
+     100
+    ],
+    "y-range": [
+     -75,
+     75
+    ]
+   },
+   {
+    "name": "zo3",
+    "x-range": [
+     -1000,
+     1000
+    ],
+    "y-range": [
+     -750,
+     750
+    ]
+   }
+  ]
+ },
+ {
+  "name": "sign",
+  "definition": {
+   "cells": [
+    {
+     "value": "y = sign(x)",
+     "display": {
+      "line-color": "#ff0000"
+     }
+    }
+   ]
+  },
+  "ref": {
+   "kind": "explicit",
+   "f": "x => Math.sign(x)"
+  },
+  "views": [
+   {
+    "name": "u",
+    "x-range": [
+     -2,
+     2
+    ],
+    "y-range": [
+     -1.5,
+     1.5
+    ]
+   }
+  ]
+ },
+ {
+  "name": "saw",
+  "definition": {
+   "cells": [
+    {
+     "value": "y = x - floor(x)",
+     "display": {
+      "line-color": "#ff0000"
+     }
+    }
+   ]
+  },
+  "ref": {
+   "kind": "explicit",
+   "f": "x => x-Math.floor(x)"
+  },
+  "views": [
+   {
+    "name": "w",
+    "x-range": [
+     -10,
+     10
+    ],
+    "y-range": [
+     -7.5,
+     7.5
+    ]
+   },
+   {
+    "name": "zo",
+    "x-range": [
+     -100,
+     100
+    ],
+    "y-range": [
+     -1.5,
+     1.5
+    ]
+   },
+   {
+    "name": "zo3",
+    "x-range": [
+     -1000,
+     1000
+    ],
+    "y-range": [
+     -1.5,
+     1.5
+    ]
+   }
+  ]
+ },
+ {
+  "name": "sqrt",
+  "definition": {
+   "cells": [
+    {
+     "value": "y = sqrt(x)",
+     "display": {
+      "line-color": "#ff0000"
+     }
+    }
+   ]
+  },
+  "ref": {
+   "kind": "explicit",
+   "f": "x => Math.sqrt(x)"
+  },
+  "views": [
+   {
+    "name": "w",
+    "x-range": [
+     -10,
+     10
+    ],
+    "y-range": [
+     -7.5,
+     7.5
+    ]
+   },
+   {
+    "name": "u",
+    "x-range": [
+     -2,
+     2
+    ],
+    "y-range": [
+     -1.5,
+     1.5
+    ]
+   },
+   {
+    "name": "edge",
+    "x-range": [
+     -0.000001,
+     0.000001
+    ],
+    "y-range": [
+     -0.001,
+     0.001
+    ]
+   }
+  ]
+ },
+ {
+  "name": "semicircle",
+  "definition": {
+   "cells": [
+    {
+     "value": "y = sqrt(1 - x^2)",
+     "display": {
+      "line-color": "#ff0000"
+     }
+    }
+   ]
+  },
+  "ref": {
+   "kind": "explicit",
+   "f": "x => Math.sqrt(1-x*x)"
+  },
+  "views": [
+   {
+    "name": "u",
+    "x-range": [
+     -2,
+     2
+    ],
+    "y-range": [
+     -1.5,
+     1.5
+    ]
+   },
+   {
+    "name": "edge",
+    "x-range": [
+     0.999,
+     1.001
+    ],
+    "y-range": [
+     -0.01,
+     0.06
+    ]
+   }
+  ]
+ },
+ {
+  "name": "hyper",
+  "definition": {
+   "cells": [
+    {
+     "value": "y = sqrt(x^2 - 1)",
+     "display": {
+      "line-color": "#ff0000"
+     }
+    }
+   ]
+  },
+  "ref": {
+   "kind": "explicit",
+   "f": "x => Math.sqrt(x*x-1)"
+  },
+  "views": [
+   {
+    "name": "w",
+    "x-range": [
+     -10,
+     10
+    ],
+    "y-range": [
+     -7.5,
+     7.5
+    ]
+   },
+   {
+    "name": "u",
+    "x-range": [
+     -2,
+     2
+    ],
+    "y-range": [
+     -1.5,
+     1.5
+    ]
+   }
+  ]
+ },
+ {
+  "name": "log",
+  "definition": {
+   "cells": [
+    {
+     "value": "y = log(x)",
+     "display": {
+      "line-color": "#ff0000"
+     }
+    }
+   ]
+  },
+  "ref": {
+   "kind": "explicit",
+   "f": "x => Math.log(x)"
+  },
+  "views": [
+   {
+    "name": "w",
+    "x-range": [
+     -10,
+     10
+    ],
+    "y-range": [
+     -7.5,
+     7.5
+    ]
+   },
+   {
+    "name": "u",
+    "x-range": [
+     -2,
+     2
+    ],
+    "y-range": [
+     -1.5,
+     1.5
+    ]
+   },
+   {
+    "name": "edge",
+    "x-range": [
+     -0.001,
+     0.01
+    ],
+    "y-range": [
+     -12,
+     0
+    ]
+   }
+  ]
+ },
+ {
+  "name": "sinc",
+  "definition": {
+   "cells": [
+    {
+     "value": "y = sin(x)/x",
+     "display": {
+      "line-color": "#ff0000"
+     }
+    }
+   ]
+  },
+  "ref": {
+   "kind": "explicit",
+   "f": "x => Math.sin(x)/x"
+  },
+  "views": [
+   {
+    "name": "w",
+    "x-range": [
+     -10,
+     10
+    ],
+    "y-range": [
+     -7.5,
+     7.5
+    ]
+   }
+  ]
+ },
+ {
+  "name": "spike4",
+  "definition": {
+   "cells": [
+    {
+     "value": "y = exp(-10000*(x - 0.3)^2)",
+     "display": {
+      "line-color": "#ff0000"
+     }
+    }
+   ]
+  },
+  "ref": {
+   "kind": "explicit",
+   "f": "x => Math.exp(-1e4*(x-0.3)**2)"
+  },
+  "views": [
+   {
+    "name": "w",
+    "x-range": [
+     -10,
+     10
+    ],
+    "y-range": [
+     -7.5,
+     7.5
+    ]
+   },
+   {
+    "name": "u",
+    "x-range": [
+     -2,
+     2
+    ],
+    "y-range": [
+     -1.5,
+     1.5
+    ]
+   }
+  ]
+ },
+ {
+  "name": "spike6",
+  "definition": {
+   "cells": [
+    {
+     "value": "y = exp(-1000000*(x - 0.3)^2)",
+     "display": {
+      "line-color": "#ff0000"
+     }
+    }
+   ]
+  },
+  "ref": {
+   "kind": "explicit",
+   "f": "x => Math.exp(-1e6*(x-0.3)**2)"
+  },
+  "views": [
+   {
+    "name": "w",
+    "x-range": [
+     -10,
+     10
+    ],
+    "y-range": [
+     -7.5,
+     7.5
+    ]
+   },
+   {
+    "name": "u",
+    "x-range": [
+     -2,
+     2
+    ],
+    "y-range": [
+     -1.5,
+     1.5
+    ]
+   }
+  ]
+ },
+ {
+  "name": "spike8",
+  "definition": {
+   "cells": [
+    {
+     "value": "y = exp(-100000000*(x - 0.3)^2)",
+     "display": {
+      "line-color": "#ff0000"
+     }
+    }
+   ]
+  },
+  "ref": {
+   "kind": "explicit",
+   "f": "x => Math.exp(-1e8*(x-0.3)**2)"
+  },
+  "views": [
+   {
+    "name": "w",
+    "x-range": [
+     -10,
+     10
+    ],
+    "y-range": [
+     -7.5,
+     7.5
+    ]
+   },
+   {
+    "name": "u",
+    "x-range": [
+     -2,
+     2
+    ],
+    "y-range": [
+     -1.5,
+     1.5
+    ]
+   }
+  ]
+ },
+ {
+  "name": "lorentz",
+  "definition": {
+   "cells": [
+    {
+     "value": "y = 1/(1 + 100000000*(x - 1)^2)",
+     "display": {
+      "line-color": "#ff0000"
+     }
+    }
+   ]
+  },
+  "ref": {
+   "kind": "explicit",
+   "f": "x => 1/(1+1e8*(x-1)**2)"
+  },
+  "views": [
+   {
+    "name": "w",
+    "x-range": [
+     -10,
+     10
+    ],
+    "y-range": [
+     -7.5,
+     7.5
+    ]
+   },
+   {
+    "name": "u",
+    "x-range": [
+     -2,
+     2
+    ],
+    "y-range": [
+     -1.5,
+     1.5
+    ]
+   }
+  ]
+ },
+ {
+  "name": "sin100",
+  "definition": {
+   "cells": [
+    {
+     "value": "y = sin(100*x)",
+     "display": {
+      "line-color": "#ff0000"
+     }
+    }
+   ]
+  },
+  "ref": {
+   "kind": "explicit",
+   "f": "x => Math.sin(100*x)"
+  },
+  "views": [
+   {
+    "name": "w",
+    "x-range": [
+     -10,
+     10
+    ],
+    "y-range": [
+     -7.5,
+     7.5
+    ]
+   },
+   {
+    "name": "u",
+    "x-range": [
+     -2,
+     2
+    ],
+    "y-range": [
+     -1.5,
+     1.5
+    ]
+   }
+  ]
+ },
+ {
+  "name": "sin1000",
+  "definition": {
+   "cells": [
+    {
+     "value": "y = sin(1000*x)",
+     "display": {
+      "line-color": "#ff0000"
+     }
+    }
+   ]
+  },
+  "ref": {
+   "kind": "explicit",
+   "f": "x => Math.sin(1000*x)"
+  },
+  "views": [
+   {
+    "name": "w",
+    "x-range": [
+     -10,
+     10
+    ],
+    "y-range": [
+     -7.5,
+     7.5
+    ]
+   },
+   {
+    "name": "u",
+    "x-range": [
+     -2,
+     2
+    ],
+    "y-range": [
+     -1.5,
+     1.5
+    ]
+   }
+  ]
+ },
+ {
+  "name": "sin1e4",
+  "definition": {
+   "cells": [
+    {
+     "value": "y = sin(10000*x)",
+     "display": {
+      "line-color": "#ff0000"
+     }
+    }
+   ]
+  },
+  "ref": {
+   "kind": "explicit",
+   "f": "x => Math.sin(1e4*x)"
+  },
+  "views": [
+   {
+    "name": "w",
+    "x-range": [
+     -10,
+     10
+    ],
+    "y-range": [
+     -7.5,
+     7.5
+    ]
+   },
+   {
+    "name": "u",
+    "x-range": [
+     -2,
+     2
+    ],
+    "y-range": [
+     -1.5,
+     1.5
+    ]
+   }
+  ]
+ },
+ {
+  "name": "sin1e6",
+  "definition": {
+   "cells": [
+    {
+     "value": "y = sin(1000000*x)",
+     "display": {
+      "line-color": "#ff0000"
+     }
+    }
+   ]
+  },
+  "ref": {
+   "kind": "explicit",
+   "f": "x => Math.sin(1e6*x)"
+  },
+  "views": [
+   {
+    "name": "w",
+    "x-range": [
+     -10,
+     10
+    ],
+    "y-range": [
+     -7.5,
+     7.5
+    ]
+   },
+   {
+    "name": "u",
+    "x-range": [
+     -2,
+     2
+    ],
+    "y-range": [
+     -1.5,
+     1.5
+    ]
+   }
+  ]
+ },
+ {
+  "name": "ripple",
+  "definition": {
+   "cells": [
+    {
+     "value": "y = sin(x) + 0.05*sin(1000*x)",
+     "display": {
+      "line-color": "#ff0000"
+     }
+    }
+   ]
+  },
+  "ref": {
+   "kind": "explicit",
+   "f": "x => Math.sin(x)+0.05*Math.sin(1000*x)"
+  },
+  "views": [
+   {
+    "name": "w",
+    "x-range": [
+     -10,
+     10
+    ],
+    "y-range": [
+     -7.5,
+     7.5
+    ]
+   },
+   {
+    "name": "u",
+    "x-range": [
+     -2,
+     2
+    ],
+    "y-range": [
+     -1.5,
+     1.5
+    ]
+   }
+  ]
+ },
+ {
+  "name": "csc",
+  "definition": {
+   "cells": [
+    {
+     "value": "y = 1/sin(x)",
+     "display": {
+      "line-color": "#ff0000"
+     }
+    }
+   ]
+  },
+  "ref": {
+   "kind": "explicit",
+   "f": "x => 1/Math.sin(x)"
+  },
+  "views": [
+   {
+    "name": "w",
+    "x-range": [
+     -10,
+     10
+    ],
+    "y-range": [
+     -7.5,
+     7.5
+    ]
+   },
+   {
+    "name": "zo",
+    "x-range": [
+     -1000,
+     1000
+    ],
+    "y-range": [
+     -7.5,
+     7.5
+    ]
+   }
+  ]
+ },
+ {
+  "name": "xsin1x",
+  "definition": {
+   "cells": [
+    {
+     "value": "y = x*sin(1/x)",
+     "display": {
+      "line-color": "#ff0000"
+     }
+    }
+   ]
+  },
+  "ref": {
+   "kind": "explicit",
+   "f": "x => x*Math.sin(1/x)"
+  },
+  "views": [
+   {
+    "name": "u",
+    "x-range": [
+     -2,
+     2
+    ],
+    "y-range": [
+     -1.5,
+     1.5
+    ]
+   },
+   {
+    "name": "z",
+    "x-range": [
+     -0.1,
+     0.1
+    ],
+    "y-range": [
+     -0.1,
+     0.1
+    ]
+   }
+  ]
+ },
+ {
+  "name": "sqrtsin",
+  "definition": {
+   "cells": [
+    {
+     "value": "y = sqrt(sin(x))",
+     "display": {
+      "line-color": "#ff0000"
+     }
+    }
+   ]
+  },
+  "ref": {
+   "kind": "explicit",
+   "f": "x => Math.sqrt(Math.sin(x))"
+  },
+  "views": [
+   {
+    "name": "w",
+    "x-range": [
+     -10,
+     10
+    ],
+    "y-range": [
+     -7.5,
+     7.5
+    ]
+   },
+   {
+    "name": "zo",
+    "x-range": [
+     -100,
+     100
+    ],
+    "y-range": [
+     -1.5,
+     1.5
+    ]
+   }
+  ]
+ },
+ {
+  "name": "logsin",
+  "definition": {
+   "cells": [
+    {
+     "value": "y = log(sin(x))",
+     "display": {
+      "line-color": "#ff0000"
+     }
+    }
+   ]
+  },
+  "ref": {
+   "kind": "explicit",
+   "f": "x => Math.log(Math.sin(x))"
+  },
+  "views": [
+   {
+    "name": "w",
+    "x-range": [
+     -10,
+     10
+    ],
+    "y-range": [
+     -7.5,
+     7.5
+    ]
+   }
+  ]
+ },
+ {
+  "name": "abssin",
+  "definition": {
+   "cells": [
+    {
+     "value": "y = abs(sin(x))",
+     "display": {
+      "line-color": "#ff0000"
+     }
+    }
+   ]
+  },
+  "ref": {
+   "kind": "explicit",
+   "f": "x => Math.abs(Math.sin(x))"
+  },
+  "views": [
+   {
+    "name": "w",
+    "x-range": [
+     -10,
+     10
+    ],
+    "y-range": [
+     -7.5,
+     7.5
+    ]
+   },
+   {
+    "name": "zo",
+    "x-range": [
+     -100,
+     100
+    ],
+    "y-range": [
+     -1.5,
+     1.5
+    ]
+   }
+  ]
+ },
+ {
+  "name": "abs",
+  "definition": {
+   "cells": [
+    {
+     "value": "y = abs(x)",
+     "display": {
+      "line-color": "#ff0000"
+     }
+    }
+   ]
+  },
+  "ref": {
+   "kind": "explicit",
+   "f": "x => Math.abs(x)"
+  },
+  "views": [
+   {
+    "name": "u",
+    "x-range": [
+     -2,
+     2
+    ],
+    "y-range": [
+     -1.5,
+     1.5
+    ]
+   }
+  ]
+ },
+ {
+  "name": "steep",
+  "definition": {
+   "cells": [
+    {
+     "value": "y = 1000000*x",
+     "display": {
+      "line-color": "#ff0000"
+     }
+    }
+   ]
+  },
+  "ref": {
+   "kind": "explicit",
+   "f": "x => 1e6*x"
+  },
+  "views": [
+   {
+    "name": "w",
+    "x-range": [
+     -10,
+     10
+    ],
+    "y-range": [
+     -7.5,
+     7.5
+    ]
+   },
+   {
+    "name": "u",
+    "x-range": [
+     -2,
+     2
+    ],
+    "y-range": [
+     -1.5,
+     1.5
+    ]
+   }
+  ]
+ },
+ {
+  "name": "x9",
+  "definition": {
+   "cells": [
+    {
+     "value": "y = x^9",
+     "display": {
+      "line-color": "#ff0000"
+     }
+    }
+   ]
+  },
+  "ref": {
+   "kind": "explicit",
+   "f": "x => x**9"
+  },
+  "views": [
+   {
+    "name": "w",
+    "x-range": [
+     -10,
+     10
+    ],
+    "y-range": [
+     -7.5,
+     7.5
+    ]
+   },
+   {
+    "name": "u",
+    "x-range": [
+     -2,
+     2
+    ],
+    "y-range": [
+     -1.5,
+     1.5
+    ]
+   }
+  ]
+ },
+ {
+  "name": "atan1x",
+  "definition": {
+   "cells": [
+    {
+     "value": "y = atan(1/x)",
+     "display": {
+      "line-color": "#ff0000"
+     }
+    }
+   ]
+  },
+  "ref": {
+   "kind": "explicit",
+   "f": "x => Math.atan(1/x)"
+  },
+  "views": [
+   {
+    "name": "w",
+    "x-range": [
+     -10,
+     10
+    ],
+    "y-range": [
+     -7.5,
+     7.5
+    ]
+   },
+   {
+    "name": "u",
+    "x-range": [
+     -2,
+     2
+    ],
+    "y-range": [
+     -1.5,
+     1.5
+    ]
+   }
+  ]
+ },
+ {
+  "name": "atantan",
+  "definition": {
+   "cells": [
+    {
+     "value": "y = atan(tan(x))",
+     "display": {
+      "line-color": "#ff0000"
+     }
+    }
+   ]
+  },
+  "ref": {
+   "kind": "explicit",
+   "f": "x => Math.atan(Math.tan(x))"
+  },
+  "views": [
+   {
+    "name": "w",
+    "x-range": [
+     -10,
+     10
+    ],
+    "y-range": [
+     -7.5,
+     7.5
+    ]
+   },
+   {
+    "name": "zo",
+    "x-range": [
+     -100,
+     100
+    ],
+    "y-range": [
+     -2,
+     2
+    ]
+   }
+  ]
+ },
+ {
+  "name": "exp1x",
+  "definition": {
+   "cells": [
+    {
+     "value": "y = exp(1/x)",
+     "display": {
+      "line-color": "#ff0000"
+     }
+    }
+   ]
+  },
+  "ref": {
+   "kind": "explicit",
+   "f": "x => Math.exp(1/x)"
+  },
+  "views": [
+   {
+    "name": "u",
+    "x-range": [
+     -2,
+     2
+    ],
+    "y-range": [
+     -1.5,
+     1.5
+    ]
+   },
+   {
+    "name": "w",
+    "x-range": [
+     -10,
+     10
+    ],
+    "y-range": [
+     -7.5,
+     7.5
+    ]
+   }
+  ]
+ },
+ {
+  "name": "sinexp",
+  "definition": {
+   "cells": [
+    {
+     "value": "y = sin(exp(x))",
+     "display": {
+      "line-color": "#ff0000"
+     }
+    }
+   ]
+  },
+  "ref": {
+   "kind": "explicit",
+   "f": "x => Math.sin(Math.exp(x))"
+  },
+  "views": [
+   {
+    "name": "w",
+    "x-range": [
+     -10,
+     10
+    ],
+    "y-range": [
+     -7.5,
+     7.5
+    ]
+   }
+  ]
+ },
+ {
+  "name": "sigmoid",
+  "definition": {
+   "cells": [
+    {
+     "value": "y = 1/(1 + exp(-1000*x))",
+     "display": {
+      "line-color": "#ff0000"
+     }
+    }
+   ]
+  },
+  "ref": {
+   "kind": "explicit",
+   "f": "x => 1/(1+Math.exp(-1000*x))"
+  },
+  "views": [
+   {
+    "name": "u",
+    "x-range": [
+     -2,
+     2
+    ],
+    "y-range": [
+     -1.5,
+     1.5
+    ]
+   },
+   {
+    "name": "w",
+    "x-range": [
+     -10,
+     10
+    ],
+    "y-range": [
+     -7.5,
+     7.5
+    ]
+   }
+  ]
+ },
+ {
+  "name": "sigmoid5",
+  "definition": {
+   "cells": [
+    {
+     "value": "y = 1/(1 + exp(-100000*x))",
+     "display": {
+      "line-color": "#ff0000"
+     }
+    }
+   ]
+  },
+  "ref": {
+   "kind": "explicit",
+   "f": "x => 1/(1+Math.exp(-1e5*x))"
+  },
+  "views": [
+   {
+    "name": "u",
+    "x-range": [
+     -2,
+     2
+    ],
+    "y-range": [
+     -1.5,
+     1.5
+    ]
+   },
+   {
+    "name": "w",
+    "x-range": [
+     -10,
+     10
+    ],
+    "y-range": [
+     -7.5,
+     7.5
+    ]
+   }
+  ]
+ },
+ {
+  "name": "sqrtabs",
+  "definition": {
+   "cells": [
+    {
+     "value": "y = sqrt(abs(x))",
+     "display": {
+      "line-color": "#ff0000"
+     }
+    }
+   ]
+  },
+  "ref": {
+   "kind": "explicit",
+   "f": "x => Math.sqrt(Math.abs(x))"
+  },
+  "views": [
+   {
+    "name": "u",
+    "x-range": [
+     -2,
+     2
+    ],
+    "y-range": [
+     -1.5,
+     1.5
+    ]
+   },
+   {
+    "name": "z",
+    "x-range": [
+     -0.0001,
+     0.0001
+    ],
+    "y-range": [
+     -0.002,
+     0.012
+    ]
+   }
+  ]
+ },
+ {
+  "name": "tan2",
+  "definition": {
+   "cells": [
+    {
+     "value": "y = tan(x)^2",
+     "display": {
+      "line-color": "#ff0000"
+     }
+    }
+   ]
+  },
+  "ref": {
+   "kind": "explicit",
+   "f": "x => Math.tan(x)**2"
+  },
+  "views": [
+   {
+    "name": "w",
+    "x-range": [
+     -10,
+     10
+    ],
+    "y-range": [
+     -7.5,
+     7.5
+    ]
+   }
+  ]
+ },
+ {
+  "name": "floor1x",
+  "definition": {
+   "cells": [
+    {
+     "value": "y = floor(1/x)",
+     "display": {
+      "line-color": "#ff0000"
+     }
+    }
+   ]
+  },
+  "ref": {
+   "kind": "explicit",
+   "f": "x => Math.floor(1/x)"
+  },
+  "views": [
+   {
+    "name": "u",
+    "x-range": [
+     -2,
+     2
+    ],
+    "y-range": [
+     -1.5,
+     1.5
+    ]
+   },
+   {
+    "name": "w",
+    "x-range": [
+     -10,
+     10
+    ],
+    "y-range": [
+     -7.5,
+     7.5
+    ]
+   }
+  ]
+ },
+ {
+  "name": "sq1x",
+  "definition": {
+   "cells": [
+    {
+     "value": "y = sign(sin(1/x))",
+     "display": {
+      "line-color": "#ff0000"
+     }
+    }
+   ]
+  },
+  "ref": {
+   "kind": "explicit",
+   "f": "x => Math.sign(Math.sin(1/x))"
+  },
+  "views": [
+   {
+    "name": "u",
+    "x-range": [
+     -2,
+     2
+    ],
+    "y-range": [
+     -1.5,
+     1.5
+    ]
+   }
+  ]
+ },
+ {
+  "name": "tan1x",
+  "definition": {
+   "cells": [
+    {
+     "value": "y = tan(1/x)",
+     "display": {
+      "line-color": "#ff0000"
+     }
+    }
+   ]
+  },
+  "ref": {
+   "kind": "explicit",
+   "f": "x => Math.tan(1/x)"
+  },
+  "views": [
+   {
+    "name": "u",
+    "x-range": [
+     -2,
+     2
+    ],
+    "y-range": [
+     -1.5,
+     1.5
+    ]
+   }
+  ]
+ },
+ {
+  "name": "round",
+  "definition": {
+   "cells": [
+    {
+     "value": "y = round(x)",
+     "display": {
+      "line-color": "#ff0000"
+     }
+    }
+   ]
+  },
+  "ref": {
+   "kind": "explicit",
+   "f": "x => Math.round(x)"
+  },
+  "views": [
+   {
+    "name": "w",
+    "x-range": [
+     -10,
+     10
+    ],
+    "y-range": [
+     -7.5,
+     7.5
+    ]
+   }
+  ]
+ },
+ {
+  "name": "xfloor",
+  "definition": {
+   "cells": [
+    {
+     "value": "y = x*floor(x)",
+     "display": {
+      "line-color": "#ff0000"
+     }
+    }
+   ]
+  },
+  "ref": {
+   "kind": "explicit",
+   "f": "x => x*Math.floor(x)"
+  },
+  "views": [
+   {
+    "name": "a",
+    "x-range": [
+     -4,
+     4
+    ],
+    "y-range": [
+     -2,
+     12
+    ]
+   }
+  ]
+ },
+ {
+  "name": "gamma",
+  "definition": {
+   "cells": [
+    {
+     "value": "y = gamma(x)",
+     "display": {
+      "line-color": "#ff0000"
+     }
+    }
+   ]
+  },
+  "ref": {
+   "kind": "explicit",
+   "f": "x => NaN"
+  },
+  "views": [
+   {
+    "name": "w",
+    "x-range": [
+     -10,
+     10
+    ],
+    "y-range": [
+     -7.5,
+     7.5
+    ]
+   }
+  ]
+ },
+ {
+  "name": "far9",
+  "definition": {
+   "cells": [
+    {
+     "value": "y = sin(x)",
+     "display": {
+      "line-color": "#ff0000"
+     }
+    }
+   ]
+  },
+  "ref": {
+   "kind": "explicit",
+   "f": "x => Math.sin(x)"
+  },
+  "views": [
+   {
+    "name": "a",
+    "x-range": [
+     1000000000,
+     1000000014
+    ],
+    "y-range": [
+     -2,
+     2
+    ]
+   }
+  ]
+ },
+ {
+  "name": "far15",
+  "definition": {
+   "cells": [
+    {
+     "value": "y = sin(x)",
+     "display": {
+      "line-color": "#ff0000"
+     }
+    }
+   ]
+  },
+  "ref": {
+   "kind": "explicit",
+   "f": "x => Math.sin(x)"
+  },
+  "views": [
+   {
+    "name": "a",
+    "x-range": [
+     1000000000000000,
+     1000000000000014
+    ],
+    "y-range": [
+     -2,
+     2
+    ]
+   },
+   {
+    "name": "b",
+    "x-range": [
+     1000000000000000,
+     1000000000000140
+    ],
+    "y-range": [
+     -2,
+     2
+    ]
+   }
+  ]
+ },
+ {
+  "name": "deep-x2",
+  "definition": {
+   "cells": [
+    {
+     "value": "y = x^2",
+     "display": {
+      "line-color": "#ff0000"
+     }
+    }
+   ]
+  },
+  "ref": {
+   "kind": "explicit",
+   "f": "x => x*x"
+  },
+  "views": [
+   {
+    "name": "a",
+    "x-range": [
+     0.99999999995,
+     1.00000000005
+    ],
+    "y-range": [
+     0.9999999999,
+     1.0000000001
+    ]
+   },
+   {
+    "name": "b",
+    "x-range": [
+     0.99999999999995,
+     1.00000000000005
+    ],
+    "y-range": [
+     0.9999999999999,
+     1.0000000000001
+    ]
+   }
+  ]
+ },
+ {
+  "name": "bigy",
+  "definition": {
+   "cells": [
+    {
+     "value": "y = exp(x)",
+     "display": {
+      "line-color": "#ff0000"
+     }
+    }
+   ]
+  },
+  "ref": {
+   "kind": "explicit",
+   "f": "x => Math.exp(x)"
+  },
+  "views": [
+   {
+    "name": "a",
+    "x-range": [
+     0,
+     50
+    ],
+    "y-range": [
+     0,
+     100000000000000000000
+    ]
+   },
+   {
+    "name": "b",
+    "x-range": [
+     0,
+     700
+    ],
+    "y-range": [
+     0,
+     1e+300
+    ]
+   }
+  ]
+ },
+ {
+  "name": "tinyy",
+  "definition": {
+   "cells": [
+    {
+     "value": "y = sin(x)*1e-300",
+     "display": {
+      "line-color": "#ff0000"
+     }
+    }
+   ]
+  },
+  "ref": {
+   "kind": "explicit",
+   "f": "x => Math.sin(x)*1e-300"
+  },
+  "views": [
+   {
+    "name": "a",
+    "x-range": [
+     -7,
+     7
+    ],
+    "y-range": [
+     -2e-300,
+     2e-300
+    ]
+   }
+  ]
+ }
+]

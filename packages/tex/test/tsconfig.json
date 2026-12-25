@@ -1,0 +1,10 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "rootDir": "..",
+    "lib": ["ES2022", "dom"],
+    "types": ["node", "@webgpu/types"]
+  },
+  "include": ["."]
+}

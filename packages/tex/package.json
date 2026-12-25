@@ -1,0 +1,46 @@
+{
+  "name": "@versiera/tex",
+  "version": "1.0.0",
+  "description": "Opt-in TeX typesetter for Versiera: TeX source to glyph outlines (D35). KaTeX and its glyph outlines are loaded on first use.",
+  "main": "./dist/main.js",
+  "types": "./dist/main.d.ts",
+  "module": "./dist/main.js",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/main.d.ts",
+      "import": "./dist/main.js",
+      "default": "./dist/main.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "tsc && node ../../scripts/strip-comments.mjs . && node ../../scripts/third-party-notices.mjs .",
+    "clean": "rimraf dist",
+    "glyphs": "npx tsx scripts/glyphs.ts",
+    "golden": "npx tsx test/golden.test.ts --update",
+    "prepublishOnly": "npm run build",
+    "lint": "eslint . --ext .ts --cache --cache-strategy content --cache-location node_modules/.cache/eslint/",
+    "test:lint": "eslint . --ext .ts --cache --cache-strategy content --cache-location node_modules/.cache/eslint/",
+    "lint:fix": "eslint . --ext .ts --fix && prettier --write \"src/**/*.ts\" \"test/**/*.ts\" \"scripts/**/*.ts\"",
+    "test:types": "tsc --noEmit --incremental --tsBuildInfoFile node_modules/.cache/tsc/noemit.tsbuildinfo && tsc --noEmit -p test/tsconfig.json --incremental --tsBuildInfoFile node_modules/.cache/tsc/test.tsbuildinfo",
+    "test:unit": "node ../../scripts/test-unit.mjs",
+    "test": "npm run test:lint && npm run test:types && npm run test:unit"
+  },
+  "files": [
+    "dist/**/*.js",
+    "dist/**/*.d.ts",
+    "dist/**/*.map",
+    "dist/THIRD_PARTY_NOTICES.txt"
+  ],
+  "keywords": [],
+  "author": "Ricky Reusser",
+  "license": "MIT",
+  "dependencies": {
+    "katex": "0.19.1"
+  },
+  "devDependencies": {
+    "@versiera/plot": "*"
+  }
+}

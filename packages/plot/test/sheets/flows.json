@@ -1,0 +1,506 @@
+{
+  "title": "Flows and trajectories",
+  "about": "flow(F, p, t) drawn: a trajectory over an interval of t, forward and backward, its stops (at rest, blowing up, running out of field), families over many starts, heads and beads, a field that reads the running time, a destructured state against time, omit and per-vertex properties along t, and a start that is dragged. Moves re-integrate on the CPU and build nothing.",
+  "covers": [
+    "packages/core/src/evaluator/flow-sweep.ts",
+    "packages/core/src/evaluator/integrate.ts",
+    "packages/mathlib/src/numerics/dp45.ts",
+    "packages/plot/src/plot-types/set-lines.ts",
+    "packages/plot/src/plot-types/line-heads.ts",
+    "packages/plot/src/plot-types/points.ts"
+  ],
+  "theme": "dark",
+  "columns": 3,
+  "tiles": [
+    {
+      "caption": "Stops: at rest, blows up, undefined",
+      "pins": "A start on an equilibrium draws no line (the red dot beside the loop); x' = (x + 3.5)² climbs its asymptote y = −1 and is not continued past it; x' = −1, y' = √(x − 1) ends on x = 1, on the orange exact curve. None is an error.",
+      "definition": {
+        "view": {
+          "x-range": [-4, 4],
+          "y-range": [-3.2, 3.2],
+          "aspect": 1
+        },
+        "style": {
+          "grid-major-visible": false,
+          "tick-visible": false,
+          "label-visible": false
+        },
+        "cells": [
+          {
+            "value": "{ flow((y - 1.5, -sin(x + 2.2)), (-1.4, 1.5), t) : 0 <= t <= 50 }",
+            "display": {
+              "line-color": "#3a86ff",
+              "line-width": 2.5
+            }
+          },
+          {
+            "value": "{ flow((y - 1.5, -sin(x + 2.2)), (-2.2, 1.5), t) : 0 <= t <= 50 }",
+            "display": {
+              "line-color": "#3a86ff",
+              "line-width": 2.5
+            }
+          },
+          {
+            "value": "{ (-1.4, 1.5), (-2.2, 1.5) }",
+            "display": {
+              "point-size": 9,
+              "point-color": "#e63946"
+            }
+          },
+          {
+            "value": "{ flow(((x + 3.5)^2, 1), (-3, -3), t) : 0 <= t <= 4 }",
+            "display": {
+              "line-color": "#3a86ff",
+              "line-width": 4
+            }
+          },
+          {
+            "value": "{ (1 / (2 - s) - 3.5, s - 3) : 0 <= s <= 1.9 }",
+            "display": {
+              "line-color": "#e76f51",
+              "line-width": 1.5
+            }
+          },
+          {
+            "value": "y = -1",
+            "display": {
+              "line-color": "#888888",
+              "line-width": 1.5,
+              "line-dash": "dashed"
+            }
+          },
+          {
+            "value": "{ flow((-1, sqrt(x - 1)), (3, 0), t) : 0 <= t <= 4 }",
+            "display": {
+              "line-color": "#3a86ff",
+              "line-width": 4
+            }
+          },
+          {
+            "value": "{ (s + 1, 2 / 3 * (2^1.5 - s^1.5)) : 0 <= s <= 2 }",
+            "display": {
+              "line-color": "#e76f51",
+              "line-width": 1.5
+            }
+          },
+          {
+            "value": "segment((1, -0.6), (1, 2.6))",
+            "display": {
+              "line-color": "#888888",
+              "line-width": 1.5,
+              "line-dash": "dashed"
+            }
+          },
+          {
+            "value": "{ (3, 0), (-3, -3) }",
+            "display": {
+              "point-size": 9,
+              "point-color": "#3a86ff"
+            }
+          },
+          {
+            "value": "{ text('at rest', (-2.2, 0.1)), text('undefined past x = 1', (2.2, 2.9)), text('blows up near y = −1', (0.8, -2.6)) }"
+          }
+        ]
+      }
+    },
+    {
+      "caption": "Backward: −10 ≤ t ≤ 0, then −14 ≤ t ≤ −10",
+      "pins": "A backward-only range draws from its far end up to the start (blue, spiraling out as friction runs in reverse); a range that leaves out 0 (orange) starts where the other ends, with no gap or overlap at the grey dot.",
+      "definition": {
+        "view": {
+          "x-range": [-7.5, 2.5],
+          "y-range": [-2, 5.5],
+          "aspect": 1
+        },
+        "style": {
+          "grid-major-visible": false,
+          "tick-visible": false,
+          "label-visible": false
+        },
+        "cells": [
+          {
+            "value": "{ flow((y, -sin(x) - 0.3 * y), (0.5, 0), t) : -10 <= t <= 0 }",
+            "display": {
+              "line-color": "#3a86ff",
+              "line-width": 2.5
+            }
+          },
+          {
+            "value": "{ flow((y, -sin(x) - 0.3 * y), (0.5, 0), t) : -14 <= t <= -10 }",
+            "display": {
+              "line-color": "#e76f51",
+              "line-width": 2.5
+            }
+          },
+          {
+            "value": "flow((y, -sin(x) - 0.3 * y), (0.5, 0), -10)",
+            "display": {
+              "point-size": 9,
+              "point-color": "#888888"
+            }
+          },
+          {
+            "value": "(0.5, 0)",
+            "display": {
+              "point-size": 10,
+              "point-color": "#3a86ff"
+            }
+          },
+          {
+            "value": "{ text('start, t = 0', (0.5, -0.6)), text('t = −10', (-2.5, 0.75)) }"
+          }
+        ]
+      }
+    },
+    {
+      "caption": "Family over 45 starts, width along t; c → 0.5",
+      "pins": "One trajectory per start of a lattice (m, n), its width read per vertex from t (3 px at the start, thinning). Moving the damping c re-integrates all 45 with no shader or pipeline.",
+      "moves": {
+        "c": 0.5
+      },
+      "definition": {
+        "view": {
+          "x-range": [-7.6, 7.6],
+          "y-range": [-3.8, 3.8]
+        },
+        "style": {
+          "grid-major-visible": false,
+          "tick-visible": false,
+          "label-visible": false
+        },
+        "cells": [
+          {
+            "value": "c := 0.15",
+            "slider": {
+              "min": 0,
+              "max": 1
+            }
+          },
+          {
+            "value": "{ (m, n) : m in -7..7..1, n in -3.5..3.5..3.5 }",
+            "display": {
+              "point-size": 5,
+              "point-color": "#3a86ff"
+            }
+          },
+          {
+            "value": "{ flow((y, -sin(x) - c * y), (m, n), t) : m in -7..7..1, n in -3.5..3.5..3.5, 0 <= t <= 40 }",
+            "display": {
+              "line-color": "#3a86ff",
+              "line-width": "0.5 + 2.5 * exp(-t / 10)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "caption": "Heads at the end of each; c → 0",
+      "pins": "line-head on a family of trajectories: an arrow at each one's end, pointing along it. At c = 0 the spirals close into circles and the heads move round them. The orange line through the heads is where the starts between them are at t = 3 (1406), read from trajectories kept until c moves (2184).",
+      "moves": {
+        "c": 0
+      },
+      "definition": {
+        "view": {
+          "x-range": [-3.2, 3.2],
+          "y-range": [-2.4, 2.4],
+          "aspect": 1
+        },
+        "style": {
+          "grid-major-visible": false,
+          "tick-visible": false,
+          "label-visible": false
+        },
+        "cells": [
+          {
+            "value": "c := 0.3",
+            "slider": {
+              "min": 0,
+              "max": 1
+            }
+          },
+          {
+            "value": "{ flow((y, -x - c * y), (m, 0), 3) : -2.5 <= m <= 2.5 }",
+            "display": {
+              "line-color": "#f4a261",
+              "line-width": 1.5
+            }
+          },
+          {
+            "value": "{ flow((y, -x - c * y), (m, 0), t) : m in -2.5..2.5..1, 0 <= t <= 3 }",
+            "display": {
+              "line-color": "#3a86ff",
+              "line-width": 1.5,
+              "line-head": "end"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "caption": "Beads at whole t, a bead at T; T → 12",
+      "pins": "Stepped times (t in 0..40..1) are points on the curve; flow(F, p, T) is one point that moves along it with T; the start is a ringed white dot.",
+      "moves": {
+        "T": 12
+      },
+      "definition": {
+        "view": {
+          "x-range": [-4.6, 2.8],
+          "y-range": [-1.8, 2.5]
+        },
+        "style": {
+          "grid-major-visible": false,
+          "tick-visible": false,
+          "label-visible": false
+        },
+        "cells": [
+          {
+            "value": "T := 6.5",
+            "slider": {
+              "min": 0,
+              "max": 40
+            }
+          },
+          {
+            "value": "f(p, q) := -sin(p) - 0.25 * q"
+          },
+          {
+            "value": "(-3.9, 2)",
+            "display": {
+              "point-size": 12,
+              "point-color": "#ffffff",
+              "point-line-color": "#222222",
+              "point-line-width": 2
+            }
+          },
+          {
+            "value": "flow((y, f(x, y)), (-3.9, 2), T)",
+            "display": {
+              "point-color": "#f4a261",
+              "point-size": 13
+            }
+          },
+          {
+            "value": "{ flow((y, f(x, y)), (-3.9, 2), t) : t in 0..40..1 }",
+            "display": {
+              "point-color": "#3a86ff"
+            }
+          },
+          {
+            "value": "{ flow((y, f(x, y)), (-3.9, 2), t) : 0 <= t <= 40 }",
+            "display": {
+              "line-color": "#3a86ff",
+              "line-width": 1.5,
+              "line-opacity": 0.6
+            }
+          },
+          {
+            "value": "text('T', flow((y, f(x, y)), (-3.9, 2), T) + (0.25, 0.25))"
+          }
+        ]
+      }
+    },
+    {
+      "caption": "A field that reads t: forced; w → 0.9",
+      "pins": "The field reads the running time (A cos(w t)), so the orbit spirals onto the dashed steady-state ellipse. Moving the drive frequency w re-integrates and resizes the ellipse, building nothing.",
+      "moves": {
+        "w": 0.9
+      },
+      "definition": {
+        "view": {
+          "x-range": [-1.6, 1.6],
+          "y-range": [-1.6, 1.6],
+          "aspect": 1
+        },
+        "style": {
+          "grid-major-visible": false,
+          "tick-visible": false,
+          "label-visible": false
+        },
+        "cells": [
+          {
+            "value": "A := 0.2",
+            "slider": {
+              "min": 0,
+              "max": 0.3
+            }
+          },
+          {
+            "value": "w := 1",
+            "slider": {
+              "min": 0.3,
+              "max": 2
+            }
+          },
+          {
+            "value": "R := A / sqrt((1 - w^2)^2 + (0.1 * w)^2)"
+          },
+          {
+            "value": "{ (R * cos(s), R * w * sin(s)) : 0 <= s <= 2 * pi }",
+            "display": {
+              "line-color": "#e76f51",
+              "line-width": 2.5,
+              "line-dash": "dashed"
+            }
+          },
+          {
+            "value": "{ flow((y, -x - 0.1 * y + A * cos(w * t)), (0, 0), t) : 0 <= t <= 120 }",
+            "display": {
+              "line-color": "#3a86ff",
+              "line-width": 1.5
+            }
+          }
+        ]
+      }
+    },
+    {
+      "caption": "A state against time: (th, om) := flow(…); A → 3",
+      "pins": "Destructuring the state, { (t, th) : 0 <= t <= 20, (th, om) := flow(F, (A, 0), t) }, draws the angle against time; near A = π the period stretches far past the dashed small-angle cos. Above, the logistic curve from 1e-12 lies on its dashed closed form: it was 3.25 time units late. Below, dry friction starts on the jump of sign(y): it was called a blow-up and not drawn.",
+      "moves": {
+        "A": 3
+      },
+      "definition": {
+        "view": {
+          "x-range": [0, 20],
+          "y-range": [-3.5, 3.5]
+        },
+        "style": {
+          "grid-major-visible": false,
+          "tick-visible": false,
+          "label-visible": false
+        },
+        "cells": [
+          {
+            "value": "A := 1.5",
+            "slider": {
+              "min": 0.1,
+              "max": 3.1
+            }
+          },
+          {
+            "value": "F(u, v) := (v, -sin(u))"
+          },
+          {
+            "value": "y = A * cos(x)",
+            "display": {
+              "line-color": "#888888",
+              "line-dash": "dashed"
+            }
+          },
+          {
+            "value": "{ (t, th) : 0 <= t <= 20, (th, om) := flow(F, (A, 0), t) }",
+            "display": {
+              "line-color": "#3a86ff",
+              "line-width": 2
+            }
+          },
+          {
+            "value": "y = 2.2 + 1 / (1 + (10^12 - 1) * exp(-2 * x))",
+            "display": {
+              "line-color": "#868e96",
+              "line-dash": "dashed",
+              "line-width": 5
+            }
+          },
+          {
+            "value": "{ (t / 2, 2.2 + flow(G, 1e-12, t)) : 0 <= t <= 40 }",
+            "display": {
+              "line-color": "#51cf66",
+              "line-width": 2
+            }
+          },
+          {
+            "value": "G(u) := u * (1 - u)"
+          },
+          {
+            "value": "{ (t, q - 2.4) : 0 <= t <= 20, (q, r) := flow((y, -x - 0.1 * sign(y)), (1, 0), t) }",
+            "display": {
+              "line-color": "#ffa94d",
+              "line-width": 2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "caption": "omit and per-vertex color along t",
+      "pins": "display.omit reads t: the past (t < 0) and the window 2 < t < 3 are left out of a circle run −3 ≤ t ≤ 6; line-color reads t per vertex (viridis from t = 0 to 6); a second circle's opacity is exp(−t²/8).",
+      "definition": {
+        "view": {
+          "x-range": [-2.4, 2.4],
+          "y-range": [-1.8, 1.8],
+          "aspect": 1
+        },
+        "style": {
+          "grid-major-visible": false,
+          "tick-visible": false,
+          "label-visible": false
+        },
+        "cells": [
+          {
+            "value": "{ flow((-y, x), (1.5, 0), t) : -3 <= t <= 6 }",
+            "display": {
+              "omit": "t < 0 || (t > 2 && t < 3)",
+              "line-color": "colormap(t / 6, 'viridis')",
+              "line-width": 5
+            }
+          },
+          {
+            "value": "{ flow((-y, x), (0.7, 0), t) : -3 <= t <= 3 }",
+            "display": {
+              "line-opacity": "exp(-t^2 / 8)",
+              "line-color": "#e76f51",
+              "line-width": 5
+            }
+          },
+          {
+            "value": "{ text('t = 0', (1.5, -0.25)), text('omit 2 < t < 3', (-1.2, 1.6)), text('opacity exp(−t²/8)', (0, -0.95)) }"
+          }
+        ]
+      }
+    },
+    {
+      "caption": "A dragged start: P → (2, 0.5)",
+      "pins": "The start is an editable point: writing P, as a drag does, re-integrates the trajectory through the new start, forward and back, building nothing.",
+      "moves": {
+        "P": [2, 0.5]
+      },
+      "definition": {
+        "view": {
+          "x-range": [-3.2, 3.2],
+          "y-range": [-2.4, 2.4],
+          "aspect": 1
+        },
+        "style": {
+          "grid-major-visible": false,
+          "tick-visible": false,
+          "label-visible": false
+        },
+        "cells": [
+          {
+            "value": "P := (1, 0)",
+            "editable": true
+          },
+          {
+            "value": "{ flow((y, -sin(x)), P, t) : -4 <= t <= 4 }",
+            "display": {
+              "line-color": "#3a86ff",
+              "line-width": 2.5
+            }
+          },
+          {
+            "value": "P",
+            "display": {
+              "point-size": 12,
+              "point-color": "#e76f51"
+            }
+          },
+          {
+            "value": "text('P', P + (0.25, 0.25))"
+          }
+        ]
+      }
+    }
+  ]
+}

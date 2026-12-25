@@ -1,0 +1,92 @@
+{
+  "name": "@versiera/core",
+  "version": "1.0.0",
+  "description": "Math library for Versiera - parser, type system, and CAS",
+  "type": "module",
+  "main": "./dist/main.js",
+  "types": "./dist/main.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/main.d.ts",
+      "import": "./dist/main.js",
+      "default": "./dist/main.js"
+    },
+    "./safe": {
+      "types": "./dist/api/safe.d.ts",
+      "import": "./dist/api/safe.js",
+      "default": "./dist/api/safe.js"
+    },
+    "./parser": {
+      "types": "./dist/parser.d.ts",
+      "import": "./dist/parser.js",
+      "default": "./dist/parser.js"
+    },
+    "./cas": {
+      "types": "./dist/cas.d.ts",
+      "import": "./dist/cas.js",
+      "default": "./dist/cas.js"
+    },
+    "./analysis": {
+      "types": "./dist/analysis/main.d.ts",
+      "import": "./dist/analysis/main.js",
+      "default": "./dist/analysis/main.js"
+    },
+    "./evaluator": {
+      "types": "./dist/evaluator/main.d.ts",
+      "import": "./dist/evaluator/main.js",
+      "default": "./dist/evaluator/main.js"
+    },
+    "./compiler": {
+      "types": "./dist/compiler/main.d.ts",
+      "import": "./dist/compiler/main.js",
+      "default": "./dist/compiler/main.js"
+    },
+    "./values": {
+      "types": "./dist/values/main.d.ts",
+      "import": "./dist/values/main.js",
+      "default": "./dist/values/main.js"
+    },
+    "./color": {
+      "types": "./dist/color/main.d.ts",
+      "import": "./dist/color/main.js",
+      "default": "./dist/color/main.js"
+    },
+    "./worker": {
+      "types": "./dist/worker/main.d.ts",
+      "import": "./dist/worker/main.js",
+      "default": "./dist/worker/main.js"
+    }
+  },
+  "files": [
+    "dist",
+    "!dist/**/*.test.*",
+    "!dist/fixtures",
+    "!dist/compiler/wgsl-interpreter.*"
+  ],
+  "scripts": {
+    "build": "tsc && node ../../scripts/strip-comments.mjs . && node ../../scripts/third-party-notices.mjs .",
+    "test:lint": "eslint . --ext .ts --cache --cache-strategy content --cache-location node_modules/.cache/eslint/",
+    "test:types": "tsc --noEmit --incremental --tsBuildInfoFile node_modules/.cache/tsc/noemit.tsbuildinfo",
+    "test:unit": "node ../../scripts/test-unit.mjs",
+    "lint:fix": "eslint . --ext .ts --fix && prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",
+    "test": "npm run test:lint && npm run test:types && npm run test:unit",
+    "bench": "tsx bench/main.ts",
+    "prepublishOnly": "npm run test && npm run build"
+  },
+  "keywords": [
+    "cas",
+    "computer-algebra",
+    "simplify",
+    "math"
+  ],
+  "author": "Ricky Reusser",
+  "license": "MIT",
+  "dependencies": {
+    "@versiera/mathlib": "*",
+    "d3-format": "^3.1.3"
+  },
+  "devDependencies": {
+    "@stdlib/random": "^0.3.3",
+    "@types/d3-format": "^3.0.4"
+  }
+}

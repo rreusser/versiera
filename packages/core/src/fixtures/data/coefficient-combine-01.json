@@ -1,0 +1,89 @@
+{
+  "skip": false,
+  "input": "3*a - a",
+  "tokens": [
+    {
+      "type": "Numeric",
+      "value": "3",
+      "range": [0, 1]
+    },
+    {
+      "type": "Punctuator",
+      "value": "*",
+      "range": [1, 2]
+    },
+    {
+      "type": "Identifier",
+      "value": "a",
+      "range": [2, 3]
+    },
+    {
+      "type": "Punctuator",
+      "value": "-",
+      "range": [4, 5]
+    },
+    {
+      "type": "Identifier",
+      "value": "a",
+      "range": [6, 7]
+    }
+  ],
+  "ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "Sum",
+      "terms": [
+        {
+          "type": "Product",
+          "factors": [
+            {
+              "type": "Value",
+              "value": {
+                "value": 3
+              }
+            },
+            {
+              "type": "Identifier",
+              "name": "a"
+            }
+          ]
+        },
+        {
+          "type": "Product",
+          "factors": [
+            {
+              "type": "Value",
+              "value": {
+                "value": -1
+              }
+            },
+            {
+              "type": "Identifier",
+              "name": "a"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "output": "3 * a - a",
+  "simplified_ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "Product",
+      "factors": [
+        {
+          "type": "Value",
+          "value": {
+            "value": 2
+          }
+        },
+        {
+          "type": "Identifier",
+          "name": "a"
+        }
+      ]
+    }
+  },
+  "simplified_output": "2 * a"
+}

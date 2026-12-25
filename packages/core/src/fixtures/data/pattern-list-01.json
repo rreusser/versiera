@@ -1,0 +1,193 @@
+{
+  "skip": false,
+  "input": "[ (v, u) : (u, v) in P ]",
+  "tokens": [
+    {
+      "type": "Punctuator",
+      "value": "[",
+      "range": [0, 1]
+    },
+    {
+      "type": "Punctuator",
+      "value": "(",
+      "range": [2, 3]
+    },
+    {
+      "type": "Identifier",
+      "value": "v",
+      "range": [3, 4]
+    },
+    {
+      "type": "Punctuator",
+      "value": ",",
+      "range": [4, 5]
+    },
+    {
+      "type": "Identifier",
+      "value": "u",
+      "range": [6, 7]
+    },
+    {
+      "type": "Punctuator",
+      "value": ")",
+      "range": [7, 8]
+    },
+    {
+      "type": "Punctuator",
+      "value": ":",
+      "range": [9, 10]
+    },
+    {
+      "type": "Punctuator",
+      "value": "(",
+      "range": [11, 12]
+    },
+    {
+      "type": "Identifier",
+      "value": "u",
+      "range": [12, 13]
+    },
+    {
+      "type": "Punctuator",
+      "value": ",",
+      "range": [13, 14]
+    },
+    {
+      "type": "Identifier",
+      "value": "v",
+      "range": [15, 16]
+    },
+    {
+      "type": "Punctuator",
+      "value": ")",
+      "range": [16, 17]
+    },
+    {
+      "type": "Keyword",
+      "value": "in",
+      "range": [18, 20]
+    },
+    {
+      "type": "Identifier",
+      "value": "P",
+      "range": [21, 22]
+    },
+    {
+      "type": "Punctuator",
+      "value": "]",
+      "range": [23, 24]
+    }
+  ],
+  "ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "SetBuilder",
+      "element": {
+        "type": "Tuple",
+        "elements": [
+          {
+            "type": "Identifier",
+            "name": "v"
+          },
+          {
+            "type": "Identifier",
+            "name": "u"
+          }
+        ]
+      },
+      "bindings": [
+        {
+          "type": "Binding",
+          "variable": {
+            "type": "Identifier",
+            "name": "(u, v)"
+          },
+          "domain": {
+            "type": "Identifier",
+            "name": "P"
+          }
+        }
+      ],
+      "ordered": true,
+      "clauses": [
+        {
+          "type": "Destructure",
+          "pattern": {
+            "type": "Tuple",
+            "elements": [
+              {
+                "type": "Identifier",
+                "name": "u"
+              },
+              {
+                "type": "Identifier",
+                "name": "v"
+              }
+            ]
+          },
+          "right": {
+            "type": "Identifier",
+            "name": "(u, v)"
+          }
+        }
+      ]
+    }
+  },
+  "output": "[ (v, u) : (u, v) in P ]",
+  "simplified_ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "SetBuilder",
+      "element": {
+        "type": "Tuple",
+        "elements": [
+          {
+            "type": "Identifier",
+            "name": "v"
+          },
+          {
+            "type": "Identifier",
+            "name": "u"
+          }
+        ]
+      },
+      "bindings": [
+        {
+          "type": "Binding",
+          "variable": {
+            "type": "Identifier",
+            "name": "(u, v)"
+          },
+          "domain": {
+            "type": "Identifier",
+            "name": "P"
+          }
+        }
+      ],
+      "ordered": true,
+      "clauses": [
+        {
+          "type": "Destructure",
+          "pattern": {
+            "type": "Tuple",
+            "elements": [
+              {
+                "type": "Identifier",
+                "name": "u"
+              },
+              {
+                "type": "Identifier",
+                "name": "v"
+              }
+            ]
+          },
+          "right": {
+            "type": "Identifier",
+            "name": "(u, v)"
+          }
+        }
+      ]
+    }
+  },
+  "simplified_output": "[ (v, u) : (u, v) in P ]"
+}

@@ -1,0 +1,143 @@
+{
+  "skip": false,
+  "input": "{ t : t ∈ 0..1..0.5 }",
+  "tokens": [
+    {
+      "type": "Punctuator",
+      "value": "{",
+      "range": [0, 1]
+    },
+    {
+      "type": "Identifier",
+      "value": "t",
+      "range": [2, 3]
+    },
+    {
+      "type": "Punctuator",
+      "value": ":",
+      "range": [4, 5]
+    },
+    {
+      "type": "Identifier",
+      "value": "t",
+      "range": [6, 7]
+    },
+    {
+      "type": "Punctuator",
+      "value": "∈",
+      "range": [8, 9]
+    },
+    {
+      "type": "Numeric",
+      "value": "0",
+      "range": [10, 11]
+    },
+    {
+      "type": "Punctuator",
+      "value": "..",
+      "range": [11, 13]
+    },
+    {
+      "type": "Numeric",
+      "value": "1",
+      "range": [13, 14]
+    },
+    {
+      "type": "Punctuator",
+      "value": "..",
+      "range": [14, 16]
+    },
+    {
+      "type": "Numeric",
+      "value": "0.5",
+      "range": [16, 19]
+    },
+    {
+      "type": "Punctuator",
+      "value": "}",
+      "range": [20, 21]
+    }
+  ],
+  "ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "SetBuilder",
+      "element": {
+        "type": "Identifier",
+        "name": "t"
+      },
+      "bindings": [
+        {
+          "type": "Binding",
+          "variable": {
+            "type": "Identifier",
+            "name": "t"
+          },
+          "domain": {
+            "type": "Range",
+            "start": {
+              "type": "Value",
+              "value": {
+                "value": 0
+              }
+            },
+            "end": {
+              "type": "Value",
+              "value": {
+                "value": 1
+              }
+            },
+            "step": {
+              "type": "Value",
+              "value": {
+                "value": 0.5
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "output": "{ t : t in 0..1..0.5 }",
+  "simplified_ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "SetBuilder",
+      "element": {
+        "type": "Identifier",
+        "name": "t"
+      },
+      "bindings": [
+        {
+          "type": "Binding",
+          "variable": {
+            "type": "Identifier",
+            "name": "t"
+          },
+          "domain": {
+            "type": "Range",
+            "start": {
+              "type": "Value",
+              "value": {
+                "value": 0
+              }
+            },
+            "end": {
+              "type": "Value",
+              "value": {
+                "value": 1
+              }
+            },
+            "step": {
+              "type": "Value",
+              "value": {
+                "value": 0.5
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "simplified_output": "{ t : t in 0..1..0.5 }"
+}

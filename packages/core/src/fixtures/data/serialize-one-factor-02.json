@@ -1,0 +1,93 @@
+{
+  "skip": false,
+  "input": "a - 1 * b",
+  "tokens": [
+    {
+      "type": "Identifier",
+      "value": "a",
+      "range": [0, 1]
+    },
+    {
+      "type": "Punctuator",
+      "value": "-",
+      "range": [2, 3]
+    },
+    {
+      "type": "Numeric",
+      "value": "1",
+      "range": [4, 5]
+    },
+    {
+      "type": "Punctuator",
+      "value": "*",
+      "range": [6, 7]
+    },
+    {
+      "type": "Identifier",
+      "value": "b",
+      "range": [8, 9]
+    }
+  ],
+  "ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "Sum",
+      "terms": [
+        {
+          "type": "Identifier",
+          "name": "a"
+        },
+        {
+          "type": "Product",
+          "factors": [
+            {
+              "type": "Value",
+              "value": {
+                "value": -1
+              }
+            },
+            {
+              "type": "Value",
+              "value": {
+                "value": 1
+              }
+            },
+            {
+              "type": "Identifier",
+              "name": "b"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "output": "a - 1 * b",
+  "simplified_ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "Sum",
+      "terms": [
+        {
+          "type": "Identifier",
+          "name": "a"
+        },
+        {
+          "type": "Product",
+          "factors": [
+            {
+              "type": "Value",
+              "value": {
+                "value": -1
+              }
+            },
+            {
+              "type": "Identifier",
+              "name": "b"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "simplified_output": "a - b"
+}

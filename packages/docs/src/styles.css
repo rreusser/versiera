@@ -1,0 +1,3 @@
+/* Every style of the site: its own, then the editor's (D69), which outranks it at a tie. */
+@import './style.css';
+@import '@versiera/editor/style.css';

@@ -1,0 +1,667 @@
+{
+  "title": "Complex fields",
+  "about": "How a complex field is drawn: the default phase coloring and written fills, color undefined or missing, zero and pole fades, shading, polar and cartesian line families and their style, a fill fitted to a part, opacity, and sliders and sums read by the shader. Each tile labels its configurations.",
+  "covers": [
+    "packages/plot/src/render/webgpu/domain-coloring.ts",
+    "packages/plot/src/render/webgpu/domain-coloring-wgsl.ts",
+    "packages/plot/src/render/webgpu/uniform-layout.ts",
+    "packages/plot/src/render/webgpu/oklab.ts",
+    "packages/plot/src/render/webgpu/range-fit.ts",
+    "packages/plot/src/plot-types/complex-field.ts",
+    "packages/plot/src/plot-types/field-opacity.ts",
+    "packages/core/src/color/"
+  ],
+  "theme": "dark",
+  "columns": 3,
+  "tiles": [
+    {
+      "caption": "Default coloring",
+      "pins": "The default domain coloring of (z² − 1)/(z² + 1): the phase wheel, faint lines of constant modulus and phase, zeros darkened and poles lightened. The strip below is tanh(30z), one color a side: past |x| = 1.46 its imaginary part is a zero of either sign, whose phase must not depend on the sign.",
+      "definition": {
+        "view": {
+          "x-range": [-2, 2],
+          "y-range": [-1.5, 1.5],
+          "aspect": 1
+        },
+        "style": {
+          "grid-major-visible": false,
+          "grid-minor-visible": false,
+          "axis-visible": false,
+          "tick-visible": false,
+          "label-visible": false
+        },
+        "cells": [
+          { "value": "(z^2 - 1) / (z^2 + 1)", "display": { "omit": "y < -1.1" } },
+          { "value": "tanh(30 * z)", "display": { "omit": "y > -1.1" } }
+        ]
+      }
+    },
+    {
+      "caption": "Fill: default, written, fract viridis, unwrapped",
+      "pins": "The default fill and the same colormap(fract(arg / 2π), 'wheel') written out draw the same; viridis through fract runs once round each zero and pole with its seam at phase 0; viridis(arg/2π + 0.5) wraps at the negative reals instead.",
+      "definition": {
+        "view": {
+          "x-range": [-4, 4],
+          "y-range": [-3, 3],
+          "aspect": 1
+        },
+        "style": {
+          "grid-major-visible": false,
+          "grid-minor-visible": false,
+          "axis-visible": false,
+          "tick-visible": false,
+          "label-visible": false
+        },
+        "cells": [
+          {
+            "value": "{ text('default', (-3.9, 2.75)), text('written default', (0.1, 2.75)), text('viridis(fract(arg/2π))', (-3.9, -0.25)), text('viridis(arg/2π + 0.5)', (0.1, -0.25)) }",
+            "display": {
+              "text-anchor": "left",
+              "text-halo-width": 3
+            }
+          },
+          {
+            "value": "((z - (-2 + 1.5 * i))^2 - 1) / ((z - (-2 + 1.5 * i))^2 + 1)",
+            "display": {
+              "omit": "x > 0 || y < 0"
+            }
+          },
+          {
+            "value": "((z - (2 + 1.5 * i))^2 - 1) / ((z - (2 + 1.5 * i))^2 + 1)",
+            "display": {
+              "complex-field-color": "colormap(fract(arg(@value) / (2 * pi)), 'wheel')",
+              "omit": "x < 0 || y < 0"
+            }
+          },
+          {
+            "value": "((z - (-2 + -1.5 * i))^2 - 1) / ((z - (-2 + -1.5 * i))^2 + 1)",
+            "display": {
+              "complex-field-color": "colormap(fract(arg(@value) / (2 * pi)), 'viridis')",
+              "omit": "x > 0 || y > 0"
+            }
+          },
+          {
+            "value": "((z - (2 + -1.5 * i))^2 - 1) / ((z - (2 + -1.5 * i))^2 + 1)",
+            "display": {
+              "complex-field-color": "colormap(arg(@value) / (2 * pi) + 0.5, 'viridis')",
+              "omit": "x < 0 || y > 0"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "caption": "Undefined color, no last value",
+      "pins": "Left, viridis(sqrt(re w)): where the color is undefined the pixel is not drawn, fill nor grid, and the red curve beneath shows through. Right, if(|u| < 1, u²): outside the disc the value is missing and the pixels are transparent.",
+      "definition": {
+        "view": {
+          "x-range": [-4, 4],
+          "y-range": [-3, 3],
+          "aspect": 1
+        },
+        "style": {
+          "grid-major-visible": false,
+          "grid-minor-visible": false,
+          "axis-visible": false,
+          "tick-visible": false,
+          "label-visible": false
+        },
+        "cells": [
+          {
+            "value": "{ text('viridis(sqrt(re w))', (-2, 2.6)), text('if(|u| < 1, u²)', (2, 2.6)) }",
+            "display": {
+              "text-anchor": "center",
+              "text-halo-width": 3
+            }
+          },
+          {
+            "value": "z + 2",
+            "display": {
+              "complex-field-color": "colormap(sqrt(re(@value)), 'viridis')",
+              "omit": "x > 0"
+            }
+          },
+          {
+            "value": "if(abs(z - 2) < 1, (z - 2)^2)",
+            "display": {
+              "omit": "x < 0"
+            }
+          },
+          {
+            "value": "y = sin(3 * x)",
+            "display": {
+              "line-color": "#d62728",
+              "line-width": 3
+            }
+          }
+        ]
+      }
+    },
+    {
+      "caption": "Zero and pole fades",
+      "pins": "complex-field-zero-fade-strength darkens toward each zero, -pole-fade-strength lightens toward each pole: both (default 0.5), zero only, pole only, none; a zero at +0.8 and a pole at −0.8 in each quadrant. In the first, a factor (z − c)^i cuts the plane left of c = −2 + 2.3i: |f| jumps 535-fold there, and neither side may fade as a zero or a pole.",
+      "definition": {
+        "view": {
+          "x-range": [-4, 4],
+          "y-range": [-3, 3],
+          "aspect": 1
+        },
+        "style": {
+          "grid-major-visible": false,
+          "grid-minor-visible": false,
+          "axis-visible": false,
+          "tick-visible": false,
+          "label-visible": false
+        },
+        "cells": [
+          {
+            "value": "{ text('both fades', (-3.9, 2.75)), text('zero fade only', (0.1, 2.75)), text('pole fade only', (-3.9, -0.25)), text('no fades', (0.1, -0.25)) }",
+            "display": {
+              "text-anchor": "left",
+              "text-halo-width": 3
+            }
+          },
+          {
+            "value": "((z - (-2 + 1.5 * i)) - 0.8) / ((z - (-2 + 1.5 * i)) + 0.8) * (z - (-2 + 2.3 * i))^i",
+            "display": {
+              "omit": "x > 0 || y < 0"
+            }
+          },
+          {
+            "value": "((z - (2 + 1.5 * i)) - 0.8) / ((z - (2 + 1.5 * i)) + 0.8)",
+            "display": {
+              "complex-field-pole-fade-strength": 0,
+              "omit": "x < 0 || y < 0"
+            }
+          },
+          {
+            "value": "((z - (-2 + -1.5 * i)) - 0.8) / ((z - (-2 + -1.5 * i)) + 0.8)",
+            "display": {
+              "complex-field-zero-fade-strength": 0,
+              "omit": "x > 0 || y > 0"
+            }
+          },
+          {
+            "value": "((z - (2 + -1.5 * i)) - 0.8) / ((z - (2 + -1.5 * i)) + 0.8)",
+            "display": {
+              "complex-field-zero-fade-strength": 0,
+              "complex-field-pole-fade-strength": 0,
+              "omit": "x < 0 || y > 0"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "caption": "Shading strength and exponent; s → 1.5",
+      "pins": "complex-field-shading-strength 0, s, 3s with -exponent 4, 1, 8 on a fill of re(u²) through viridis: bands move the lightness and keep the hue, 0 is the bare fill; moving s builds nothing.",
+      "moves": {
+        "s": 1.5
+      },
+      "definition": {
+        "view": {
+          "x-range": [-4, 4],
+          "y-range": [-3, 3],
+          "aspect": 1
+        },
+        "style": {
+          "grid-major-visible": false,
+          "grid-minor-visible": false,
+          "axis-visible": false,
+          "tick-visible": false,
+          "label-visible": false
+        },
+        "cells": [
+          {
+            "value": "{ text('strength 0', (-3.9, 2.75)), text('s, exponent 4', (0.1, 2.75)), text('s, exponent 1', (-3.9, -0.25)), text('3s, exponent 8', (0.1, -0.25)) }",
+            "display": {
+              "text-anchor": "left",
+              "text-halo-width": 3
+            }
+          },
+          {
+            "value": "s := 0.5",
+            "slider": {
+              "min": 0,
+              "max": 4
+            }
+          },
+          {
+            "value": "(z - (-2 + 1.5 * i))^2",
+            "display": {
+              "complex-field-color": "colormap(normalize(re(@value), -2, 2), 'viridis')",
+              "complex-field-shading-strength": 0,
+              "omit": "x > 0 || y < 0"
+            }
+          },
+          {
+            "value": "(z - (2 + 1.5 * i))^2",
+            "display": {
+              "complex-field-color": "colormap(normalize(re(@value), -2, 2), 'viridis')",
+              "complex-field-shading-strength": "s",
+              "complex-field-shading-exponent": 4,
+              "omit": "x < 0 || y < 0"
+            }
+          },
+          {
+            "value": "(z - (-2 + -1.5 * i))^2",
+            "display": {
+              "complex-field-color": "colormap(normalize(re(@value), -2, 2), 'viridis')",
+              "complex-field-shading-strength": "s",
+              "complex-field-shading-exponent": 1,
+              "omit": "x > 0 || y > 0"
+            }
+          },
+          {
+            "value": "(z - (2 + -1.5 * i))^2",
+            "display": {
+              "complex-field-color": "colormap(normalize(re(@value), -2, 2), 'viridis')",
+              "complex-field-shading-strength": "3 * s",
+              "complex-field-shading-exponent": 8,
+              "omit": "x < 0 || y > 0"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "caption": "Cartesian grid: colors, widths, halos",
+      "pins": "complex-field-coordinates cartesian on log(u): re lines red and im lines blue, 1.5 px at 0.4 over the phase fill (left); im lines crimson with a 2 px halo on both families (right).",
+      "definition": {
+        "view": {
+          "x-range": [-4, 4],
+          "y-range": [-3, 3],
+          "aspect": 1
+        },
+        "style": {
+          "grid-major-visible": false,
+          "grid-minor-visible": false,
+          "axis-visible": false,
+          "tick-visible": false,
+          "label-visible": false
+        },
+        "cells": [
+          {
+            "value": "{ text('re red, im blue', (-2, 2.6)), text('im crimson, halos 2', (2, 2.6)) }",
+            "display": {
+              "text-anchor": "center",
+              "text-halo-width": 3
+            }
+          },
+          {
+            "value": "log(z + 2)",
+            "display": {
+              "complex-field-coordinates": "cartesian",
+              "complex-field-re-contour-color": "#b3261e",
+              "complex-field-re-contour-opacity": 0.4,
+              "complex-field-re-contour-width": 1.5,
+              "complex-field-im-contour-color": "#1f3fb3",
+              "complex-field-im-contour-opacity": 0.4,
+              "complex-field-im-contour-width": 1.5,
+              "omit": "x > 0"
+            }
+          },
+          {
+            "value": "log(z - 2)",
+            "display": {
+              "complex-field-coordinates": "cartesian",
+              "complex-field-re-contour-color": "#b3261e",
+              "complex-field-re-contour-opacity": 0.4,
+              "complex-field-re-contour-width": 1.5,
+              "complex-field-im-contour-color": "crimson",
+              "complex-field-im-contour-opacity": 0.4,
+              "complex-field-im-contour-width": 1.5,
+              "complex-field-re-contour-halo-width": 2,
+              "complex-field-im-contour-halo-width": 2,
+              "omit": "x < 0"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "caption": "Grid spacing and octaves; s → 10, n → 1",
+      "pins": "Lines alone (fill none) of sin(z) in decades (octave steps 10): -contour-spacing s and -octave-count n read from sliders; moving them redraws with no new shader.",
+      "moves": {
+        "s": 10,
+        "n": 1
+      },
+      "definition": {
+        "view": {
+          "x-range": [-4, 4],
+          "y-range": [-2.5, 2.5],
+          "aspect": 1
+        },
+        "style": {
+          "grid-major-visible": false,
+          "grid-minor-visible": false,
+          "axis-visible": false,
+          "tick-visible": false,
+          "label-visible": false
+        },
+        "cells": [
+          {
+            "value": "{ text('spacing s = 10 px, n = 1 octave', (-3.9, 2.3)) }",
+            "display": {
+              "text-anchor": "left",
+              "text-halo-width": 3
+            }
+          },
+          {
+            "value": "sin(z)",
+            "display": {
+              "complex-field-coordinates": "cartesian",
+              "complex-field-color": "none",
+              "complex-field-octave-steps": 10,
+              "complex-field-octave-count": "n",
+              "complex-field-re-contour-spacing": "s",
+              "complex-field-re-contour-width": 1.5,
+              "complex-field-re-contour-color": "#c2410c",
+              "complex-field-re-contour-opacity": 1,
+              "complex-field-im-contour-spacing": "s",
+              "complex-field-im-contour-width": 1.5,
+              "complex-field-im-contour-color": "#0f766e",
+              "complex-field-im-contour-opacity": 1
+            }
+          },
+          {
+            "value": "s := 2",
+            "slider": {
+              "min": 1,
+              "max": 50
+            }
+          },
+          {
+            "value": "n := 4",
+            "slider": {
+              "min": 1,
+              "max": 8,
+              "step": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "caption": "Line families, one color",
+      "pins": "Two cells of one F(z) = z² − 1, fill none: its re lines alone, 5 px apart or more, and its phase lines alone (left); a fill of one color under the default mag and phase lines (right).",
+      "definition": {
+        "view": {
+          "x-range": [-4, 4],
+          "y-range": [-3, 3],
+          "aspect": 1
+        },
+        "style": {
+          "grid-major-visible": false,
+          "grid-minor-visible": false,
+          "axis-visible": false,
+          "tick-visible": false,
+          "label-visible": false
+        },
+        "cells": [
+          {
+            "value": "{ text('re lines, phase lines', (-2, 2.6)), text('one color', (2, 2.6)) }",
+            "display": {
+              "text-anchor": "center",
+              "text-halo-width": 3
+            }
+          },
+          {
+            "value": "F(z) := z^2 - 1"
+          },
+          {
+            "value": "F(z + 2)",
+            "display": {
+              "complex-field-coordinates": "cartesian",
+              "complex-field-color": "none",
+              "complex-field-re-contour-color": "#e8590c",
+              "complex-field-re-contour-opacity": 1,
+              "complex-field-re-contour-width": 1.5,
+              "complex-field-re-contour-spacing": 5,
+              "complex-field-im-contour-opacity": 0,
+              "omit": "x > 0"
+            }
+          },
+          {
+            "value": "F(z + 2)",
+            "display": {
+              "complex-field-color": "none",
+              "complex-field-mag-contour-opacity": 0,
+              "complex-field-phase-contour-color": "#1c7ed6",
+              "complex-field-phase-contour-opacity": 1,
+              "complex-field-phase-contour-width": 1.5,
+              "complex-field-phase-contour-spacing": 7,
+              "omit": "x > 0"
+            }
+          },
+          {
+            "value": "F(z - 2)",
+            "display": {
+              "complex-field-color": "#2a9d8f",
+              "omit": "x < 0"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "caption": "Part fill, fitted; a → 2.5",
+      "pins": "A fill of re(w) through spectral, centered and fitted on the GPU to the values in view, unshaded and unfaded, under cartesian lines; moving a refits with no frame drawn on an old range and builds nothing.",
+      "moves": {
+        "a": 2.5
+      },
+      "definition": {
+        "view": {
+          "x-range": [-2, 2],
+          "y-range": [-1.5, 1.5],
+          "aspect": 1
+        },
+        "style": {
+          "grid-major-visible": false,
+          "grid-minor-visible": false,
+          "axis-visible": false,
+          "tick-visible": false,
+          "label-visible": false
+        },
+        "cells": [
+          {
+            "value": "{ text('spectral(centered(re w))', (-1.95, 1.35)) }",
+            "display": {
+              "text-anchor": "left",
+              "text-halo-width": 3
+            }
+          },
+          {
+            "value": "a := 1",
+            "slider": {
+              "min": -3,
+              "max": 3
+            }
+          },
+          {
+            "value": "z^3 - a * z",
+            "display": {
+              "complex-field-coordinates": "cartesian",
+              "complex-field-color": "colormap(centered(re(@value)), 'spectral')",
+              "complex-field-shading-strength": 0,
+              "complex-field-zero-fade-strength": 0,
+              "complex-field-pole-fade-strength": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "caption": "Opacity over the plane",
+      "pins": "complex-field-opacity min(1, log|w|²): the field fades out where |w| is near 1, over a red curve drawn beneath, fill and lines together.",
+      "definition": {
+        "view": {
+          "x-range": [-4, 4],
+          "y-range": [-3, 3]
+        },
+        "style": {
+          "grid-major-visible": false,
+          "grid-minor-visible": false,
+          "axis-visible": false,
+          "tick-visible": false,
+          "label-visible": false
+        },
+        "cells": [
+          {
+            "value": "{ text('opacity min(1, log|w|²)', (-3.9, 2.7)) }",
+            "display": {
+              "text-anchor": "left",
+              "text-halo-width": 3
+            }
+          },
+          {
+            "value": "(z - 1) / (z + 1 - i)",
+            "display": {
+              "complex-field-opacity": "min(1, log(abs(@value))^2)"
+            }
+          },
+          {
+            "value": "y = 2 * sin(3 * x)",
+            "display": {
+              "line-width": 3,
+              "line-color": "#d62728"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "caption": "Sliders in the shader; b → 0.5, a → 1.2, n → 6",
+      "pins": "Sliders read from uniforms, nothing recompiled: (u² − bi)/(u² + 1) with zeros sliding along the diagonal; u² − a² from a = −0.8, squared as a·a so a negative a draws; re(u)ⁿ + i·im(u) with n an integer slider, defined for negative re u.",
+      "moves": {
+        "b": 0.5,
+        "a": 1.2,
+        "n": 6
+      },
+      "steps": 3,
+      "definition": {
+        "view": {
+          "x-range": [-4, 4],
+          "y-range": [-3, 3],
+          "aspect": 1
+        },
+        "style": {
+          "grid-major-visible": false,
+          "grid-minor-visible": false,
+          "axis-visible": false,
+          "tick-visible": false,
+          "label-visible": false
+        },
+        "cells": [
+          {
+            "value": "{ text('b = 0.5', (-2.6666666666666665, 2.6)), text('a = 1.2, from −0.8', (0, 2.6)), text('n = 6, from 3', (2.6666666666666665, 2.6)) }",
+            "display": {
+              "text-anchor": "center",
+              "text-halo-width": 3
+            }
+          },
+          {
+            "value": "b := 1.42",
+            "slider": {
+              "min": 0,
+              "max": 2
+            }
+          },
+          {
+            "value": "a := -0.8",
+            "slider": {
+              "min": -1.5,
+              "max": 1.5
+            }
+          },
+          {
+            "value": "n := 3",
+            "slider": {
+              "min": 0,
+              "max": 7,
+              "step": 1
+            }
+          },
+          {
+            "value": "((z - -2.6667) * (z - -2.6667) - b * i) / ((z - -2.6667) * (z - -2.6667) + 1)",
+            "display": {
+              "omit": "x > -1.3333"
+            }
+          },
+          {
+            "value": "(z - 0.0000) * (z - 0.0000) - a * a",
+            "display": {
+              "omit": "x < -1.3333 || x > 1.3333"
+            }
+          },
+          {
+            "value": "re((z - 2.6667))^n + i * im((z - 2.6667))",
+            "display": {
+              "omit": "x < 1.3333"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "caption": "Sums on the GPU; n → 24, h → 3",
+      "pins": "A complex sum as a shader loop whose end n and step h are uniforms: Σ uᵏ/k over 1..n (left; zeros gather on the unit circle) and over 1..25..h (right; zeros repeat every 1/h turn); moving them builds nothing.",
+      "moves": {
+        "n": 24,
+        "h": 3
+      },
+      "steps": 4,
+      "definition": {
+        "view": {
+          "x-range": [-4, 4],
+          "y-range": [-3, 3],
+          "aspect": 1
+        },
+        "style": {
+          "grid-major-visible": false,
+          "grid-minor-visible": false,
+          "axis-visible": false,
+          "tick-visible": false,
+          "label-visible": false
+        },
+        "cells": [
+          {
+            "value": "{ text('Σ over 1..n', (-2, 2.6)), text('Σ over 1..25..h', (2, 2.6)) }",
+            "display": {
+              "text-anchor": "center",
+              "text-halo-width": 3
+            }
+          },
+          {
+            "value": "n := 6",
+            "slider": {
+              "min": 0,
+              "max": 60,
+              "step": 1
+            }
+          },
+          {
+            "value": "h := 2",
+            "slider": {
+              "min": 1,
+              "max": 4,
+              "step": 1
+            }
+          },
+          {
+            "value": "sum((z + 2)^k / k, k in 1..n)",
+            "display": {
+              "omit": "x > 0"
+            }
+          },
+          {
+            "value": "sum((z - 2)^k / k, k in 1..25..h)",
+            "display": {
+              "omit": "x < 0"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

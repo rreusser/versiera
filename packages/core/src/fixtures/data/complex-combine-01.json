@@ -1,0 +1,107 @@
+{
+  "skip": false,
+  "input": "(1 + 2i) + (3 + 4i)",
+  "tokens": [
+    {
+      "type": "Punctuator",
+      "value": "(",
+      "range": [0, 1]
+    },
+    {
+      "type": "Numeric",
+      "value": "1",
+      "range": [1, 2]
+    },
+    {
+      "type": "Punctuator",
+      "value": "+",
+      "range": [3, 4]
+    },
+    {
+      "type": "Imaginary",
+      "value": "2i",
+      "range": [5, 7]
+    },
+    {
+      "type": "Punctuator",
+      "value": ")",
+      "range": [7, 8]
+    },
+    {
+      "type": "Punctuator",
+      "value": "+",
+      "range": [9, 10]
+    },
+    {
+      "type": "Punctuator",
+      "value": "(",
+      "range": [11, 12]
+    },
+    {
+      "type": "Numeric",
+      "value": "3",
+      "range": [12, 13]
+    },
+    {
+      "type": "Punctuator",
+      "value": "+",
+      "range": [14, 15]
+    },
+    {
+      "type": "Imaginary",
+      "value": "4i",
+      "range": [16, 18]
+    },
+    {
+      "type": "Punctuator",
+      "value": ")",
+      "range": [18, 19]
+    }
+  ],
+  "ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "Sum",
+      "terms": [
+        {
+          "type": "Value",
+          "value": {
+            "value": 1
+          }
+        },
+        {
+          "type": "Value",
+          "value": {
+            "re": 0,
+            "im": 2
+          }
+        },
+        {
+          "type": "Value",
+          "value": {
+            "value": 3
+          }
+        },
+        {
+          "type": "Value",
+          "value": {
+            "re": 0,
+            "im": 4
+          }
+        }
+      ]
+    }
+  },
+  "output": "1 + 2i + 3 + 4i",
+  "simplified_ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "Value",
+      "value": {
+        "re": 4,
+        "im": 6
+      }
+    }
+  },
+  "simplified_output": "4 + 6i"
+}

@@ -1,0 +1,141 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      # The npm version is pinned in package.json engines.npm (ticket
+      # 0098); other npm versions write the lockfile differently.
+      - run: npm run setup:npm
+
+      - run: npm ci
+
+      # Packages consume each other through built dist, so build before
+      # testing. mathlib-extended in particular must be built: its raw
+      # @stdlib/* imports do not resolve from source under tsx.
+      - run: npm run build:libs
+
+      - run: npm test
+
+      # Bundle size budget (ticket 0084): each package's built JS, a
+      # one-curve page, and the docs core; lazy chunks stay lazy.
+      - run: npm run size
+
+  # The pixel suite (D23 A4, ticket 2429): the plot's test sheets and the
+  # docs' integration cases, drawn by headless Chromium on SwiftShader
+  # (software WebGPU) and compared with packages/plot/test/sheets/images/
+  # and packages/docs/test/images/. The baselines are
+  # recorded on macOS arm64; x86-64 Linux draws them within tolerance
+  # (ticket 0531). Then the smoke run (D23 A4, ticket 2424): every docs
+  # example, guide figure and fixture drawn and its sliders moved, with no
+  # picture compared.
+  images:
+    runs-on: ubuntu-latest
+    # A hung GPU never holds the runner (ticket 0971).
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm run setup:npm
+
+      - run: npm ci
+
+      - run: npm run build:libs
+
+      # Chromium's headless shell (it carries SwiftShader) and its system
+      # libraries, at the version the lockfile's Playwright expects.
+      - run: npx playwright install --with-deps --only-shell chromium
+
+      - run: npm run test:images
+
+      - run: npm run test:smoke
+
+      # The Cells editor's layout stays still while typing (ticket 0618).
+      - run: npm run test:editor-layout
+      - run: npm run test:pick
+      - run: npm run test:embed
+      # Plots come back when the browser loses the GPU device (ticket 2607).
+      - run: npm run test:device-loss
+
+      # @versiera/tex's walker against KaTeX's own rendering, every KaTeX
+      # command (ticket 0624): a KaTeX upgrade fails here, not in a picture.
+      - run: npm run test:katex
+
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: image-test-output
+          path: |
+            packages/docs/test-output/images/*.png
+            packages/plot/test-output/sheets/*.png
+            packages/docs/test-output/katex-battery/*.png
+          if-no-files-found: ignore
+
+  # Docs site deploy (ticket 0029). Runs only for pushes to main, and only
+  # after `test` passes. The one-time repository setting this needs
+  # (Settings → Pages → Source: GitHub Actions) is documented in
+  # docs/conventions.md, "Docs site deploy".
+  docs-build:
+    needs: test
+    # Never from the public mirror (ticket 2885): the site is versiera.xyz.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository != 'rreusser/versiera'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm run setup:npm
+
+      - run: npm ci
+
+      # prebuild runs build:libs; the site consumes math and plot dist.
+      # The site's addresses are paths under the Pages subpath, the repository's name
+      # (`DOCS_BASE`, ticket 2513): the build writes each route's
+      # index.html and a 404.html, since Pages has no fallback of its own.
+      # An example's page names its absolute URL and preview image for
+      # link previews (`DOCS_SITE_URL`, ticket 2699).
+      - run: npm run build --workspace=packages/docs
+        env:
+          DOCS_BASE: /${{ github.event.repository.name }}/
+          DOCS_SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: packages/docs/dist
+
+  docs-deploy:
+    needs: docs-build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    # One deploy at a time; let an in-flight deploy finish.
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

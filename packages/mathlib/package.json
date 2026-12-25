@@ -1,0 +1,41 @@
+{
+  "name": "@versiera/mathlib",
+  "version": "1.0.0",
+  "description": "versiera's core math functions, and the interface a library of functions implements",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/main.js",
+  "types": "./dist/main.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/main.d.ts",
+      "import": "./dist/main.js",
+      "default": "./dist/main.js"
+    },
+    "./numerics": {
+      "types": "./dist/numerics/main.d.ts",
+      "import": "./dist/numerics/main.js",
+      "default": "./dist/numerics/main.js"
+    }
+  },
+  "files": [
+    "dist",
+    "!dist/**/*.test.*"
+  ],
+  "scripts": {
+    "build": "tsc && node ../../scripts/strip-comments.mjs . && node ../../scripts/third-party-notices.mjs .",
+    "test:lint": "eslint . --ext .ts --cache --cache-strategy content --cache-location node_modules/.cache/eslint/",
+    "test:types": "tsc --noEmit --incremental --tsBuildInfoFile node_modules/.cache/tsc/noemit.tsbuildinfo",
+    "test:unit": "node ../../scripts/test-unit.mjs",
+    "lint:fix": "eslint . --ext .ts --fix && prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",
+    "test": "npm run test:lint && npm run test:types && npm run test:unit",
+    "prepublishOnly": "npm run test && npm run build"
+  },
+  "keywords": [
+    "math",
+    "complex",
+    "wgsl"
+  ],
+  "author": "Ricky Reusser",
+  "license": "MIT"
+}

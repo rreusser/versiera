@@ -1,0 +1,65 @@
+{
+  "skip": false,
+  "input": "5 - 4i",
+  "tokens": [
+    {
+      "type": "Numeric",
+      "value": "5",
+      "range": [0, 1]
+    },
+    {
+      "type": "Punctuator",
+      "value": "-",
+      "range": [2, 3]
+    },
+    {
+      "type": "Imaginary",
+      "value": "4i",
+      "range": [4, 6]
+    }
+  ],
+  "ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "Sum",
+      "terms": [
+        {
+          "type": "Value",
+          "value": {
+            "value": 5
+          }
+        },
+        {
+          "type": "Product",
+          "factors": [
+            {
+              "type": "Value",
+              "value": {
+                "value": -1
+              }
+            },
+            {
+              "type": "Value",
+              "value": {
+                "re": 0,
+                "im": 4
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "output": "5 - 4i",
+  "simplified_ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "Value",
+      "value": {
+        "re": 5,
+        "im": -4
+      }
+    }
+  },
+  "simplified_output": "5 - 4i"
+}

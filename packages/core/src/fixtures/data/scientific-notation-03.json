@@ -1,0 +1,31 @@
+{
+  "skip": false,
+  "input": ".5e7",
+  "tokens": [
+    {
+      "type": "Numeric",
+      "value": ".5e7",
+      "range": [0, 4]
+    }
+  ],
+  "ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "Value",
+      "value": {
+        "value": 5000000
+      }
+    }
+  },
+  "output": "5000000",
+  "simplified_ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "Value",
+      "value": {
+        "value": 5000000
+      }
+    }
+  },
+  "simplified_output": "5000000"
+}

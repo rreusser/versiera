@@ -1,0 +1,1314 @@
+{
+  "title": "Marks",
+  "about": "Points, shapes and arrows: every marker shape and size, borders, halos and handles, values per point and per member, fills and outlines and their opacities, translucent neighbours, regions, omit on polygons, arrows. Each tile labels its configurations in the plot.",
+  "covers": [
+    "packages/plot/src/render/webgpu/points.ts",
+    "packages/plot/src/render/webgpu/uniform-layout.ts",
+    "packages/plot/src/render/webgpu/shapes.ts",
+    "packages/plot/src/plot-types/points.ts",
+    "packages/plot/src/plot-types/shapes.ts",
+    "packages/plot/src/plot-types/line-heads.ts",
+    "packages/plot/src/plot-types/halo.ts",
+    "packages/plot/src/plot-types/per-element.ts",
+    "packages/plot/src/plot-types/region.ts",
+    "packages/plot/src/plot-types/condition-region.ts",
+    "packages/plot/src/plot-types/region-style.ts",
+    "packages/plot/src/render/webgpu/condition-region.ts",
+    "packages/core/src/compiler/region-field.ts",
+    "packages/plot/src/render/webgpu/mesh-fill.ts",
+    "packages/core/src/evaluator/region.ts"
+  ],
+  "theme": "dark",
+  "columns": 3,
+  "pick": true,
+  "tiles": [
+    {
+      "caption": "Marker shapes × sizes",
+      "pins": "Every point-shape at sizes 4 to 26 px, one set per shape with its size per point: each shape about as heavy as the circle of its size, centered on its point, in the palette's next color.",
+      "definition": {
+        "view": {
+          "x-range": [-3.3, 4.6],
+          "y-range": [-0.6, 8.1]
+        },
+        "style": {
+          "grid-major-visible": false,
+          "grid-minor-visible": false,
+          "axis-visible": false,
+          "tick-visible": false,
+          "label-visible": false
+        },
+        "cells": [
+          {
+            "value": "{ (k, 7) : k in 0..4 }",
+            "display": {
+              "point-shape": "circle",
+              "point-size": "4 + 5.5 * k"
+            }
+          },
+          {
+            "value": "{ (k, 6) : k in 0..4 }",
+            "display": {
+              "point-shape": "square",
+              "point-size": "4 + 5.5 * k"
+            }
+          },
+          {
+            "value": "{ (k, 5) : k in 0..4 }",
+            "display": {
+              "point-shape": "diamond",
+              "point-size": "4 + 5.5 * k"
+            }
+          },
+          {
+            "value": "{ (k, 4) : k in 0..4 }",
+            "display": {
+              "point-shape": "triangle",
+              "point-size": "4 + 5.5 * k"
+            }
+          },
+          {
+            "value": "{ (k, 3) : k in 0..4 }",
+            "display": {
+              "point-shape": "triangle-down",
+              "point-size": "4 + 5.5 * k"
+            }
+          },
+          {
+            "value": "{ (k, 2) : k in 0..4 }",
+            "display": {
+              "point-shape": "cross",
+              "point-size": "4 + 5.5 * k"
+            }
+          },
+          {
+            "value": "{ (k, 1) : k in 0..4 }",
+            "display": {
+              "point-shape": "plus",
+              "point-size": "4 + 5.5 * k"
+            }
+          },
+          {
+            "value": "{ (k, 0) : k in 0..4 }",
+            "display": {
+              "point-shape": "star",
+              "point-size": "4 + 5.5 * k"
+            }
+          },
+          {
+            "value": "{ text('circle', (-0.5, 7)), text('square', (-0.5, 6)), text('diamond', (-0.5, 5)), text('triangle', (-0.5, 4)), text('triangle-down', (-0.5, 3)), text('cross', (-0.5, 2)), text('plus', (-0.5, 1)), text('star', (-0.5, 0)) }",
+            "display": {
+              "text-anchor": "right"
+            }
+          },
+          {
+            "value": "{ text('4', (0, 7.48)), text('9.5', (1, 7.48)), text('15', (2, 7.48)), text('20.5', (3, 7.48)), text('26', (4, 7.48)) }",
+            "display": {
+              "text-anchor": "bottom",
+              "text-size": 11
+            }
+          },
+          {
+            "value": "{ text('point-size', (-0.5, 7.48)) }",
+            "display": {
+              "text-anchor": "bottom-right",
+              "text-size": 11
+            }
+          }
+        ]
+      }
+    },
+    {
+      "caption": "Borders, halos, handles",
+      "pins": "point-line-width and a per-point point-line-color; point-halo-width in the background color, cutting the line beneath, and a colored halo; a point that reads a slider is a handle (white ring, dark edge) in its own color and shape, and draggable: false draws a plain marker.",
+      "definition": {
+        "view": {
+          "x-range": [-3.9, 4.6],
+          "y-range": [-0.6, 5.6]
+        },
+        "style": {
+          "grid-major-visible": false,
+          "grid-minor-visible": false,
+          "axis-visible": false,
+          "tick-visible": false,
+          "label-visible": false
+        },
+        "cells": [
+          {
+            "value": "a := 0",
+            "slider": {
+              "min": -1,
+              "max": 5
+            }
+          },
+          {
+            "value": "b := 2",
+            "slider": {
+              "min": -1,
+              "max": 5
+            }
+          },
+          {
+            "value": "c := 4",
+            "slider": {
+              "min": -1,
+              "max": 5
+            }
+          },
+          {
+            "value": "d := 0",
+            "slider": {
+              "min": -1,
+              "max": 5
+            }
+          },
+          {
+            "value": "{ (k, 5) : k in 0..4 }",
+            "display": {
+              "point-size": 20,
+              "point-line-color": "#ffffff",
+              "point-line-width": "1.5 * k"
+            }
+          },
+          {
+            "value": "{ (k, 4) : k in 0..4 }",
+            "display": {
+              "point-shape": "square",
+              "point-size": 20,
+              "point-color": "#555555",
+              "point-line-width": 3,
+              "point-line-color": "oklch(0.75, 0.15, 72 * k)"
+            }
+          },
+          {
+            "value": "segment((-0.4, 3), (4.4, 3))",
+            "display": {
+              "line-width": 3,
+              "line-color": "#999999"
+            }
+          },
+          {
+            "value": "{ (k, 3) : k in 0..4 }",
+            "display": {
+              "point-shape": "diamond",
+              "point-size": 18,
+              "point-halo-width": "2 * k"
+            }
+          },
+          {
+            "value": "segment((-0.4, 2), (4.4, 2))",
+            "display": {
+              "line-width": 3,
+              "line-color": "#999999"
+            }
+          },
+          {
+            "value": "{ (k, 2) : k in 0..4 }",
+            "display": {
+              "point-shape": "star",
+              "point-size": 20,
+              "point-halo-width": 3,
+              "point-halo-color": "#ffcc00"
+            }
+          },
+          {
+            "value": "segment((-0.4, 1), (4.4, 1))",
+            "display": {
+              "line-width": 3,
+              "line-color": "#999999"
+            }
+          },
+          {
+            "value": "(a, 1)",
+            "display": {
+              "point-size": 14
+            }
+          },
+          {
+            "value": "(b, 1)",
+            "display": {
+              "point-size": 14,
+              "point-color": "#e63946"
+            }
+          },
+          {
+            "value": "(c, 1)",
+            "display": {
+              "point-size": 16,
+              "point-shape": "square"
+            }
+          },
+          {
+            "value": "(d, 0)",
+            "display": {
+              "point-size": 14,
+              "point-draggable": false
+            }
+          },
+          {
+            "value": "{ text('line 0, 1.5 … 6 px', (-0.5, 5)), text('line color per k', (-0.5, 4)), text('halo 0, 2 … 8 px', (-0.5, 3)), text('halo 3 px, #ffcc00', (-0.5, 2)), text('handles (read a slider)', (-0.5, 1)), text('draggable: false', (-0.5, 0)) }",
+            "display": {
+              "text-anchor": "right"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "caption": "Per point: color, size, opacity; a → 0.4",
+      "pins": "A color, a size and an opacity per point of a stepped set: a range fitted over the whole set, a pinned range that re-colors as a moves, an undefined color that takes fallback's gray and leaves the fitted range, an opacity that fades fill and ring together (not folded into the color), an undefined opacity that inherits 1; moving a builds nothing.",
+      "moves": {
+        "a": 0.4
+      },
+      "definition": {
+        "view": {
+          "x-range": [-5.4, 5.4],
+          "y-range": [-0.45, 5.85]
+        },
+        "style": {
+          "grid-major-visible": false,
+          "grid-minor-visible": false,
+          "axis-visible": false,
+          "tick-visible": false,
+          "label-visible": false
+        },
+        "cells": [
+          {
+            "value": "a := 1",
+            "slider": {
+              "min": 0,
+              "max": 2
+            }
+          },
+          {
+            "value": "{ (k/2 - 5, 5) : k in 0..20..1 }",
+            "display": {
+              "point-size": "4 + k/2",
+              "point-color": "colormap(normalize(k), 'viridis')"
+            }
+          },
+          {
+            "value": "{ (k/2 - 5, 4) : k in 0..20..1 }",
+            "display": {
+              "point-shape": "square",
+              "point-size": 12,
+              "point-color": "colormap(normalize(sin(a*k/3), -1, 1), 'coolwarm')"
+            }
+          },
+          {
+            "value": "{ (k/2 - 5, 3) : k in 0..20..1 }",
+            "display": {
+              "point-shape": "diamond",
+              "point-size": 12,
+              "point-color": "fallback(colormap(normalize(sqrt(k - 10)), 'plasma'), color('#999999'))"
+            }
+          },
+          {
+            "value": "{ (k/2 - 5, 2) : k in 0..20..1 }",
+            "display": {
+              "point-size": 14,
+              "point-color": "#2e86c1",
+              "point-opacity": "k / 20"
+            }
+          },
+          {
+            "value": "{ (k/2 - 5, 1) : k in 0..20..1 }",
+            "display": {
+              "point-size": 14,
+              "point-color": "#ffffff",
+              "point-line-color": "#b5298a",
+              "point-line-width": 3,
+              "point-opacity": "a * k / 20"
+            }
+          },
+          {
+            "value": "{ (k/2 - 5, 0) : k in 0..20..1 }",
+            "display": {
+              "point-shape": "diamond",
+              "point-size": 14,
+              "point-color": "#8fbf2f",
+              "point-opacity": "sqrt(k - 10) / 3.2"
+            }
+          },
+          {
+            "value": "{ text('size 4 + k/2, viridis(normalize(k))', (-5.25, 5.45)), text('coolwarm(normalize(sin(a·k/3), −1, 1))', (-5.25, 4.45)), text('plasma(normalize(sqrt(k − 10))), else gray', (-5.25, 3.45)), text('opacity k/20', (-5.25, 2.45)), text('white, 3 px ring, opacity a·k/20', (-5.25, 1.45)), text('opacity sqrt(k − 10)/3.2: 1 for k < 10, 0 at 10', (-5.25, 0.45)) }",
+            "display": {
+              "text-anchor": "left",
+              "text-size": 11
+            }
+          }
+        ]
+      }
+    },
+    {
+      "caption": "A large set, overlaps, a big marker",
+      "pins": "5000 points of one set with a color per point (one draw, sunflower order kept); seven translucent markers of one set that overlap (each composites over the one before); a 48 px star, in a list with a point at 1e17, which once took it along.",
+      "definition": {
+        "view": {
+          "x-range": [-2.6, 4.6],
+          "y-range": [-2.7, 2.7],
+          "aspect": 1
+        },
+        "style": {
+          "grid-major-visible": false,
+          "grid-minor-visible": false,
+          "axis-visible": false,
+          "tick-visible": false,
+          "label-visible": false
+        },
+        "cells": [
+          {
+            "value": "{ (sqrt(k) / 30 * cos(2.4 * k), sqrt(k) / 30 * sin(2.4 * k)) : k in 1..5000 }",
+            "display": {
+              "point-size": 3,
+              "point-color": "colormap(normalize(k), 'sinebow')"
+            }
+          },
+          {
+            "value": "{ (3.3, 2.1 - 0.35 * k) : k in 0..6 }",
+            "display": {
+              "point-size": 26,
+              "point-color": "#e76f51",
+              "point-opacity": 0.5
+            }
+          },
+          {
+            "value": "[(3.3, -1.9), (1e17, 0)]",
+            "display": {
+              "point-size": 48,
+              "point-shape": "star",
+              "point-color": "#f4a261"
+            }
+          },
+          {
+            "value": "{ text('5000 points, 3 px, sinebow(k)', (-2.5, 2.55)) }",
+            "display": {
+              "text-anchor": "left",
+              "text-size": 11
+            }
+          },
+          {
+            "value": "{ text('opacity 0.5', (3.3, 2.45)) }",
+            "display": {
+              "text-anchor": "bottom",
+              "text-size": 11
+            }
+          },
+          {
+            "value": "{ text('48 px', (3.75, -1.9)) }",
+            "display": {
+              "text-anchor": "left",
+              "text-size": 11
+            }
+          }
+        ]
+      }
+    },
+    {
+      "caption": "Shape parts; a → 0.3",
+      "pins": "A circle's and a polygon's outline and fill, each at its own opacity: a tint under a solid outline, a disc with no outline, -opacity halving both; per polygon of a set, its own number of vertices (3 to 8), three opacities and a fill color; moving a scales the fills and builds nothing.",
+      "moves": {
+        "a": 0.3
+      },
+      "definition": {
+        "view": {
+          "x-range": [-1.3, 6.7],
+          "y-range": [-3.45, 2.55],
+          "aspect": 1
+        },
+        "style": {
+          "grid-major-visible": false,
+          "grid-minor-visible": false,
+          "axis-visible": false,
+          "tick-visible": false,
+          "label-visible": false
+        },
+        "cells": [
+          {
+            "value": "a := 1",
+            "slider": {
+              "min": 0,
+              "max": 1
+            }
+          },
+          {
+            "value": "circle((0, 0), 0.9)",
+            "display": {
+              "circle-fill-opacity": 0.2,
+              "circle-line-width": 3
+            }
+          },
+          {
+            "value": "circle((2.6, 0), 0.9)",
+            "display": {
+              "circle-fill-color": "#2a9d8f",
+              "circle-fill-opacity": 1,
+              "circle-line-width": 6,
+              "circle-line-opacity": 0
+            }
+          },
+          {
+            "value": "circle((5.2, 0), 0.9)",
+            "display": {
+              "circle-line-color": "#e9c46a",
+              "circle-line-width": 6,
+              "circle-fill-color": "#2a9d8f",
+              "circle-fill-opacity": 1,
+              "circle-opacity": 0.5
+            }
+          },
+          {
+            "value": "{ polygon([ (1.2 * k - 0.45 + 0.5 * sin(2 * pi * j / (k + 3)), -1.9 + 0.5 * cos(2 * pi * j / (k + 3))) : j in 1..k + 3 ]) : k in 0..5..1 }",
+            "display": {
+              "polygon-line-width": 3,
+              "polygon-line-opacity": "1 - k/5",
+              "polygon-fill-color": "colormap(normalize(k), 'viridis')",
+              "polygon-fill-opacity": "a * (0.2 + 0.8 * k/5)",
+              "polygon-opacity": "0.5 + 0.1 * k"
+            }
+          },
+          {
+            "value": "{ text('fill-opacity 0.2', (0, 1.1)), text('line-opacity 0', (2.6, 1.1)), text('opacity 0.5', (5.2, 1.1)) }",
+            "display": {
+              "text-anchor": "bottom",
+              "text-size": 11
+            }
+          },
+          {
+            "value": "{ text('line-opacity 1 − k/5, opacity 0.5 + 0.1k', (-1.1, -2.75)), text('fill viridis(k), fill-opacity a·(0.2 + 0.8k/5)', (-1.1, -3.15)) }",
+            "display": {
+              "text-anchor": "left",
+              "text-size": 11
+            }
+          }
+        ]
+      }
+    },
+    {
+      "caption": "Circles and polygons, aspect 1",
+      "pins": "Filled and outlined circles and polygons: a polygon from a list, a concave one and a self-crossing star (even-odd: the star's middle is a hole, or not, as today), circles whose radius is per member, a disc with a thick outline; with aspect 1 a circle is round. Along the top a polygon with vertices at 1e17 and down the left a circle of radius 1e8, each with an even fill and regular dashes, as small ones have; the polygon's hole reaches as far and is empty. Rings of one polygon: a hole wound the other way and closed twice, an island in it that is filled, dashes that fit each ring.",
+      "definition": {
+        "view": {
+          "x-range": [-1.5, 8.5],
+          "y-range": [-3.3, 4.2],
+          "aspect": 1
+        },
+        "style": {
+          "grid-major-visible": false,
+          "grid-minor-visible": false,
+          "axis-visible": false,
+          "tick-visible": false,
+          "label-visible": false
+        },
+        "cells": [
+          {
+            "value": "polygon([(-0.5, 3.5), (1e17, 3.5), (-0.5, 1e17)], [(5, 3.85), (5, 1e16), (1e16, 3.85)])",
+            "display": {
+              "polygon-fill-opacity": 0.3,
+              "polygon-line-dash": "dashed"
+            }
+          },
+          {
+            "value": "circle((-1e8 - 1.2, 0), 1e8)",
+            "display": {
+              "circle-fill-opacity": 0.3,
+              "circle-line-dash": "dashed"
+            }
+          },
+          {
+            "value": "circle((0, 1.5), 1)",
+            "display": {
+              "circle-fill-color": "#2a9d8f",
+              "circle-fill-opacity": 1,
+              "circle-opacity": 0.5,
+              "circle-line-color": "#264653"
+            }
+          },
+          {
+            "value": "polygon([(2, 0.2), (4, 0.2), (3, 2)])",
+            "display": {
+              "polygon-fill-color": "#e9c46a",
+              "polygon-fill-opacity": 1,
+              "polygon-line-width": 0
+            }
+          },
+          {
+            "value": "polygon([ (7 + cos(t), 1.5 + sin(t)) : t in 0..2*pi..pi/3 ])",
+            "display": {
+              "polygon-fill-color": "#e9c46a",
+              "polygon-fill-opacity": 1,
+              "polygon-opacity": 0.6,
+              "polygon-line-width": 2.5
+            }
+          },
+          {
+            "value": "polygon([(-1, -0.5), (0.4, -0.5), (0.4, -1), (1.2, -0.1), (0.4, 0.8), (0.4, 0.3), (-1, 0.3)])",
+            "display": {
+              "polygon-fill-color": "#f4a261",
+              "polygon-fill-opacity": 1,
+              "polygon-line-color": "#e76f51",
+              "polygon-line-width": 1.5
+            }
+          },
+          {
+            "value": "polygon([(4.9, 2.5), (5.49, 0.69), (3.95, 1.81), (5.85, 1.81), (4.31, 0.69)])",
+            "display": {
+              "polygon-fill-color": "#e76f51",
+              "polygon-fill-opacity": 1,
+              "polygon-line-width": 1
+            }
+          },
+          {
+            "value": "polygon([(5.4, -0.85), (7.8, -0.85), (7.8, 0.25), (5.4, 0.25)], [(5.8, -0.6), (5.8, 0), (7.4, 0), (7.4, -0.6), (5.8, -0.6)], [(6.2, -0.45), (7, -0.45), (6.6, -0.12)])",
+            "display": {
+              "polygon-fill-opacity": 0.5,
+              "polygon-line-dash": "dashed"
+            }
+          },
+          {
+            "value": "{ circle((k, -1.8), 0.15*k) : k in 1..5..1 }",
+            "display": {
+              "circle-line-width": 1.5,
+              "circle-fill-opacity": 0.2
+            }
+          },
+          {
+            "value": "circle((7, -1.6), 0.6)",
+            "display": {
+              "circle-fill-color": "#264653",
+              "circle-fill-opacity": 1,
+              "circle-line-color": "#e9c46a",
+              "circle-line-width": 4
+            }
+          },
+          {
+            "value": "{ text('opacity 0.5', (0, 2.6)), text('fill, no line', (3, 2.1)), text('self-crossing', (4.9, 2.6)), text('list, 0.6', (7, 2.6)), text('rings', (4.95, -0.4)) }",
+            "display": {
+              "text-anchor": "bottom",
+              "text-size": 11
+            }
+          },
+          {
+            "value": "{ text('concave', (0.1, -1.1)), text('r = 0.15k, fill 0.2', (3, -2.65)), text('4 px line', (7, -2.3)) }",
+            "display": {
+              "text-anchor": "top",
+              "text-size": 11
+            }
+          }
+        ]
+      }
+    },
+    {
+      "caption": "Translucent neighbors, aspect free",
+      "pins": "Translucent fills of separate cells and of one set overlap and blend; members of one set that share an edge blend as one shape, with no seam along the edge, where each once blended its antialiased edge over the other's; a wide translucent outline that crosses itself shows no darker crossings; a translucent outline over a fill; with the aspect free a circle is an ellipse in the view's units.",
+      "guard": "2227",
+      "definition": {
+        "view": {
+          "x-range": [-0.8, 9.4],
+          "y-range": [-1.2, 4.5]
+        },
+        "style": {
+          "grid-major-visible": false,
+          "grid-minor-visible": false,
+          "axis-visible": false,
+          "tick-visible": false,
+          "label-visible": false
+        },
+        "cells": [
+          {
+            "value": "circle((1, 2.6), 1.1)",
+            "display": {
+              "circle-fill-color": "#e63946",
+              "circle-fill-opacity": 0.35,
+              "circle-line-width": 1.5
+            }
+          },
+          {
+            "value": "circle((2.2, 2.6), 1.1)",
+            "display": {
+              "circle-fill-color": "#2a9d8f",
+              "circle-fill-opacity": 0.35,
+              "circle-line-width": 1.5
+            }
+          },
+          {
+            "value": "circle((1.6, 1.6), 1.1)",
+            "display": {
+              "circle-fill-color": "#457b9d",
+              "circle-fill-opacity": 0.35,
+              "circle-line-width": 1.5
+            }
+          },
+          {
+            "value": "{ polygon([(4 + 0.6 * k, 1.2), (5.4 + 0.6 * k, 1.2), (4.7 + 0.6 * k, 3.4)]) : k in 0..3 }",
+            "display": {
+              "polygon-fill-color": "#e9c46a",
+              "polygon-fill-opacity": 0.35,
+              "polygon-line-width": 1
+            }
+          },
+          {
+            "value": "polygon([ (8.2 + 0.75 * sin(4 * pi * j / 5), 2.3 + 0.75 * cos(4 * pi * j / 5)) : j in 0..4 ])",
+            "display": {
+              "polygon-fill-opacity": 0,
+              "polygon-line-width": 6,
+              "polygon-line-opacity": 0.5,
+              "polygon-line-color": "#f4a261"
+            }
+          },
+          {
+            "value": "polygon([(4.2, -0.6), (5.4, -0.6), (5.4, 0.6), (4.2, 0.6)])",
+            "display": {
+              "polygon-fill-color": "#264653",
+              "polygon-fill-opacity": 1,
+              "polygon-line-width": 0
+            }
+          },
+          {
+            "value": "circle((5.4, 0), 0.6)",
+            "display": {
+              "circle-line-width": 8,
+              "circle-line-opacity": 0.5,
+              "circle-fill-opacity": 0.3,
+              "circle-line-color": "#a8dadc",
+              "circle-fill-color": "#a8dadc"
+            }
+          },
+          {
+            "value": "{ text('3 cells, fill 0.35', (1.6, 3.9)), text('one set, fill 0.35', (5.5, 3.6)) }",
+            "display": {
+              "text-anchor": "bottom",
+              "text-size": 11
+            }
+          },
+          {
+            "value": "{ text('6 px at 0.5', (8.2, 1.35)) }",
+            "display": {
+              "text-anchor": "top",
+              "text-size": 11
+            }
+          },
+          {
+            "value": "{ polygon([(7.95 + 0.15 * m, -1.05), (8.1 + 0.15 * m, -1.05), (8.3 + 0.15 * m, 0.45), (8.15 + 0.15 * m, 0.45)]) : m in 0..5 }",
+            "display": {
+              "polygon-fill-color": "#ffd166",
+              "polygon-fill-opacity": 0.5,
+              "polygon-line-width": 0
+            }
+          },
+          {
+            "value": "{ text('joined', (8.57, 0.55)) }",
+            "display": {
+              "text-anchor": "bottom",
+              "text-size": 11
+            }
+          },
+          {
+            "value": "{ text('8 px at 0.5', (6.15, 0)) }",
+            "display": {
+              "text-anchor": "left",
+              "text-size": 11
+            }
+          },
+          {
+            "value": "{ text('aspect free: circles are ellipses', (-0.6, -0.8)) }",
+            "display": {
+              "text-anchor": "left",
+              "text-size": 11
+            }
+          }
+        ]
+      }
+    },
+    {
+      "caption": "Regions; b → 6.28, a → 8",
+      "pins": "Regions: sets of points over two intervals filled (tickets 1356, 1403): the region between sin and cos up to b, written with min and max, filled on both sides of where the curves cross; the first lobe of sin, `0 <= y <= sin(x)` up to b, ends at π because an interval whose upper end is below its lower end is empty; a disc swept to angle a, which folds over itself past 2π and stays one flat shade with only its outer circle as boundary (no radius at the seam); the image of a square under z^(b/3); a region with a hole where its element is undefined. Moving b and a re-runs the regions' lattices and builds nothing.",
+      "moves": {
+        "b": 6.28,
+        "a": 8
+      },
+      "definition": {
+        "view": {
+          "x-range": [-1.4, 7.0],
+          "y-range": [-3.5, 3.3]
+        },
+        "style": {
+          "grid-major-visible": false,
+          "grid-minor-visible": false,
+          "axis-visible": false,
+          "tick-visible": false,
+          "label-visible": false
+        },
+        "cells": [
+          {
+            "value": "b := 4.5",
+            "slider": {
+              "min": 0.5,
+              "max": 6.28
+            }
+          },
+          {
+            "value": "a := 2",
+            "slider": {
+              "min": 0,
+              "max": 9
+            }
+          },
+          {
+            "value": "{ (x, y) : 0 <= x <= b, min(sin(x), cos(x)) + 1.9 <= y <= max(sin(x), cos(x)) + 1.9 }",
+            "display": {
+              "region-fill-color": "#2a9d8f",
+              "region-fill-opacity": 0.45,
+              "region-line-width": 0
+            }
+          },
+          {
+            "value": "y = sin(x) + 1.9",
+            "display": {
+              "line-color": "#e76f51",
+              "line-width": 2.5
+            }
+          },
+          {
+            "value": "y = cos(x) + 1.9",
+            "display": {
+              "line-color": "#4c8cd9",
+              "line-width": 2.5
+            }
+          },
+          {
+            "value": "g(t) := 0.3 + exp(-2 * (t - 4.5)^2) - 3.3"
+          },
+          {
+            "value": "{ text('between sin and cos, 0 to b: min <= y <= max', (-1.3, 3.1)), text('0 <= y <= sin(x), 0 to b', (-1.3, 0.05)) }",
+            "display": {
+              "text-anchor": "left",
+              "text-size": 11
+            }
+          },
+          {
+            "value": "{ (x + 1.9, y - 0.35) : 0 <= x <= b, 0 <= y <= 0.6 * sin(x) }",
+            "display": {
+              "region-fill-color": "#e76f51",
+              "region-line-color": "#e76f51"
+            }
+          },
+          {
+            "value": "{ (u*cos(v), u*sin(v) - 2.2) : 0 <= u <= 1, 0 <= v <= a }",
+            "display": {
+              "region-fill-color": "#2a9d8f",
+              "region-fill-opacity": 0.5,
+              "region-line-color": "#264653"
+            }
+          },
+          {
+            "value": "{ 0.6*(u + v*i)^(b/3) + (2.6 - 3.4*i) : 0 <= u <= 1, 0 <= v <= 1 }",
+            "display": {
+              "region-fill-color": "#e9c46a",
+              "region-fill-opacity": 0.6,
+              "region-line-color": "#e76f51",
+              "region-line-width": 1.5
+            }
+          },
+          {
+            "value": "{ (t, if((t - 5.4)^2 + (s - 0.5)^2 > 0.06, -3.3 + s * (g(t) + 3.3))) : 3.8 <= t <= 6.9, 0 <= s <= 1 }",
+            "display": {
+              "region-fill-color": "#4c8cd9",
+              "region-fill-opacity": 0.7,
+              "region-line-width": 1
+            }
+          },
+          {
+            "value": "{ text('folds past 2π: one shade', (-1.3, -0.75)), text('z^(b/3)', (2.1, -0.75)), text('a hole', (4.6, -0.75)) }",
+            "display": {
+              "text-anchor": "left",
+              "text-size": 11
+            }
+          }
+        ]
+      }
+    },
+    {
+      "caption": "Regions by condition; a → 2.6",
+      "pins": "A cell that is a condition in the axes is a region, found per pixel (ticket 1005): a half disc has one outline, with nothing along the edge that `&&` cuts away; `||` and `!`; the area under a curve up to a, written `0 <= x <= a && 0 <= y <= f(x)`, empty where f is negative; `sqrt` ends at x = 0 with an edge there; `floor` jumps with an edge at each step; a pole is an edge; a strip thinner than a pixel keeps both its edges; a halo follows the outline of a union, sharp corner and all; a fill color over the plane, its range fitted to the region alone (ticket 2787); a dashed boundary, one outline from three sides, that follows a; `omit` cuts a hole with no line. `{ (x, y) : c }` is the region c. Moving a builds nothing.",
+      "moves": {
+        "a": 2.6
+      },
+      "definition": {
+        "view": {
+          "x-range": [-6, 6],
+          "y-range": [-4.5, 4.5]
+        },
+        "style": {
+          "grid-major-visible": false,
+          "grid-minor-visible": false,
+          "axis-visible": false,
+          "tick-visible": false,
+          "label-visible": false
+        },
+        "cells": [
+          {
+            "value": "a := 1",
+            "slider": {
+              "min": 0,
+              "max": 4
+            }
+          },
+          {
+            "value": "(x + 4.7)^2 + (y - 2.9)^2 < 1 && y > 2.9",
+            "display": {
+              "region-line-width": 6
+            }
+          },
+          {
+            "value": "max(abs(x + 1.8), abs(y - 3)) < 1 && (x < -1.8 || y < 3)",
+            "display": {
+              "region-line-width": 4
+            }
+          },
+          {
+            "value": "{ (x, y) : abs(x - 1.2) < 1, 2.2 < y < 4, !(abs(x - 1.2) < 0.5) }"
+          },
+          {
+            "value": "0 <= x - 2.7 <= a && 0 <= y - 2.9 <= sin(1.5 * (x - 2.7))",
+            "display": {
+              "region-line-dash": "dashed"
+            }
+          },
+          {
+            "value": "(x + 5.5) < 2 && y > -1.2 && y + 0.9 < sqrt(x + 5.2)",
+            "display": {
+              "region-line-width": 4
+            }
+          },
+          {
+            "value": "abs(x + 1.8) < 1.1 && y > -1.2 && y + 0.6 < 0.5 * floor(2 * (x + 1.8))",
+            "display": {
+              "region-line-width": 3
+            }
+          },
+          {
+            "value": "abs(x - 1.2) < 1 && -1.2 < y < 0.9 && 0.1 / (x - 1.2) < 0.3"
+          },
+          {
+            "value": "2.7 <= x <= 5.7 && 0 <= y + 1 <= 1.6 * exp(-4 * (x - 4.2)^2)"
+          },
+          {
+            "value": "(x + 4.9)^2 + (y + 3.2)^2 < 0.5 || (x + 4)^2 + (y + 3.2)^2 < 0.5",
+            "display": {
+              "region-line-halo-width": 4,
+              "region-line-halo-color": "#e9c46a"
+            }
+          },
+          {
+            "value": "abs(x + 1.4) + abs(y + 3.2) < 1",
+            "display": {
+              "region-fill-color": "colormap(normalize(x), 'viridis')",
+              "region-fill-opacity": "0.4 + 0.6 * (y + 3.2)^2"
+            }
+          },
+          {
+            "value": "(x - 1.7)^2 + (y + 3.2)^2 < 0.9",
+            "display": {
+              "omit": "(x - 1.7)^2 + (y + 3.2)^2 < 0.2",
+              "region-fill-opacity": 0.7
+            }
+          },
+          {
+            "value": "y + 3.9 < 4 * (x - 3.4) && y + 3.9 > 2.6 * (x - 3.4) && y < -2.4",
+            "display": {
+              "region-line-width": 5
+            }
+          },
+          {
+            "value": "[text('&&', (-4.7, 2.5)), text('||', (-1.8, 1.8)), text('!', (1.2, 1.95)), text('to a', (4.2, 2.5)), text('sqrt', (-4.5, -1.45)), text('floor', (-1.8, -1.45)), text('a pole', (1.2, -1.45)), text('thin tails', (4.2, -1.45)), text('halo', (-4.45, -4.2)), text('color, opacity', (-1.4, -4.35)), text('omit', (1.7, -4.3)), text('sharp', (3.9, -4.2))]",
+            "display": {
+              "text-size": 11
+            }
+          }
+        ]
+      }
+    },
+    {
+      "caption": "omit on polygons; a → 3",
+      "pins": "display.omit on a polygon: a condition on x and y is a display-not-per-sample warning and is not applied (the pale rectangle is whole); a condition on the vertex set's parameter leaves those vertices out, so the top edge is a chord; moving a re-runs both and builds nothing.",
+      "moves": {
+        "a": 3
+      },
+      "definition": {
+        "view": {
+          "x-range": [-4, 4],
+          "y-range": [-0.06, 0.56]
+        },
+        "style": {
+          "grid-major-visible": false,
+          "grid-minor-visible": false,
+          "axis-visible": false,
+          "tick-visible": false,
+          "label-visible": false
+        },
+        "cells": [
+          {
+            "value": "a := 1.5",
+            "slider": {
+              "min": 0.2,
+              "max": 3.5
+            }
+          },
+          {
+            "value": "f(t) := exp(-t^2 / 2) / sqrt(2 * pi)"
+          },
+          {
+            "value": "polygon([(-a, 0), (a, 0), (a, 0.45), (-a, 0.45)])",
+            "display": {
+              "polygon-fill-opacity": 1,
+              "polygon-opacity": 0.2,
+              "polygon-line-width": 0,
+              "omit": "y > f(x)"
+            }
+          },
+          {
+            "value": "polygon(join([(a, 0), (-a, 0)], [ (a * s, f(a * s)) : s in -1..1..0.05 ]))",
+            "display": {
+              "polygon-fill-opacity": 1,
+              "polygon-opacity": 0.4,
+              "polygon-line-width": 0,
+              "omit": "abs(s) < 0.5"
+            }
+          },
+          {
+            "value": "y = f(x)",
+            "display": {
+              "line-width": 2
+            }
+          },
+          {
+            "value": "{ text('pale: omit y > f(x) is not applied', (-3.9, 0.52)), text('dark: omit abs(s) < 0.5 cuts a chord', (-3.9, 0.485)) }",
+            "display": {
+              "text-anchor": "left",
+              "text-size": 11
+            }
+          }
+        ]
+      }
+    },
+    {
+      "caption": "Color per member; a → 0.5",
+      "pins": "A color expression per member of a set of circles, polygons (fill and line) and segments with heads (the head takes the segment's color); a one-color expression on markers and a circle's fill; a fill that reads x or y varies across each drawing, per pixel: an opacity ramp that runs through polygons sharing edges with no seam, a color with the member's own number in circles, and one triangle; moving a re-colors and builds nothing.",
+      "moves": {
+        "a": 0.5
+      },
+      "definition": {
+        "view": {
+          "x-range": [-0.5, 6.5],
+          "y-range": [-3.6, 3.35]
+        },
+        "style": {
+          "grid-major-visible": false,
+          "grid-minor-visible": false,
+          "axis-visible": false,
+          "tick-visible": false,
+          "label-visible": false
+        },
+        "cells": [
+          {
+            "value": "a := 0",
+            "slider": {
+              "min": 0,
+              "max": 1
+            }
+          },
+          {
+            "value": "{ circle((k, 2.4), 0.35) : k in 1..5..1 }",
+            "display": {
+              "circle-line-width": 4,
+              "circle-line-color": "colormap(normalize(k), 'viridis')"
+            }
+          },
+          {
+            "value": "{ polygon([(k, 0.9), (k + 0.8, 0.9), (k + 0.4, 1.6)]) : k in 0.6..4.6..1 }",
+            "display": {
+              "polygon-line-color": "colormap(normalize(k, -1, 5), 'magma')",
+              "polygon-fill-color": "colormap(normalize(k, -1, 5), 'magma')",
+              "polygon-fill-opacity": 1,
+              "polygon-line-width": 0
+            }
+          },
+          {
+            "value": "{ segment((m + 1, -0.9), (m + 1, 0.2)) : m in 0..4..1 }",
+            "display": {
+              "line-head": "end",
+              "line-width": 3,
+              "line-color": "oklch(0.7, 0.15, 72 * m + 360 * a)"
+            }
+          },
+          {
+            "value": "{ (k + 1, -1.7) : k in 0..3 }",
+            "display": {
+              "point-size": 18,
+              "point-line-color": "black",
+              "point-line-width": 2,
+              "point-color": "oklch(0.75, 0.15, 360 * a)"
+            }
+          },
+          {
+            "value": "circle((5.2, -1.7), 0.38)",
+            "display": {
+              "circle-line-color": "black",
+              "circle-fill-color": "interpolateOklab(color('white'), color('crimson'), a)",
+              "circle-fill-opacity": 1
+            }
+          },
+          {
+            "value": "{ polygon([(k, -3.4), (k + 1, -3.4), (k + 1, -2.7), (k, -2.7)]) : k in 0..2 }",
+            "display": {
+              "polygon-fill-color": "#8338ec",
+              "polygon-fill-opacity": "x / 3 + a * (y + 2.7)",
+              "polygon-line-width": 0
+            }
+          },
+          {
+            "value": "{ circle((k, -3.05), 0.36) : k in 3.6..4.4..0.8 }",
+            "display": {
+              "circle-fill-color": "oklch(0.7, 0.15, 90 * k + 180 * (x - k) + 180 * a)",
+              "circle-fill-opacity": 1,
+              "circle-line-width": 0
+            }
+          },
+          {
+            "value": "polygon([(5, -3.4), (6.2, -3.4), (5.6, -2.7)])",
+            "display": {
+              "polygon-fill-color": "colormap(normalize(y, -3.4, -2.7) - a, 'viridis')",
+              "polygon-fill-opacity": 1,
+              "polygon-line-width": 0
+            }
+          },
+          {
+            "value": "{ text('circle-line-color viridis(normalize(k))', (-0.4, 3.05)), text('polygon magma(normalize(k, −1, 5))', (-0.4, 1.85)), text('line-color oklch(…, 72m + 360a), heads', (-0.4, 0.45)), text('one color oklch(…, 360a); oklab(white, crimson, a)', (-0.4, -1.15)), text('fill reads x, y: opacity x/3; hue by k and x; viridis(y)', (-0.4, -2.45)) }",
+            "display": {
+              "text-anchor": "left",
+              "text-size": 11
+            }
+          }
+        ]
+      }
+    },
+    {
+      "caption": "Arrows; a → −1.5",
+      "pins": "A field of arrows from one set; an arrow that follows a slider; heads at both ends of a translucent segment (head and shaft overlap with no darker patch); head size and line width together; a faint line through (0, 0), a segment with ends at ±1e17 that was once clipped away; moving a builds nothing.",
+      "moves": {
+        "a": -1.5
+      },
+      "definition": {
+        "view": {
+          "x-range": [-3.67, 3.67],
+          "y-range": [-2.75, 2.75],
+          "aspect": 1
+        },
+        "style": {
+          "grid-major-visible": false,
+          "grid-minor-visible": false,
+          "axis-visible": false,
+          "tick-visible": false,
+          "label-visible": false
+        },
+        "cells": [
+          {
+            "value": "segment((-1e17, 5e16), (1e17, -5e16))",
+            "display": {
+              "line-opacity": 0.5
+            }
+          },
+          {
+            "value": "a := 1",
+            "slider": {
+              "min": -2,
+              "max": 2
+            }
+          },
+          {
+            "value": "{ segment((m, n), (m - n/4, n + m/4)) : m in -3..1..1, n in -1..2..1 }",
+            "display": {
+              "line-head": "end",
+              "line-color": "#8a8a8a",
+              "line-width": 1.5,
+              "line-head-size": 8
+            }
+          },
+          {
+            "value": "segment((0, 0), (1, a))",
+            "display": {
+              "line-head": "end",
+              "line-color": "#c0392b",
+              "line-width": 3,
+              "line-head-size": 14
+            }
+          },
+          {
+            "value": "segment((-3.4, -2.4), (1.4, -2.4))",
+            "display": {
+              "line-head": "both",
+              "line-color": "#2a9d8f",
+              "line-opacity": 0.6,
+              "line-width": 4
+            }
+          },
+          {
+            "value": "{ segment((2.0, 2 - 1.25 * j), (3.4, 2 - 1.25 * j)) : j in 0..3 }",
+            "display": {
+              "line-head": "end",
+              "line-width": "1 + 1.5 * j",
+              "line-head-size": "6 + 6 * j",
+              "line-color": "#e9c46a"
+            }
+          },
+          {
+            "value": "{ text('width 1, head 6', (2.0, 2.38)), text('width 2.5, head 12', (2.0, 1.13)), text('width 4, head 18', (2.0, -0.12)), text('width 5.5, head 24', (2.0, -1.37)) }",
+            "display": {
+              "text-anchor": "left",
+              "text-size": 10
+            }
+          },
+          {
+            "value": "{ text('both ends, opacity 0.6', (-3.4, -2.0)) }",
+            "display": {
+              "text-anchor": "left",
+              "text-size": 10
+            }
+          }
+        ]
+      }
+    },
+    {
+      "caption": "Halos on marks; h → 5",
+      "pins": "Halos h wide, in the background color, over stripes: a self-crossing curve (no darker patch at the crossing; it covers y = x/2 and the stripes, later cells, drawn beneath), a segment and its head, a dashed line (round each dash), a circle and a polygon outline, a marker, per member of a set of points and of circles (k = 0 has none); moving h builds nothing.",
+      "moves": {
+        "h": 5
+      },
+      "definition": {
+        "view": {
+          "x-range": [-4, 4],
+          "y-range": [-3.1, 3]
+        },
+        "style": {
+          "grid-major-visible": false,
+          "grid-minor-visible": false,
+          "axis-visible": false,
+          "tick-visible": false,
+          "label-visible": false
+        },
+        "cells": [
+          {
+            "value": "h := 3",
+            "slider": {
+              "min": 0,
+              "max": 6
+            }
+          },
+          {
+            "value": "y = x / 2",
+            "display": {
+              "line-width": 2
+            }
+          },
+          {
+            "value": "{ (2.4 * sin(t), 1.6 * sin(2 * t)) : 0 <= t <= 2 * pi }",
+            "display": {
+              "line-width": 2.5,
+              "line-halo-width": "h"
+            }
+          },
+          {
+            "value": "circle((2.6, -1.8), 0.7)",
+            "display": {
+              "circle-line-halo-width": "h",
+              "circle-fill-opacity": 0.3
+            }
+          },
+          {
+            "value": "polygon([(-3.4, -2.4), (-2, -2.4), (-2.7, -1.2)])",
+            "display": {
+              "polygon-fill-opacity": 0,
+              "polygon-line-halo-width": "h"
+            }
+          },
+          {
+            "value": "(-1, 2)",
+            "display": {
+              "point-size": 12,
+              "point-halo-width": "h"
+            }
+          },
+          {
+            "value": "segment((0.5, 2.4), (2.6, 1.4))",
+            "display": {
+              "line-head": "end",
+              "line-head-size": 14,
+              "line-halo-width": "h"
+            }
+          },
+          {
+            "value": "y = -2.6",
+            "display": {
+              "line-dash": [10, 6],
+              "line-halo-width": "h"
+            }
+          },
+          {
+            "value": "{ (k - 0.6, 2.6) : k in 1..3 }",
+            "display": {
+              "point-size": "6 + 2 * k",
+              "point-color": "#ff8800",
+              "point-halo-width": "h * k / 3"
+            }
+          },
+          {
+            "value": "{ circle((k - 3.4, 0.8), 0.25) : k in 0..1 }",
+            "display": {
+              "circle-line-halo-width": "h * k",
+              "circle-line-color": "#00ffaa"
+            }
+          },
+          {
+            "value": "{ text('point', (-1.35, 2)) }",
+            "display": {
+              "text-anchor": "right",
+              "text-size": 11,
+              "text-halo-width": 3
+            }
+          },
+          {
+            "value": "{ text('h·k/3', (2.75, 2.6)), text('circle', (3.4, -1.8)) }",
+            "display": {
+              "text-anchor": "left",
+              "text-size": 11,
+              "text-halo-width": 3
+            }
+          },
+          {
+            "value": "{ text('polygon', (-2.7, -1.05)), text('halo h·k, k = 0, 1', (-2.9, 1.2)) }",
+            "display": {
+              "text-anchor": "bottom",
+              "text-size": 11,
+              "text-halo-width": 3
+            }
+          },
+          {
+            "value": "{ text('dashed', (-3.9, -2.85)) }",
+            "display": {
+              "text-anchor": "left",
+              "text-size": 11,
+              "text-halo-width": 3
+            }
+          },
+          {
+            "value": "{ y = 2 * x + k / 2 : k in -16..16 }",
+            "display": {
+              "line-width": 3,
+              "line-color": "#3d5a80"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

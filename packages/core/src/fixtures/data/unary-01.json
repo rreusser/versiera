@@ -1,0 +1,52 @@
+{
+  "skip": false,
+  "input": "+-2",
+  "tokens": [
+    {
+      "type": "Punctuator",
+      "value": "+",
+      "range": [0, 1]
+    },
+    {
+      "type": "Punctuator",
+      "value": "-",
+      "range": [1, 2]
+    },
+    {
+      "type": "Numeric",
+      "value": "2",
+      "range": [2, 3]
+    }
+  ],
+  "ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "Product",
+      "factors": [
+        {
+          "type": "Value",
+          "value": {
+            "value": -1
+          }
+        },
+        {
+          "type": "Value",
+          "value": {
+            "value": 2
+          }
+        }
+      ]
+    }
+  },
+  "output": "-2",
+  "simplified_ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "Value",
+      "value": {
+        "value": -2
+      }
+    }
+  },
+  "simplified_output": "-2"
+}

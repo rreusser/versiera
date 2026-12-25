@@ -1,0 +1,55 @@
+{
+  "skip": false,
+  "input": "x + foo9",
+  "tokens": [
+    {
+      "type": "Identifier",
+      "value": "x",
+      "range": [0, 1]
+    },
+    {
+      "type": "Punctuator",
+      "value": "+",
+      "range": [2, 3]
+    },
+    {
+      "type": "Identifier",
+      "value": "foo9",
+      "range": [4, 8]
+    }
+  ],
+  "ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "Sum",
+      "terms": [
+        {
+          "type": "Identifier",
+          "name": "x"
+        },
+        {
+          "type": "Identifier",
+          "name": "foo9"
+        }
+      ]
+    }
+  },
+  "output": "x + foo9",
+  "simplified_ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "Sum",
+      "terms": [
+        {
+          "type": "Identifier",
+          "name": "x"
+        },
+        {
+          "type": "Identifier",
+          "name": "foo9"
+        }
+      ]
+    }
+  },
+  "simplified_output": "x + foo9"
+}

@@ -1,0 +1,73 @@
+{
+  "skip": false,
+  "input": "||x||",
+  "tokens": [
+    {
+      "type": "Punctuator",
+      "value": "||",
+      "range": [0, 2]
+    },
+    {
+      "type": "Identifier",
+      "value": "x",
+      "range": [2, 3]
+    },
+    {
+      "type": "Punctuator",
+      "value": "||",
+      "range": [3, 5]
+    }
+  ],
+  "ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "CallExpression",
+      "callee": {
+        "type": "Identifier",
+        "name": "abs"
+      },
+      "args": [
+        {
+          "type": "CallExpression",
+          "callee": {
+            "type": "Identifier",
+            "name": "abs"
+          },
+          "args": [
+            {
+              "type": "Identifier",
+              "name": "x"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "output": "abs(abs(x))",
+  "simplified_ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "CallExpression",
+      "callee": {
+        "type": "Identifier",
+        "name": "abs"
+      },
+      "args": [
+        {
+          "type": "CallExpression",
+          "callee": {
+            "type": "Identifier",
+            "name": "abs"
+          },
+          "args": [
+            {
+              "type": "Identifier",
+              "name": "x"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "simplified_output": "abs(abs(x))"
+}

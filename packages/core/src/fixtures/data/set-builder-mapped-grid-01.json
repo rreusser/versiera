@@ -1,0 +1,341 @@
+{
+  "skip": false,
+  "input": "{ exp(u + v*i) : -1 <= u <= 1, -pi <= v <= pi }",
+  "tokens": [
+    {
+      "type": "Punctuator",
+      "value": "{",
+      "range": [0, 1]
+    },
+    {
+      "type": "Identifier",
+      "value": "exp",
+      "range": [2, 5]
+    },
+    {
+      "type": "Punctuator",
+      "value": "(",
+      "range": [5, 6]
+    },
+    {
+      "type": "Identifier",
+      "value": "u",
+      "range": [6, 7]
+    },
+    {
+      "type": "Punctuator",
+      "value": "+",
+      "range": [8, 9]
+    },
+    {
+      "type": "Identifier",
+      "value": "v",
+      "range": [10, 11]
+    },
+    {
+      "type": "Punctuator",
+      "value": "*",
+      "range": [11, 12]
+    },
+    {
+      "type": "Imaginary",
+      "value": "i",
+      "range": [12, 13]
+    },
+    {
+      "type": "Punctuator",
+      "value": ")",
+      "range": [13, 14]
+    },
+    {
+      "type": "Punctuator",
+      "value": ":",
+      "range": [15, 16]
+    },
+    {
+      "type": "Punctuator",
+      "value": "-",
+      "range": [17, 18]
+    },
+    {
+      "type": "Numeric",
+      "value": "1",
+      "range": [18, 19]
+    },
+    {
+      "type": "Punctuator",
+      "value": "<=",
+      "range": [20, 22]
+    },
+    {
+      "type": "Identifier",
+      "value": "u",
+      "range": [23, 24]
+    },
+    {
+      "type": "Punctuator",
+      "value": "<=",
+      "range": [25, 27]
+    },
+    {
+      "type": "Numeric",
+      "value": "1",
+      "range": [28, 29]
+    },
+    {
+      "type": "Punctuator",
+      "value": ",",
+      "range": [29, 30]
+    },
+    {
+      "type": "Punctuator",
+      "value": "-",
+      "range": [31, 32]
+    },
+    {
+      "type": "Identifier",
+      "value": "pi",
+      "range": [32, 34]
+    },
+    {
+      "type": "Punctuator",
+      "value": "<=",
+      "range": [35, 37]
+    },
+    {
+      "type": "Identifier",
+      "value": "v",
+      "range": [38, 39]
+    },
+    {
+      "type": "Punctuator",
+      "value": "<=",
+      "range": [40, 42]
+    },
+    {
+      "type": "Identifier",
+      "value": "pi",
+      "range": [43, 45]
+    },
+    {
+      "type": "Punctuator",
+      "value": "}",
+      "range": [46, 47]
+    }
+  ],
+  "ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "SetBuilder",
+      "element": {
+        "type": "CallExpression",
+        "callee": {
+          "type": "Identifier",
+          "name": "exp"
+        },
+        "args": [
+          {
+            "type": "Sum",
+            "terms": [
+              {
+                "type": "Identifier",
+                "name": "u"
+              },
+              {
+                "type": "Product",
+                "factors": [
+                  {
+                    "type": "Identifier",
+                    "name": "v"
+                  },
+                  {
+                    "type": "Value",
+                    "value": {
+                      "re": 0,
+                      "im": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "bindings": [
+        {
+          "type": "Binding",
+          "variable": {
+            "type": "Identifier",
+            "name": "u"
+          },
+          "domain": {
+            "type": "Range",
+            "start": {
+              "type": "Product",
+              "factors": [
+                {
+                  "type": "Value",
+                  "value": {
+                    "value": -1
+                  }
+                },
+                {
+                  "type": "Value",
+                  "value": {
+                    "value": 1
+                  }
+                }
+              ]
+            },
+            "end": {
+              "type": "Value",
+              "value": {
+                "value": 1
+              }
+            }
+          },
+          "interval": {
+            "openStart": false,
+            "openEnd": false
+          }
+        },
+        {
+          "type": "Binding",
+          "variable": {
+            "type": "Identifier",
+            "name": "v"
+          },
+          "domain": {
+            "type": "Range",
+            "start": {
+              "type": "Product",
+              "factors": [
+                {
+                  "type": "Value",
+                  "value": {
+                    "value": -1
+                  }
+                },
+                {
+                  "type": "Identifier",
+                  "name": "pi"
+                }
+              ]
+            },
+            "end": {
+              "type": "Identifier",
+              "name": "pi"
+            }
+          },
+          "interval": {
+            "openStart": false,
+            "openEnd": false
+          }
+        }
+      ]
+    }
+  },
+  "output": "{ exp(u + v * i) : -1 <= u <= 1, -pi <= v <= pi }",
+  "simplified_ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "SetBuilder",
+      "element": {
+        "type": "CallExpression",
+        "callee": {
+          "type": "Identifier",
+          "name": "exp"
+        },
+        "args": [
+          {
+            "type": "Sum",
+            "terms": [
+              {
+                "type": "Identifier",
+                "name": "u"
+              },
+              {
+                "type": "Product",
+                "factors": [
+                  {
+                    "type": "Value",
+                    "value": {
+                      "re": 0,
+                      "im": 1
+                    }
+                  },
+                  {
+                    "type": "Identifier",
+                    "name": "v"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "bindings": [
+        {
+          "type": "Binding",
+          "variable": {
+            "type": "Identifier",
+            "name": "u"
+          },
+          "domain": {
+            "type": "Range",
+            "start": {
+              "type": "Value",
+              "value": {
+                "value": -1
+              }
+            },
+            "end": {
+              "type": "Value",
+              "value": {
+                "value": 1
+              }
+            }
+          },
+          "interval": {
+            "openStart": false,
+            "openEnd": false
+          }
+        },
+        {
+          "type": "Binding",
+          "variable": {
+            "type": "Identifier",
+            "name": "v"
+          },
+          "domain": {
+            "type": "Range",
+            "start": {
+              "type": "Product",
+              "factors": [
+                {
+                  "type": "Value",
+                  "value": {
+                    "value": -1
+                  }
+                },
+                {
+                  "type": "Identifier",
+                  "name": "pi"
+                }
+              ]
+            },
+            "end": {
+              "type": "Identifier",
+              "name": "pi"
+            }
+          },
+          "interval": {
+            "openStart": false,
+            "openEnd": false
+          }
+        }
+      ]
+    }
+  },
+  "simplified_output": "{ exp(u + i * v) : -1 <= u <= 1, -pi <= v <= pi }"
+}

@@ -1,0 +1,33 @@
+{
+  "skip": false,
+  "input": "3i",
+  "tokens": [
+    {
+      "type": "Imaginary",
+      "value": "3i",
+      "range": [0, 2]
+    }
+  ],
+  "ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "Value",
+      "value": {
+        "re": 0,
+        "im": 3
+      }
+    }
+  },
+  "output": "3i",
+  "simplified_ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "Value",
+      "value": {
+        "re": 0,
+        "im": 3
+      }
+    }
+  },
+  "simplified_output": "3i"
+}

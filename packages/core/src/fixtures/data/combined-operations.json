@@ -1,0 +1,216 @@
+{
+  "skip": false,
+  "input": "-5**2+a-7/(32-cos(5))",
+  "tokens": [
+    {
+      "type": "Punctuator",
+      "value": "-",
+      "range": [0, 1]
+    },
+    {
+      "type": "Numeric",
+      "value": "5",
+      "range": [1, 2]
+    },
+    {
+      "type": "Punctuator",
+      "value": "**",
+      "range": [2, 4]
+    },
+    {
+      "type": "Numeric",
+      "value": "2",
+      "range": [4, 5]
+    },
+    {
+      "type": "Punctuator",
+      "value": "+",
+      "range": [5, 6]
+    },
+    {
+      "type": "Identifier",
+      "value": "a",
+      "range": [6, 7]
+    },
+    {
+      "type": "Punctuator",
+      "value": "-",
+      "range": [7, 8]
+    },
+    {
+      "type": "Numeric",
+      "value": "7",
+      "range": [8, 9]
+    },
+    {
+      "type": "Punctuator",
+      "value": "/",
+      "range": [9, 10]
+    },
+    {
+      "type": "Punctuator",
+      "value": "(",
+      "range": [10, 11]
+    },
+    {
+      "type": "Numeric",
+      "value": "32",
+      "range": [11, 13]
+    },
+    {
+      "type": "Punctuator",
+      "value": "-",
+      "range": [13, 14]
+    },
+    {
+      "type": "Identifier",
+      "value": "cos",
+      "range": [14, 17]
+    },
+    {
+      "type": "Punctuator",
+      "value": "(",
+      "range": [17, 18]
+    },
+    {
+      "type": "Numeric",
+      "value": "5",
+      "range": [18, 19]
+    },
+    {
+      "type": "Punctuator",
+      "value": ")",
+      "range": [19, 20]
+    },
+    {
+      "type": "Punctuator",
+      "value": ")",
+      "range": [20, 21]
+    }
+  ],
+  "ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "Sum",
+      "terms": [
+        {
+          "type": "Product",
+          "factors": [
+            {
+              "type": "Value",
+              "value": {
+                "value": -1
+              }
+            },
+            {
+              "type": "Power",
+              "terms": [
+                {
+                  "type": "Value",
+                  "value": {
+                    "value": 5
+                  }
+                },
+                {
+                  "type": "Value",
+                  "value": {
+                    "value": 2
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "Identifier",
+          "name": "a"
+        },
+        {
+          "type": "Product",
+          "factors": [
+            {
+              "type": "Value",
+              "value": {
+                "value": -1
+              }
+            },
+            {
+              "type": "Value",
+              "value": {
+                "value": 7
+              }
+            },
+            {
+              "type": "Power",
+              "terms": [
+                {
+                  "type": "Sum",
+                  "terms": [
+                    {
+                      "type": "Value",
+                      "value": {
+                        "value": 32
+                      }
+                    },
+                    {
+                      "type": "Product",
+                      "factors": [
+                        {
+                          "type": "Value",
+                          "value": {
+                            "value": -1
+                          }
+                        },
+                        {
+                          "type": "CallExpression",
+                          "callee": {
+                            "type": "Identifier",
+                            "name": "cos"
+                          },
+                          "args": [
+                            {
+                              "type": "Value",
+                              "value": {
+                                "value": 5
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "Value",
+                  "value": {
+                    "value": -1
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "output": "-(5 ** 2) + a - 7 / (32 - cos(5))",
+  "simplified_ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "Sum",
+      "terms": [
+        {
+          "type": "Value",
+          "value": {
+            "value": -25.220706439719898
+          }
+        },
+        {
+          "type": "Identifier",
+          "name": "a"
+        }
+      ]
+    }
+  },
+  "simplified_output": "-25.220706439719898 + a"
+}

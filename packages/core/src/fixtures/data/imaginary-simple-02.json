@@ -1,0 +1,33 @@
+{
+  "skip": false,
+  "input": "i",
+  "tokens": [
+    {
+      "type": "Imaginary",
+      "value": "i",
+      "range": [0, 1]
+    }
+  ],
+  "ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "Value",
+      "value": {
+        "re": 0,
+        "im": 1
+      }
+    }
+  },
+  "output": "i",
+  "simplified_ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "Value",
+      "value": {
+        "re": 0,
+        "im": 1
+      }
+    }
+  },
+  "simplified_output": "i"
+}

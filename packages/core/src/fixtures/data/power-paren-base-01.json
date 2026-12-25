@@ -1,0 +1,101 @@
+{
+  "skip": false,
+  "input": "(x ** 2) ** 3",
+  "tokens": [
+    {
+      "type": "Punctuator",
+      "value": "(",
+      "range": [0, 1]
+    },
+    {
+      "type": "Identifier",
+      "value": "x",
+      "range": [1, 2]
+    },
+    {
+      "type": "Punctuator",
+      "value": "**",
+      "range": [3, 5]
+    },
+    {
+      "type": "Numeric",
+      "value": "2",
+      "range": [6, 7]
+    },
+    {
+      "type": "Punctuator",
+      "value": ")",
+      "range": [7, 8]
+    },
+    {
+      "type": "Punctuator",
+      "value": "**",
+      "range": [9, 11]
+    },
+    {
+      "type": "Numeric",
+      "value": "3",
+      "range": [12, 13]
+    }
+  ],
+  "ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "Power",
+      "terms": [
+        {
+          "type": "Power",
+          "terms": [
+            {
+              "type": "Identifier",
+              "name": "x"
+            },
+            {
+              "type": "Value",
+              "value": {
+                "value": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "Value",
+          "value": {
+            "value": 3
+          }
+        }
+      ]
+    }
+  },
+  "output": "(x ** 2) ** 3",
+  "simplified_ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "Power",
+      "terms": [
+        {
+          "type": "Power",
+          "terms": [
+            {
+              "type": "Identifier",
+              "name": "x"
+            },
+            {
+              "type": "Value",
+              "value": {
+                "value": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "Value",
+          "value": {
+            "value": 3
+          }
+        }
+      ]
+    }
+  },
+  "simplified_output": "(x ** 2) ** 3"
+}

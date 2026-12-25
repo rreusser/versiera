@@ -1,0 +1,108 @@
+{
+  "skip": false,
+  "input": "x * x * y * x * x",
+  "tokens": [
+    {
+      "type": "Identifier",
+      "value": "x",
+      "range": [0, 1]
+    },
+    {
+      "type": "Punctuator",
+      "value": "*",
+      "range": [2, 3]
+    },
+    {
+      "type": "Identifier",
+      "value": "x",
+      "range": [4, 5]
+    },
+    {
+      "type": "Punctuator",
+      "value": "*",
+      "range": [6, 7]
+    },
+    {
+      "type": "Identifier",
+      "value": "y",
+      "range": [8, 9]
+    },
+    {
+      "type": "Punctuator",
+      "value": "*",
+      "range": [10, 11]
+    },
+    {
+      "type": "Identifier",
+      "value": "x",
+      "range": [12, 13]
+    },
+    {
+      "type": "Punctuator",
+      "value": "*",
+      "range": [14, 15]
+    },
+    {
+      "type": "Identifier",
+      "value": "x",
+      "range": [16, 17]
+    }
+  ],
+  "ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "Product",
+      "factors": [
+        {
+          "type": "Identifier",
+          "name": "x"
+        },
+        {
+          "type": "Identifier",
+          "name": "x"
+        },
+        {
+          "type": "Identifier",
+          "name": "y"
+        },
+        {
+          "type": "Identifier",
+          "name": "x"
+        },
+        {
+          "type": "Identifier",
+          "name": "x"
+        }
+      ]
+    }
+  },
+  "output": "x * x * y * x * x",
+  "simplified_ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "Product",
+      "factors": [
+        {
+          "type": "Power",
+          "terms": [
+            {
+              "type": "Identifier",
+              "name": "x"
+            },
+            {
+              "type": "Value",
+              "value": {
+                "value": 4
+              }
+            }
+          ]
+        },
+        {
+          "type": "Identifier",
+          "name": "y"
+        }
+      ]
+    }
+  },
+  "simplified_output": "x ** 4 * y"
+}

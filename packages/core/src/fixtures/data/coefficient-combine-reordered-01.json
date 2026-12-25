@@ -1,0 +1,204 @@
+{
+  "skip": false,
+  "input": "2*(x+1)*x + 3*x*(x+1)",
+  "tokens": [
+    {
+      "type": "Numeric",
+      "value": "2",
+      "range": [0, 1]
+    },
+    {
+      "type": "Punctuator",
+      "value": "*",
+      "range": [1, 2]
+    },
+    {
+      "type": "Punctuator",
+      "value": "(",
+      "range": [2, 3]
+    },
+    {
+      "type": "Identifier",
+      "value": "x",
+      "range": [3, 4]
+    },
+    {
+      "type": "Punctuator",
+      "value": "+",
+      "range": [4, 5]
+    },
+    {
+      "type": "Numeric",
+      "value": "1",
+      "range": [5, 6]
+    },
+    {
+      "type": "Punctuator",
+      "value": ")",
+      "range": [6, 7]
+    },
+    {
+      "type": "Punctuator",
+      "value": "*",
+      "range": [7, 8]
+    },
+    {
+      "type": "Identifier",
+      "value": "x",
+      "range": [8, 9]
+    },
+    {
+      "type": "Punctuator",
+      "value": "+",
+      "range": [10, 11]
+    },
+    {
+      "type": "Numeric",
+      "value": "3",
+      "range": [12, 13]
+    },
+    {
+      "type": "Punctuator",
+      "value": "*",
+      "range": [13, 14]
+    },
+    {
+      "type": "Identifier",
+      "value": "x",
+      "range": [14, 15]
+    },
+    {
+      "type": "Punctuator",
+      "value": "*",
+      "range": [15, 16]
+    },
+    {
+      "type": "Punctuator",
+      "value": "(",
+      "range": [16, 17]
+    },
+    {
+      "type": "Identifier",
+      "value": "x",
+      "range": [17, 18]
+    },
+    {
+      "type": "Punctuator",
+      "value": "+",
+      "range": [18, 19]
+    },
+    {
+      "type": "Numeric",
+      "value": "1",
+      "range": [19, 20]
+    },
+    {
+      "type": "Punctuator",
+      "value": ")",
+      "range": [20, 21]
+    }
+  ],
+  "ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "Sum",
+      "terms": [
+        {
+          "type": "Product",
+          "factors": [
+            {
+              "type": "Value",
+              "value": {
+                "value": 2
+              }
+            },
+            {
+              "type": "Sum",
+              "terms": [
+                {
+                  "type": "Identifier",
+                  "name": "x"
+                },
+                {
+                  "type": "Value",
+                  "value": {
+                    "value": 1
+                  }
+                }
+              ]
+            },
+            {
+              "type": "Identifier",
+              "name": "x"
+            }
+          ]
+        },
+        {
+          "type": "Product",
+          "factors": [
+            {
+              "type": "Value",
+              "value": {
+                "value": 3
+              }
+            },
+            {
+              "type": "Identifier",
+              "name": "x"
+            },
+            {
+              "type": "Sum",
+              "terms": [
+                {
+                  "type": "Identifier",
+                  "name": "x"
+                },
+                {
+                  "type": "Value",
+                  "value": {
+                    "value": 1
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "output": "2 * (x + 1) * x + 3 * x * (x + 1)",
+  "simplified_ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "Product",
+      "factors": [
+        {
+          "type": "Value",
+          "value": {
+            "value": 5
+          }
+        },
+        {
+          "type": "Sum",
+          "terms": [
+            {
+              "type": "Value",
+              "value": {
+                "value": 1
+              }
+            },
+            {
+              "type": "Identifier",
+              "name": "x"
+            }
+          ]
+        },
+        {
+          "type": "Identifier",
+          "name": "x"
+        }
+      ]
+    }
+  },
+  "simplified_output": "5 * (1 + x) * x"
+}

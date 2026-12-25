@@ -1,0 +1,468 @@
+{
+ "aspect-locked-circle": {
+  "cell-1": {
+   "drawing": {
+    "kind": "explicit-curve",
+    "reason": "`y = …` with a real right-hand side in x",
+    "independent": "x",
+    "dependent": "y",
+    "independentAxis": 0
+   },
+   "errors": [],
+   "problems": []
+  },
+  "cell-2": {
+   "drawing": {
+    "kind": "explicit-curve",
+    "reason": "`y = …` with a real right-hand side in x",
+    "independent": "x",
+    "dependent": "y",
+    "independentAxis": 0
+   },
+   "errors": [],
+   "problems": []
+  }
+ },
+ "complex-field-negative-slider": {
+  "cell-1": {
+   "drawing": {
+    "kind": "complex-field",
+    "reason": "a complex expression over the plane (via z)"
+   },
+   "errors": [],
+   "problems": []
+  },
+  "cell-2": {
+   "drawing": {
+    "kind": "none",
+    "reason": "defines a; definitions are not drawn"
+   },
+   "errors": [],
+   "problems": []
+  }
+ },
+ "complex-field-slider": {
+  "cell-1": {
+   "drawing": {
+    "kind": "complex-field",
+    "reason": "a complex expression over the plane (via z)"
+   },
+   "errors": [],
+   "problems": []
+  },
+  "cell-2": {
+   "drawing": {
+    "kind": "none",
+    "reason": "defines b; definitions are not drawn"
+   },
+   "errors": [],
+   "problems": []
+  }
+ },
+ "complex-power-slider": {
+  "cell-5": {
+   "drawing": {
+    "kind": "complex-field",
+    "reason": "a complex expression over the plane (via z)"
+   },
+   "errors": [],
+   "problems": []
+  },
+  "cell-2": {
+   "drawing": {
+    "kind": "none",
+    "reason": "defines p; definitions are not drawn"
+   },
+   "errors": [],
+   "problems": []
+  }
+ },
+ "complex-sine": {
+  "cell-3": {
+   "drawing": {
+    "kind": "complex-field",
+    "reason": "a complex expression over the plane (via z)"
+   },
+   "errors": [],
+   "problems": []
+  }
+ },
+ "custom-layer": {
+  "cell-2": {
+   "drawing": {
+    "kind": "explicit-curve",
+    "reason": "`y = …` with a real right-hand side in x",
+    "independent": "x",
+    "dependent": "y",
+    "independentAxis": 0
+   },
+   "errors": [],
+   "problems": []
+  },
+  "cell-3": {
+   "drawing": {
+    "kind": "explicit-curve",
+    "reason": "`y = …` with a real right-hand side in x",
+    "independent": "x",
+    "dependent": "y",
+    "independentAxis": 0
+   },
+   "errors": [],
+   "problems": []
+  }
+ },
+ "definition-cycle": {
+  "cell-1": {
+   "drawing": {
+    "kind": "none",
+    "reason": "not drawn: the cell has an error"
+   },
+   "errors": ["a and b are defined in terms of each other"],
+   "problems": []
+  },
+  "cell-2": {
+   "drawing": {
+    "kind": "none",
+    "reason": "not drawn: the cell has an error"
+   },
+   "errors": ["a and b are defined in terms of each other"],
+   "problems": []
+  },
+  "cell-3": {
+   "drawing": {
+    "kind": "none",
+    "reason": "defines m; definitions are not drawn"
+   },
+   "errors": [],
+   "problems": []
+  },
+  "cell-4": {
+   "drawing": {
+    "kind": "explicit-curve",
+    "reason": "`y = …` with a real right-hand side in x",
+    "independent": "x",
+    "dependent": "y",
+    "independentAxis": 0
+   },
+   "errors": [],
+   "problems": []
+  }
+ },
+ "definitions-across-cells": {
+  "cell-1": {
+   "drawing": {
+    "kind": "explicit-curve",
+    "reason": "`y = …` with a real right-hand side in x",
+    "independent": "x",
+    "dependent": "y",
+    "independentAxis": 0
+   },
+   "errors": [],
+   "problems": []
+  },
+  "cell-2": {
+   "drawing": {
+    "kind": "none",
+    "reason": "defines a; definitions are not drawn"
+   },
+   "errors": [],
+   "problems": []
+  },
+  "cell-3": {
+   "drawing": {
+    "kind": "none",
+    "reason": "defines k; definitions are not drawn"
+   },
+   "errors": [],
+   "problems": []
+  }
+ },
+ "essential-singularity": {
+  "cell-3": {
+   "drawing": {
+    "kind": "complex-field",
+    "reason": "a complex expression over the plane (via z)"
+   },
+   "errors": [],
+   "problems": []
+  }
+ },
+ "function-definition": {
+  "cell-1": {
+   "drawing": {
+    "kind": "explicit-curve",
+    "reason": "`y = …` with a real right-hand side in x",
+    "independent": "x",
+    "dependent": "y",
+    "independentAxis": 0
+   },
+   "errors": [],
+   "problems": []
+  },
+  "cell-2": {
+   "drawing": {
+    "kind": "none",
+    "reason": "defines f(…); definitions are not drawn"
+   },
+   "errors": [],
+   "problems": []
+  }
+ },
+ "integer-power-slider": {
+  "cell-1": {
+   "drawing": {
+    "kind": "complex-field",
+    "reason": "a complex expression over the plane (via z)"
+   },
+   "errors": [],
+   "problems": []
+  },
+  "cell-2": {
+   "drawing": {
+    "kind": "none",
+    "reason": "defines n; definitions are not drawn"
+   },
+   "errors": [],
+   "problems": []
+  }
+ },
+ "library-shadow": {
+  "cell-1": {
+   "drawing": {
+    "kind": "none",
+    "reason": "defines e; definitions are not drawn"
+   },
+   "errors": [],
+   "problems": []
+  },
+  "cell-2": {
+   "drawing": {
+    "kind": "explicit-curve",
+    "reason": "`y = …` with a real right-hand side in x",
+    "independent": "x",
+    "dependent": "y",
+    "independentAxis": 0
+   },
+   "errors": [],
+   "problems": []
+  }
+ },
+ "notes": {
+  "cell-3": {
+   "drawing": {
+    "kind": "none",
+    "reason": "defines width; definitions are not drawn"
+   },
+   "errors": [],
+   "problems": []
+  },
+  "cell-6": {
+   "drawing": {
+    "kind": "explicit-curve",
+    "reason": "`y = …` with a real right-hand side in x",
+    "independent": "x",
+    "dependent": "y",
+    "independentAxis": 0
+   },
+   "errors": [],
+   "problems": []
+  },
+  "cell-5": {
+   "drawing": {
+    "kind": "explicit-curve",
+    "reason": "`y = …` with a real right-hand side in x",
+    "independent": "x",
+    "dependent": "y",
+    "independentAxis": 0
+   },
+   "errors": [],
+   "problems": []
+  }
+ },
+ "pan-and-zoom": {
+  "cell-2": {
+   "drawing": {
+    "kind": "explicit-curve",
+    "reason": "`y = …` with a real right-hand side in x",
+    "independent": "x",
+    "dependent": "y",
+    "independentAxis": 0
+   },
+   "errors": [],
+   "problems": []
+  }
+ },
+ "plot-style": {
+  "cell-1": {
+   "drawing": {
+    "kind": "explicit-curve",
+    "reason": "`y = …` with a real right-hand side in x",
+    "independent": "x",
+    "dependent": "y",
+    "independentAxis": 0
+   },
+   "errors": [],
+   "problems": []
+  },
+  "cell-3": {
+   "drawing": {
+    "kind": "explicit-curve",
+    "reason": "`y = …` with a real right-hand side in x",
+    "independent": "x",
+    "dependent": "y",
+    "independentAxis": 0
+   },
+   "errors": [],
+   "problems": []
+  },
+  "cell-2": {
+   "drawing": {
+    "kind": "explicit-curve",
+    "reason": "`y = …` with a real right-hand side in x",
+    "independent": "x",
+    "dependent": "y",
+    "independentAxis": 0
+   },
+   "errors": [],
+   "problems": []
+  }
+ },
+ "poles": {
+  "cell-1": {
+   "drawing": {
+    "kind": "explicit-curve",
+    "reason": "`y = …` with a real right-hand side in x",
+    "independent": "x",
+    "dependent": "y",
+    "independentAxis": 0
+   },
+   "errors": [],
+   "problems": []
+  },
+  "cell-2": {
+   "drawing": {
+    "kind": "explicit-curve",
+    "reason": "`y = …` with a real right-hand side in x",
+    "independent": "x",
+    "dependent": "y",
+    "independentAxis": 0
+   },
+   "errors": [],
+   "problems": []
+  }
+ },
+ "several-curves": {
+  "cell-1": {
+   "drawing": {
+    "kind": "explicit-curve",
+    "reason": "`y = …` with a real right-hand side in x",
+    "independent": "x",
+    "dependent": "y",
+    "independentAxis": 0
+   },
+   "errors": [],
+   "problems": []
+  },
+  "cell-2": {
+   "drawing": {
+    "kind": "explicit-curve",
+    "reason": "`y = …` with a real right-hand side in x",
+    "independent": "x",
+    "dependent": "y",
+    "independentAxis": 0
+   },
+   "errors": [],
+   "problems": []
+  },
+  "cell-3": {
+   "drawing": {
+    "kind": "explicit-curve",
+    "reason": "`y = …` with a real right-hand side in x",
+    "independent": "x",
+    "dependent": "y",
+    "independentAxis": 0
+   },
+   "errors": [],
+   "problems": []
+  }
+ },
+ "sine-wave": {
+  "cell-1": {
+   "drawing": {
+    "kind": "explicit-curve",
+    "reason": "`y = …` with a real right-hand side in x",
+    "independent": "x",
+    "dependent": "y",
+    "independentAxis": 0
+   },
+   "errors": [],
+   "problems": []
+  }
+ },
+ "step-function": {
+  "cell-1": {
+   "drawing": {
+    "kind": "explicit-curve",
+    "reason": "`y = …` with a real right-hand side in x",
+    "independent": "x",
+    "dependent": "y",
+    "independentAxis": 0
+   },
+   "errors": [],
+   "problems": []
+  }
+ },
+ "unknown-function": {
+  "cell-1": {
+   "drawing": {
+    "kind": "none",
+    "reason": "defines k; definitions are not drawn"
+   },
+   "errors": [],
+   "problems": []
+  },
+  "cell-2": {
+   "drawing": {
+    "kind": "explicit-curve",
+    "reason": "`y = …` with a real right-hand side in x",
+    "independent": "x",
+    "dependent": "y",
+    "independentAxis": 0
+   },
+   "errors": ["nosuchfn is not a known function"],
+   "problems": []
+  },
+  "cell-3": {
+   "drawing": {
+    "kind": "explicit-curve",
+    "reason": "`y = …` with a real right-hand side in x",
+    "independent": "x",
+    "dependent": "y",
+    "independentAxis": 0
+   },
+   "errors": [],
+   "problems": []
+  }
+ },
+ "unresolved-name": {
+  "cell-1": {
+   "drawing": {
+    "kind": "explicit-curve",
+    "reason": "`y = …` with a real right-hand side in x",
+    "independent": "x",
+    "dependent": "y",
+    "independentAxis": 0
+   },
+   "errors": [],
+   "problems": []
+  },
+  "cell-2": {
+   "drawing": {
+    "kind": "none",
+    "reason": "not drawn: the cell has an error"
+   },
+   "errors": ["xx is not defined (the view's free variables are x, y and z)"],
+   "problems": []
+  }
+ }
+}

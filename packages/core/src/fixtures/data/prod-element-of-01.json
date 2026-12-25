@@ -1,0 +1,202 @@
+{
+  "skip": false,
+  "input": "prod(1 + x/k, k ∈ 0..N)",
+  "tokens": [
+    {
+      "type": "Identifier",
+      "value": "prod",
+      "range": [0, 4]
+    },
+    {
+      "type": "Punctuator",
+      "value": "(",
+      "range": [4, 5]
+    },
+    {
+      "type": "Numeric",
+      "value": "1",
+      "range": [5, 6]
+    },
+    {
+      "type": "Punctuator",
+      "value": "+",
+      "range": [7, 8]
+    },
+    {
+      "type": "Identifier",
+      "value": "x",
+      "range": [9, 10]
+    },
+    {
+      "type": "Punctuator",
+      "value": "/",
+      "range": [10, 11]
+    },
+    {
+      "type": "Identifier",
+      "value": "k",
+      "range": [11, 12]
+    },
+    {
+      "type": "Punctuator",
+      "value": ",",
+      "range": [12, 13]
+    },
+    {
+      "type": "Identifier",
+      "value": "k",
+      "range": [14, 15]
+    },
+    {
+      "type": "Punctuator",
+      "value": "∈",
+      "range": [16, 17]
+    },
+    {
+      "type": "Numeric",
+      "value": "0",
+      "range": [18, 19]
+    },
+    {
+      "type": "Punctuator",
+      "value": "..",
+      "range": [19, 21]
+    },
+    {
+      "type": "Identifier",
+      "value": "N",
+      "range": [21, 22]
+    },
+    {
+      "type": "Punctuator",
+      "value": ")",
+      "range": [22, 23]
+    }
+  ],
+  "ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "Reduce",
+      "operator": "prod",
+      "body": {
+        "type": "Sum",
+        "terms": [
+          {
+            "type": "Value",
+            "value": {
+              "value": 1
+            }
+          },
+          {
+            "type": "Product",
+            "factors": [
+              {
+                "type": "Identifier",
+                "name": "x"
+              },
+              {
+                "type": "Power",
+                "terms": [
+                  {
+                    "type": "Identifier",
+                    "name": "k"
+                  },
+                  {
+                    "type": "Value",
+                    "value": {
+                      "value": -1
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "binding": {
+        "type": "Binding",
+        "variable": {
+          "type": "Identifier",
+          "name": "k"
+        },
+        "domain": {
+          "type": "Range",
+          "start": {
+            "type": "Value",
+            "value": {
+              "value": 0
+            }
+          },
+          "end": {
+            "type": "Identifier",
+            "name": "N"
+          }
+        }
+      }
+    }
+  },
+  "output": "prod(1 + x / k, k in 0..N)",
+  "simplified_ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "Reduce",
+      "operator": "prod",
+      "body": {
+        "type": "Sum",
+        "terms": [
+          {
+            "type": "Value",
+            "value": {
+              "value": 1
+            }
+          },
+          {
+            "type": "Product",
+            "factors": [
+              {
+                "type": "Identifier",
+                "name": "x"
+              },
+              {
+                "type": "Power",
+                "terms": [
+                  {
+                    "type": "Identifier",
+                    "name": "k"
+                  },
+                  {
+                    "type": "Value",
+                    "value": {
+                      "value": -1
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "binding": {
+        "type": "Binding",
+        "variable": {
+          "type": "Identifier",
+          "name": "k"
+        },
+        "domain": {
+          "type": "Range",
+          "start": {
+            "type": "Value",
+            "value": {
+              "value": 0
+            }
+          },
+          "end": {
+            "type": "Identifier",
+            "name": "N"
+          }
+        }
+      }
+    }
+  },
+  "simplified_output": "prod(1 + x / k, k in 0..N)"
+}

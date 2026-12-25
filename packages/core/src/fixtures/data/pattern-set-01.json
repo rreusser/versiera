@@ -1,0 +1,229 @@
+{
+  "skip": false,
+  "input": "{ u + v : (u, v) in P, u > 1 }",
+  "tokens": [
+    {
+      "type": "Punctuator",
+      "value": "{",
+      "range": [0, 1]
+    },
+    {
+      "type": "Identifier",
+      "value": "u",
+      "range": [2, 3]
+    },
+    {
+      "type": "Punctuator",
+      "value": "+",
+      "range": [4, 5]
+    },
+    {
+      "type": "Identifier",
+      "value": "v",
+      "range": [6, 7]
+    },
+    {
+      "type": "Punctuator",
+      "value": ":",
+      "range": [8, 9]
+    },
+    {
+      "type": "Punctuator",
+      "value": "(",
+      "range": [10, 11]
+    },
+    {
+      "type": "Identifier",
+      "value": "u",
+      "range": [11, 12]
+    },
+    {
+      "type": "Punctuator",
+      "value": ",",
+      "range": [12, 13]
+    },
+    {
+      "type": "Identifier",
+      "value": "v",
+      "range": [14, 15]
+    },
+    {
+      "type": "Punctuator",
+      "value": ")",
+      "range": [15, 16]
+    },
+    {
+      "type": "Keyword",
+      "value": "in",
+      "range": [17, 19]
+    },
+    {
+      "type": "Identifier",
+      "value": "P",
+      "range": [20, 21]
+    },
+    {
+      "type": "Punctuator",
+      "value": ",",
+      "range": [21, 22]
+    },
+    {
+      "type": "Identifier",
+      "value": "u",
+      "range": [23, 24]
+    },
+    {
+      "type": "Punctuator",
+      "value": ">",
+      "range": [25, 26]
+    },
+    {
+      "type": "Numeric",
+      "value": "1",
+      "range": [27, 28]
+    },
+    {
+      "type": "Punctuator",
+      "value": "}",
+      "range": [29, 30]
+    }
+  ],
+  "ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "SetBuilder",
+      "element": {
+        "type": "Sum",
+        "terms": [
+          {
+            "type": "Identifier",
+            "name": "u"
+          },
+          {
+            "type": "Identifier",
+            "name": "v"
+          }
+        ]
+      },
+      "bindings": [
+        {
+          "type": "Binding",
+          "variable": {
+            "type": "Identifier",
+            "name": "(u, v)"
+          },
+          "domain": {
+            "type": "Identifier",
+            "name": "P"
+          }
+        }
+      ],
+      "clauses": [
+        {
+          "type": "Destructure",
+          "pattern": {
+            "type": "Tuple",
+            "elements": [
+              {
+                "type": "Identifier",
+                "name": "u"
+              },
+              {
+                "type": "Identifier",
+                "name": "v"
+              }
+            ]
+          },
+          "right": {
+            "type": "Identifier",
+            "name": "(u, v)"
+          }
+        },
+        {
+          "type": "Comparison",
+          "operator": ">",
+          "left": {
+            "type": "Identifier",
+            "name": "u"
+          },
+          "right": {
+            "type": "Value",
+            "value": {
+              "value": 1
+            }
+          }
+        }
+      ]
+    }
+  },
+  "output": "{ u + v : (u, v) in P, u > 1 }",
+  "simplified_ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "SetBuilder",
+      "element": {
+        "type": "Sum",
+        "terms": [
+          {
+            "type": "Identifier",
+            "name": "u"
+          },
+          {
+            "type": "Identifier",
+            "name": "v"
+          }
+        ]
+      },
+      "bindings": [
+        {
+          "type": "Binding",
+          "variable": {
+            "type": "Identifier",
+            "name": "(u, v)"
+          },
+          "domain": {
+            "type": "Identifier",
+            "name": "P"
+          }
+        }
+      ],
+      "clauses": [
+        {
+          "type": "Destructure",
+          "pattern": {
+            "type": "Tuple",
+            "elements": [
+              {
+                "type": "Identifier",
+                "name": "u"
+              },
+              {
+                "type": "Identifier",
+                "name": "v"
+              }
+            ]
+          },
+          "right": {
+            "type": "Identifier",
+            "name": "(u, v)"
+          }
+        },
+        {
+          "type": "Comparison",
+          "operator": ">",
+          "left": {
+            "type": "Identifier",
+            "name": "u"
+          },
+          "right": {
+            "type": "Value",
+            "value": {
+              "value": 1
+            }
+          }
+        }
+      ]
+    }
+  },
+  "simplified_output": "{ u + v : (u, v) in P, u > 1 }"
+}

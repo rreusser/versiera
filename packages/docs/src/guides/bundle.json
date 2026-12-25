@@ -1,0 +1,17 @@
+{
+  "name": "versiera",
+  "version": "0.1.0-experimental.1",
+  "exports": {
+    ".": "./esm/plot.js",
+    "./core": "./esm/core.js",
+    "./extended": "./esm/extended.js",
+    "./editor": "./esm/editor.js",
+    "./tex": "./esm/tex.js",
+    "./render": "./esm/render.js",
+    "./properties": "./esm/properties.js",
+    "./worker": "./esm/worker.js",
+    "./editor.css": "./style/editor.css",
+    "./properties.json": "./properties.json",
+    "./font/*": "./font/*"
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "skip": false,
+  "input": "1 + a + 2",
+  "tokens": [
+    {
+      "type": "Numeric",
+      "value": "1",
+      "range": [0, 1]
+    },
+    {
+      "type": "Punctuator",
+      "value": "+",
+      "range": [2, 3]
+    },
+    {
+      "type": "Identifier",
+      "value": "a",
+      "range": [4, 5]
+    },
+    {
+      "type": "Punctuator",
+      "value": "+",
+      "range": [6, 7]
+    },
+    {
+      "type": "Numeric",
+      "value": "2",
+      "range": [8, 9]
+    }
+  ],
+  "ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "Sum",
+      "terms": [
+        {
+          "type": "Value",
+          "value": {
+            "value": 1
+          }
+        },
+        {
+          "type": "Identifier",
+          "name": "a"
+        },
+        {
+          "type": "Value",
+          "value": {
+            "value": 2
+          }
+        }
+      ]
+    }
+  },
+  "output": "1 + a + 2",
+  "simplified_ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "Sum",
+      "terms": [
+        {
+          "type": "Value",
+          "value": {
+            "value": 3
+          }
+        },
+        {
+          "type": "Identifier",
+          "name": "a"
+        }
+      ]
+    }
+  },
+  "simplified_output": "3 + a"
+}

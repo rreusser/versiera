@@ -1,0 +1,83 @@
+{
+  "skip": false,
+  "input": "(2 ** 3) ** 2",
+  "tokens": [
+    {
+      "type": "Punctuator",
+      "value": "(",
+      "range": [0, 1]
+    },
+    {
+      "type": "Numeric",
+      "value": "2",
+      "range": [1, 2]
+    },
+    {
+      "type": "Punctuator",
+      "value": "**",
+      "range": [3, 5]
+    },
+    {
+      "type": "Numeric",
+      "value": "3",
+      "range": [6, 7]
+    },
+    {
+      "type": "Punctuator",
+      "value": ")",
+      "range": [7, 8]
+    },
+    {
+      "type": "Punctuator",
+      "value": "**",
+      "range": [9, 11]
+    },
+    {
+      "type": "Numeric",
+      "value": "2",
+      "range": [12, 13]
+    }
+  ],
+  "ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "Power",
+      "terms": [
+        {
+          "type": "Power",
+          "terms": [
+            {
+              "type": "Value",
+              "value": {
+                "value": 2
+              }
+            },
+            {
+              "type": "Value",
+              "value": {
+                "value": 3
+              }
+            }
+          ]
+        },
+        {
+          "type": "Value",
+          "value": {
+            "value": 2
+          }
+        }
+      ]
+    }
+  },
+  "output": "(2 ** 3) ** 2",
+  "simplified_ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "Value",
+      "value": {
+        "value": 64
+      }
+    }
+  },
+  "simplified_output": "64"
+}

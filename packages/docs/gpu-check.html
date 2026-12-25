@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Versiera: GPU accuracy check</title>
+    <!-- Tickets 0290, 2740: every wgsl emit run on this device's GPU and
+         compared with the CPU. A developer's tool, served by the dev server
+         only (/gpu-check.html); the build leaves it out. -->
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <main id="app"></main>
+    <script type="module" src="./src/gpu-check-page.ts"></script>
+  </body>
+</html>

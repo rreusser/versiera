@@ -1,0 +1,31 @@
+{
+  "skip": false,
+  "input": "'say \"hi\"'",
+  "tokens": [
+    {
+      "type": "String",
+      "value": "'say \"hi\"'",
+      "range": [0, 10]
+    }
+  ],
+  "ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "Value",
+      "value": {
+        "value": "say \"hi\""
+      }
+    }
+  },
+  "output": "'say \"hi\"'",
+  "simplified_ast": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "Value",
+      "value": {
+        "value": "say \"hi\""
+      }
+    }
+  },
+  "simplified_output": "'say \"hi\"'"
+}

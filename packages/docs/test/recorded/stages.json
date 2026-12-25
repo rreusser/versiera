@@ -1,0 +1,343 @@
+{
+ "aspect-locked-circle": {
+  "cell-1": {
+   "summary": {
+    "stage": "cpu-sample-curve",
+    "independent": "x"
+   },
+   "slots": []
+  },
+  "cell-2": {
+   "summary": {
+    "stage": "cpu-sample-curve",
+    "independent": "x"
+   },
+   "slots": []
+  }
+ },
+ "complex-field-negative-slider": {
+  "cell-1": {
+   "summary": {
+    "stage": "gpu-field",
+    "valueType": "complex",
+    "sliders": ["a"]
+   },
+   "slots": ["u_a"]
+  },
+  "cell-2": {
+   "summary": {
+    "stage": "none"
+   },
+   "slots": []
+  }
+ },
+ "complex-field-slider": {
+  "cell-1": {
+   "summary": {
+    "stage": "gpu-field",
+    "valueType": "complex",
+    "sliders": ["b"]
+   },
+   "slots": ["u_b"]
+  },
+  "cell-2": {
+   "summary": {
+    "stage": "none"
+   },
+   "slots": []
+  }
+ },
+ "complex-power-slider": {
+  "cell-5": {
+   "summary": {
+    "stage": "gpu-field",
+    "valueType": "complex",
+    "sliders": ["p"]
+   },
+   "slots": ["u_p"]
+  },
+  "cell-2": {
+   "summary": {
+    "stage": "none"
+   },
+   "slots": []
+  }
+ },
+ "complex-sine": {
+  "cell-3": {
+   "summary": {
+    "stage": "gpu-field",
+    "valueType": "complex",
+    "sliders": []
+   },
+   "slots": []
+  }
+ },
+ "custom-layer": {
+  "cell-2": {
+   "summary": {
+    "stage": "cpu-sample-curve",
+    "independent": "x"
+   },
+   "slots": []
+  },
+  "cell-3": {
+   "summary": {
+    "stage": "cpu-sample-curve",
+    "independent": "x"
+   },
+   "slots": []
+  }
+ },
+ "definition-cycle": {
+  "cell-1": {
+   "summary": {
+    "stage": "error"
+   },
+   "slots": []
+  },
+  "cell-2": {
+   "summary": {
+    "stage": "error"
+   },
+   "slots": []
+  },
+  "cell-3": {
+   "summary": {
+    "stage": "none"
+   },
+   "slots": []
+  },
+  "cell-4": {
+   "summary": {
+    "stage": "cpu-sample-curve",
+    "independent": "x"
+   },
+   "slots": []
+  }
+ },
+ "definitions-across-cells": {
+  "cell-1": {
+   "summary": {
+    "stage": "cpu-sample-curve",
+    "independent": "x"
+   },
+   "slots": []
+  },
+  "cell-2": {
+   "summary": {
+    "stage": "none"
+   },
+   "slots": []
+  },
+  "cell-3": {
+   "summary": {
+    "stage": "none"
+   },
+   "slots": []
+  }
+ },
+ "essential-singularity": {
+  "cell-3": {
+   "summary": {
+    "stage": "gpu-field",
+    "valueType": "complex",
+    "sliders": []
+   },
+   "slots": []
+  }
+ },
+ "function-definition": {
+  "cell-1": {
+   "summary": {
+    "stage": "cpu-sample-curve",
+    "independent": "x"
+   },
+   "slots": []
+  },
+  "cell-2": {
+   "summary": {
+    "stage": "none"
+   },
+   "slots": []
+  }
+ },
+ "integer-power-slider": {
+  "cell-1": {
+   "summary": {
+    "stage": "gpu-field",
+    "valueType": "complex",
+    "sliders": ["n"]
+   },
+   "slots": ["u_n"]
+  },
+  "cell-2": {
+   "summary": {
+    "stage": "none"
+   },
+   "slots": []
+  }
+ },
+ "library-shadow": {
+  "cell-1": {
+   "summary": {
+    "stage": "none"
+   },
+   "slots": []
+  },
+  "cell-2": {
+   "summary": {
+    "stage": "cpu-sample-curve",
+    "independent": "x"
+   },
+   "slots": []
+  }
+ },
+ "notes": {
+  "cell-3": {
+   "summary": {
+    "stage": "none"
+   },
+   "slots": []
+  },
+  "cell-6": {
+   "summary": {
+    "stage": "cpu-sample-curve",
+    "independent": "x"
+   },
+   "slots": []
+  },
+  "cell-5": {
+   "summary": {
+    "stage": "cpu-sample-curve",
+    "independent": "x"
+   },
+   "slots": []
+  }
+ },
+ "pan-and-zoom": {
+  "cell-2": {
+   "summary": {
+    "stage": "cpu-sample-curve",
+    "independent": "x"
+   },
+   "slots": []
+  }
+ },
+ "plot-style": {
+  "cell-1": {
+   "summary": {
+    "stage": "cpu-sample-curve",
+    "independent": "x"
+   },
+   "slots": []
+  },
+  "cell-3": {
+   "summary": {
+    "stage": "cpu-sample-curve",
+    "independent": "x"
+   },
+   "slots": []
+  },
+  "cell-2": {
+   "summary": {
+    "stage": "cpu-sample-curve",
+    "independent": "x"
+   },
+   "slots": []
+  }
+ },
+ "poles": {
+  "cell-1": {
+   "summary": {
+    "stage": "cpu-sample-curve",
+    "independent": "x"
+   },
+   "slots": []
+  },
+  "cell-2": {
+   "summary": {
+    "stage": "cpu-sample-curve",
+    "independent": "x"
+   },
+   "slots": []
+  }
+ },
+ "several-curves": {
+  "cell-1": {
+   "summary": {
+    "stage": "cpu-sample-curve",
+    "independent": "x"
+   },
+   "slots": []
+  },
+  "cell-2": {
+   "summary": {
+    "stage": "cpu-sample-curve",
+    "independent": "x"
+   },
+   "slots": []
+  },
+  "cell-3": {
+   "summary": {
+    "stage": "cpu-sample-curve",
+    "independent": "x"
+   },
+   "slots": []
+  }
+ },
+ "sine-wave": {
+  "cell-1": {
+   "summary": {
+    "stage": "cpu-sample-curve",
+    "independent": "x"
+   },
+   "slots": []
+  }
+ },
+ "step-function": {
+  "cell-1": {
+   "summary": {
+    "stage": "cpu-sample-curve",
+    "independent": "x"
+   },
+   "slots": []
+  }
+ },
+ "unknown-function": {
+  "cell-1": {
+   "summary": {
+    "stage": "none"
+   },
+   "slots": []
+  },
+  "cell-2": {
+   "summary": {
+    "stage": "error"
+   },
+   "slots": []
+  },
+  "cell-3": {
+   "summary": {
+    "stage": "cpu-sample-curve",
+    "independent": "x"
+   },
+   "slots": []
+  }
+ },
+ "unresolved-name": {
+  "cell-1": {
+   "summary": {
+    "stage": "cpu-sample-curve",
+    "independent": "x"
+   },
+   "slots": []
+  },
+  "cell-2": {
+   "summary": {
+    "stage": "error"
+   },
+   "slots": []
+  }
+ }
+}

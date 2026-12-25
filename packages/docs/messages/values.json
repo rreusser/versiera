@@ -1,0 +1,1939 @@
+[
+  {
+    "code": "number-needed",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = sin((1, 2, 3))"
+        }
+      ]
+    },
+    "message": "`(1, 2, 3)` is a 3-tuple, where a number is needed",
+    "marks": "(1, 2, 3)"
+  },
+  {
+    "code": "number-needed",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = 'a' * x"
+        }
+      ]
+    },
+    "message": "`\"a\"` is a string, where a number is needed; the only string operators are +, == and !=",
+    "marks": "'a'"
+  },
+  {
+    "code": "number-needed",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = sin(color('red'))"
+        }
+      ]
+    },
+    "message": "`color('red')` is a color, where a number is needed; to combine colors use a function, such as `interpolateOklab(a, b, t)`",
+    "marks": "color('red')"
+  },
+  {
+    "code": "number-needed",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = x * (x > 0)"
+        }
+      ]
+    },
+    "message": "`x > 0` is true or false, and `*` takes numbers; to choose a number write `if(x > 0, x, 0)`",
+    "marks": "x * (x > 0)",
+    "fixes": [
+      {
+        "title": "Write `if(x > 0, x, 0)`",
+        "after": {
+          "cells": [
+            {
+              "value": "y = if(x > 0, x, 0)"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "number-needed",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = x + (x > 0)"
+        }
+      ]
+    },
+    "message": "`x > 0` is true or false, and `+` takes numbers; to choose a number write `if(x > 0, 1, 0)`",
+    "marks": "x > 0",
+    "fixes": [
+      {
+        "title": "Write `if(x > 0, 1, 0)`",
+        "after": {
+          "cells": [
+            {
+              "value": "y = x + (if(x > 0, 1, 0))"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "number-needed",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = sin(x > 0)"
+        }
+      ]
+    },
+    "message": "`x > 0` is true or false, and `sin` takes numbers; to choose a number write `if(x > 0, 1, 0)`",
+    "marks": "x > 0",
+    "fixes": [
+      {
+        "title": "Write `if(x > 0, 1, 0)`",
+        "after": {
+          "cells": [
+            {
+              "value": "y = sin(if(x > 0, 1, 0))"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "number-needed",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = if((x > 0) == 1, 1, 2)"
+        }
+      ]
+    },
+    "message": "`x > 0` is true or false, and `1` is a number, so they do not compare; `x > 0` is a condition on its own",
+    "marks": "(x > 0) == 1"
+  },
+  {
+    "code": "number-needed",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = if((x > 0) < (x < 2), 1, 2)"
+        }
+      ]
+    },
+    "message": "`<` compares numbers, and `x > 0` is true or false; to require both, write `&&` between them",
+    "marks": "(x > 0) < (x < 2)"
+  },
+  {
+    "code": "number-needed",
+    "definition": {
+      "cells": [
+        {
+          "value": "p := (1 > 0, 1)"
+        },
+        {
+          "value": "c := inpolygon(p, (0, 0), (1, 0), (0, 1))"
+        }
+      ]
+    },
+    "message": "a point's coordinates are numbers, and `1 > 0` is true or false",
+    "marks": "p"
+  },
+  {
+    "code": "number-needed",
+    "definition": {
+      "cells": [
+        {
+          "value": "a := sum(k > 1, k in 1..3)"
+        }
+      ]
+    },
+    "message": "a sum adds numbers, and `k > 1` is true or false; write `if(k > 1, 1, 0)`",
+    "marks": "k > 1",
+    "fixes": [
+      {
+        "title": "Write `if(k > 1, 1, 0)`",
+        "after": {
+          "cells": [
+            {
+              "value": "a := sum(if(k > 1, 1, 0), k in 1..3)"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "number-needed",
+    "definition": {
+      "cells": [
+        {
+          "value": "t := ((1, 2), 3)"
+        },
+        {
+          "value": "a := sum(t)"
+        }
+      ]
+    },
+    "message": "sum takes numbers, and `t[0]` is a 2-tuple",
+    "marks": "t"
+  },
+  {
+    "code": "complex-value",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = floor(2 + i)"
+        }
+      ]
+    },
+    "message": "`floor` takes a real number, and `2 + i` is complex; write `re(2 + i)` or `abs(2 + i)`",
+    "marks": "2 + i",
+    "fixes": [
+      {
+        "title": "Write `re(2 + i)`",
+        "after": {
+          "cells": [
+            {
+              "value": "y = floor(re(2 + i))"
+            }
+          ]
+        }
+      },
+      {
+        "title": "Write `abs(2 + i)`",
+        "after": {
+          "cells": [
+            {
+              "value": "y = floor(abs(2 + i))"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "complex-value",
+    "definition": {
+      "cells": [
+        {
+          "value": "abs(z) + floor(z)"
+        }
+      ]
+    },
+    "message": "`floor` takes a real number, and `z` is complex; write `re(z)` or `abs(z)`",
+    "marks": "z",
+    "fixes": [
+      {
+        "title": "Write `re(z)`",
+        "after": {
+          "cells": [
+            {
+              "value": "abs(z) + floor(re(z))"
+            }
+          ]
+        }
+      },
+      {
+        "title": "Write `abs(z)`",
+        "after": {
+          "cells": [
+            {
+              "value": "abs(z) + floor(abs(z))"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "complex-value",
+    "definition": {
+      "cells": [
+        {
+          "value": "a := sum(k, k in 1..3i)"
+        }
+      ]
+    },
+    "message": "the ends of a sum's range are real numbers, and `3i` is complex; write `re(3i)` or `abs(3i)`",
+    "marks": "3i",
+    "fixes": [
+      {
+        "title": "Write `re(3i)`",
+        "after": {
+          "cells": [
+            {
+              "value": "a := sum(k, k in 1..re(3i))"
+            }
+          ]
+        }
+      },
+      {
+        "title": "Write `abs(3i)`",
+        "after": {
+          "cells": [
+            {
+              "value": "a := sum(k, k in 1..abs(3i))"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "complex-value",
+    "definition": {
+      "cells": [
+        {
+          "value": "p := polydist((1 + i, 2), (0, 0), (1, 0), (0, 1))"
+        }
+      ]
+    },
+    "message": "a point's coordinates are real, and `1 + i` is complex; for a point of the complex plane write the complex number alone",
+    "marks": "1 + i"
+  },
+  {
+    "code": "complex-value",
+    "definition": {
+      "cells": [
+        {
+          "value": "z := 1 + 2i"
+        },
+        {
+          "value": "y = if(z > 1, x, 0)"
+        }
+      ]
+    },
+    "message": "`>` compares real numbers, and `z` is complex; write `re(z)` or `abs(z)`",
+    "marks": "z",
+    "fixes": [
+      {
+        "title": "Write `re(z)`",
+        "after": {
+          "cells": [
+            {
+              "value": "z := 1 + 2i"
+            },
+            {
+              "value": "y = if(re(z) > 1, x, 0)"
+            }
+          ]
+        }
+      },
+      {
+        "title": "Write `abs(z)`",
+        "after": {
+          "cells": [
+            {
+              "value": "z := 1 + 2i"
+            },
+            {
+              "value": "y = if(abs(z) > 1, x, 0)"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "not-in-real",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = x + 2i",
+          "numbers": "real"
+        }
+      ]
+    },
+    "message": "`2i` is imaginary, and this cell is computed in real numbers (`\"numbers\": \"real\"`); remove that setting to use it",
+    "marks": "2i"
+  },
+  {
+    "code": "not-in-real",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = conj(x)",
+          "numbers": "real"
+        }
+      ]
+    },
+    "message": "`conj` is defined for complex numbers only, and this cell is computed in real numbers (`\"numbers\": \"real\"`); remove that setting to use it",
+    "marks": "conj(x)"
+  },
+  {
+    "code": "wrong-argument-count",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = sin(x, 2)"
+        }
+      ]
+    },
+    "message": "`sin(x)` takes 1 argument, not 2",
+    "marks": "sin(x, 2)"
+  },
+  {
+    "code": "wrong-argument-count",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = besselj(x)"
+        }
+      ]
+    },
+    "message": "`besselj(n, x)` takes 2 arguments, not 1",
+    "marks": "besselj(x)"
+  },
+  {
+    "code": "wrong-argument-count",
+    "definition": {
+      "cells": [
+        {
+          "value": "f(u, v) := u * v"
+        },
+        {
+          "value": "y = f(x)"
+        }
+      ]
+    },
+    "message": "`f(u, v)` takes 2 arguments, not 1",
+    "marks": "f(x)"
+  },
+  {
+    "code": "wrong-argument-count",
+    "definition": {
+      "cells": [
+        {
+          "value": "circle((0, 0))"
+        }
+      ]
+    },
+    "message": "`circle(c, r)` takes 2 arguments, not 1",
+    "marks": "circle((0, 0))"
+  },
+  {
+    "code": "wrong-argument-count",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = iterate(cos, x)"
+        }
+      ]
+    },
+    "message": "`iterate(f, x, n)` takes 3 arguments, or 4 with a stopping condition last, not 2",
+    "marks": "iterate(cos, x)"
+  },
+  {
+    "code": "wrong-argument-count",
+    "definition": {
+      "cells": [
+        {
+          "value": "p := view(0.5)"
+        }
+      ]
+    },
+    "message": "`view(u, v)` takes 2 arguments, how far across and how far up the view from 0 to 1, not 1",
+    "marks": "view(0.5)"
+  },
+  {
+    "code": "wrong-argument-count",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = if(x > 0)"
+        }
+      ]
+    },
+    "message": "`if` takes a condition and a value, as in `if(x > 0, x)`",
+    "marks": "if(x > 0)"
+  },
+  {
+    "code": "wrong-argument-count",
+    "definition": {
+      "cells": [
+        {
+          "value": "f(t) := t^2"
+        },
+        {
+          "value": "y = diff(f, x)"
+        }
+      ]
+    },
+    "message": "`diff(f)` takes one argument, a function written by its name, not 2; name what it returns, `g := diff(f)`, and call that, `g(x)`",
+    "marks": "diff(f, x)"
+  },
+  {
+    "code": "wrong-argument-count",
+    "definition": {
+      "cells": [
+        {
+          "value": "c := colormap(1, 2, 3)"
+        }
+      ]
+    },
+    "message": "`colormap(1, 2, 3)`: colormap takes a number from 0 to 1 and an optional map's name, such as 'viridis': `colormap(t)` or `colormap(t, name)`",
+    "marks": "colormap(1, 2, 3)"
+  },
+  {
+    "code": "wrong-argument-count",
+    "definition": {
+      "cells": [
+        {
+          "value": "r := roots(x^2, x)"
+        }
+      ]
+    },
+    "message": "`roots(x^2, x)`: `roots` takes the polynomial and nothing else, such as `roots(x^2)`",
+    "marks": "roots(x^2, x)"
+  },
+  {
+    "code": "wrong-argument",
+    "definition": {
+      "cells": [
+        {
+          "value": "circle('a', 1)"
+        }
+      ]
+    },
+    "message": "a position is a point (2 numbers), and `\"a\"` is a string",
+    "marks": "'a'"
+  },
+  {
+    "code": "wrong-argument",
+    "definition": {
+      "cells": [
+        {
+          "value": "text(1, (0, 0))"
+        }
+      ]
+    },
+    "message": "`text(s, p)` takes a string as its first argument, such as 'hi'; `1` is a number",
+    "marks": "1"
+  },
+  {
+    "code": "wrong-argument",
+    "definition": {
+      "cells": [
+        {
+          "value": "line((0, 0), [(3, 0), (3, 1)])"
+        }
+      ]
+    },
+    "message": "`line` takes points or lists of points, not both: write `line((0, 0), (3, 0), (3, 1))` for one line, or `line([(0, 0)], [(3, 0), (3, 1)])` for 2 lines",
+    "marks": "line((0, 0), [(3, 0), (3, 1)])"
+  },
+  {
+    "code": "wrong-argument",
+    "definition": {
+      "cells": [
+        {
+          "value": "polygon((0, 0), (4, 0), [(4, 4), (0, 4)])"
+        }
+      ]
+    },
+    "message": "`polygon` takes points or lists of points, not both: write `polygon((0, 0), (4, 0), (4, 4), (0, 4))` for one ring",
+    "marks": "polygon((0, 0), (4, 0), [(4, 4), (0, 4)])"
+  },
+  {
+    "code": "wrong-argument-count",
+    "definition": {
+      "cells": [
+        {
+          "value": "line((0, 0))"
+        }
+      ]
+    },
+    "message": "a line joins 2 points or more, and `line((0, 0))` has 1; for the point itself write `(0, 0)`",
+    "marks": "line((0, 0))"
+  },
+  {
+    "code": "no-order",
+    "definition": {
+      "cells": [
+        {
+          "value": "line({ (0, 0), (1, 1) })"
+        }
+      ]
+    },
+    "message": "`line({ (0, 0), (1, 1) })`: `{ (0, 0), (1, 1) }` is a set of 2 points, and a set has no order to join its points in; write a list `[…]`",
+    "marks": "{ (0, 0), (1, 1) }",
+    "fixes": [
+      {
+        "title": "Write it as a list, `[…]`",
+        "after": {
+          "cells": [
+            {
+              "value": "line([ (0, 0), (1, 1) ])"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "wrong-argument",
+    "definition": {
+      "cells": [
+        {
+          "value": "polygon([0, 1])"
+        }
+      ]
+    },
+    "message": "a polygon needs at least 3 vertices, points such as `(1, 0)`; `polygon([0, 1])` has 2",
+    "marks": "polygon([0, 1])"
+  },
+  {
+    "code": "wrong-argument",
+    "definition": {
+      "cells": [
+        {
+          "value": "polygon([(0, 0), (1, 1)])"
+        }
+      ]
+    },
+    "message": "a polygon needs at least 3 vertices, points such as `(1, 0)`; `polygon([(0, 0), (1, 1)])` has 2",
+    "marks": "polygon([(0, 0), (1, 1)])"
+  },
+  {
+    "code": "wrong-argument",
+    "definition": {
+      "cells": [
+        {
+          "value": "a := sum(3)"
+        }
+      ]
+    },
+    "message": "sum takes a list or a set; `3` is a number",
+    "marks": "3"
+  },
+  {
+    "code": "wrong-argument",
+    "definition": {
+      "cells": [
+        {
+          "value": "a := argmin([(1, 2), (0, 1)])"
+        }
+      ]
+    },
+    "message": "`argmin([(1, 2), (0, 1)])`: argmin takes a list of numbers, and `[(1, 2), (0, 1)]` has 2-tuples",
+    "marks": "[(1, 2), (0, 1)]"
+  },
+  {
+    "code": "wrong-argument",
+    "definition": {
+      "cells": [
+        {
+          "value": "r := roots([1, 2, 1])"
+        }
+      ]
+    },
+    "message": "`roots([1, 2, 1])`: roots takes one polynomial, such as `roots(x^2 + 2*x + 1)`, and `[1, 2, 1]` is a list of 3 numbers",
+    "marks": "[1, 2, 1]"
+  },
+  {
+    "code": "wrong-argument",
+    "definition": {
+      "cells": [
+        {
+          "value": "r := roots(2^x)"
+        }
+      ]
+    },
+    "message": "`roots(2^x)`: roots takes a polynomial in `x`, and `2^x` is not one: its variable is in an exponent",
+    "marks": "2^x"
+  },
+  {
+    "code": "wrong-argument",
+    "definition": {
+      "cells": [
+        {
+          "value": "r := roots(z + x)"
+        }
+      ]
+    },
+    "message": "`roots(z + x)`: a polynomial has one free variable, and `z + x` reads `z` and `x`; write a number for one of them",
+    "marks": "z + x"
+  },
+  {
+    "code": "wrong-argument",
+    "definition": {
+      "cells": [
+        {
+          "value": "n := 3"
+        },
+        {
+          "value": "{ (j, k) : j in 1..3, k in n }"
+        }
+      ]
+    },
+    "message": "`k in …` takes a list or a set; `n` is a number, and to count up to it write `k in 1..n`",
+    "marks": "n"
+  },
+  {
+    "code": "condition-needed",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = if(x, 1, 2)"
+        }
+      ]
+    },
+    "message": "the condition of `if` is true or false, and `x` is a number; write `x != 0`",
+    "marks": "x",
+    "fixes": [
+      {
+        "title": "Write `x != 0`",
+        "after": {
+          "cells": [
+            {
+              "value": "y = if(x != 0, 1, 2)"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "condition-needed",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = if(x && x > 1, 1, 2)"
+        }
+      ]
+    },
+    "message": "`&&` takes a condition, and `x` is a number; write `x != 0`",
+    "marks": "x",
+    "fixes": [
+      {
+        "title": "Write `x != 0`",
+        "after": {
+          "cells": [
+            {
+              "value": "y = if(x != 0 && x > 1, 1, 2)"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "condition-needed",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = if(!x, 1, 2)"
+        }
+      ]
+    },
+    "message": "`!` takes a condition, and `x` is a number; write `(x != 0)`",
+    "marks": "x",
+    "fixes": [
+      {
+        "title": "Write `(x != 0)`",
+        "after": {
+          "cells": [
+            {
+              "value": "y = if(!(x != 0), 1, 2)"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "condition-needed",
+    "definition": {
+      "cells": [
+        {
+          "value": "{ (k, 0) : k in 1..5, k + 1 }"
+        }
+      ]
+    },
+    "message": "a condition here is true or false, and `k + 1` is a number; write `k + 1 != 0`",
+    "marks": "k + 1",
+    "fixes": [
+      {
+        "title": "Write `k + 1 != 0`",
+        "after": {
+          "cells": [
+            {
+              "value": "{ (k, 0) : k in 1..5, k + 1 != 0 }"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "choice-values",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = if(x > 0, 1, x < -1)"
+        }
+      ]
+    },
+    "message": "`if` gives a number in one branch and true or false in another, `x < -1`; to test a second condition give it a value too, `if(c1, a1, c2, a2, …)`",
+    "marks": "x < -1"
+  },
+  {
+    "code": "choice-values",
+    "definition": {
+      "cells": [
+        {
+          "value": "a := sum(if(k > 2, k), k in 1..5)"
+        }
+      ]
+    },
+    "message": "`if(k > 2, k)` has no value where `k > 2` is false, and a term with no value would leave the whole sum without one; to skip terms, write `if(k > 2, k, 0)`",
+    "marks": "if(k > 2, k)"
+  },
+  {
+    "code": "choice-values",
+    "definition": {
+      "cells": [
+        {
+          "value": "s := if(2 > 1, 'a')"
+        }
+      ]
+    },
+    "message": "`if(2 > 1, 'a')` gives nothing where its condition is false, and a string cannot be missing; write `if(2 > 1, 'a', '')`",
+    "marks": "'a'"
+  },
+  {
+    "code": "choice-values",
+    "definition": {
+      "cells": [
+        {
+          "value": "a := if(2 > 1, 1, (1, 2))"
+        }
+      ]
+    },
+    "message": "`if` gives a number in one branch and a 2-tuple in another",
+    "marks": "if(2 > 1, 1, (1, 2))"
+  },
+  {
+    "code": "tuple-arithmetic",
+    "definition": {
+      "cells": [
+        {
+          "value": "p := (1, 2) + 1"
+        }
+      ]
+    },
+    "message": "`(1, 2) + 1` adds a 2-tuple and a number; a tuple and a number do not mix",
+    "marks": "(1, 2) + 1"
+  },
+  {
+    "code": "tuple-arithmetic",
+    "definition": {
+      "cells": [
+        {
+          "value": "p := (1, 2) * (3, 4)"
+        }
+      ]
+    },
+    "message": "`(1, 2) * (3, 4)` multiplies a 2-tuple and a 2-tuple; tuples have no product: a number times a tuple scales it",
+    "marks": "(1, 2) * (3, 4)"
+  },
+  {
+    "code": "tuple-arithmetic",
+    "definition": {
+      "cells": [
+        {
+          "value": "p := (1, 2)"
+        },
+        {
+          "value": "q := (3, 4)"
+        },
+        {
+          "value": "a := if(p < q, 1, 2)"
+        }
+      ]
+    },
+    "message": "`p < q` orders a 2-tuple and a 2-tuple; tuples are compared only with `==` and `!=`",
+    "marks": "p < q"
+  },
+  {
+    "code": "tuple-arithmetic",
+    "definition": {
+      "cells": [
+        {
+          "value": "P := [ (k, k^2) : k in 1..5 ]"
+        },
+        {
+          "value": "a := prod(P)"
+        }
+      ]
+    },
+    "message": "`prod(P)` multiplies 2-tuples; tuples have no product",
+    "marks": "prod(P)"
+  },
+  {
+    "code": "names-mismatch",
+    "definition": {
+      "cells": [
+        {
+          "value": "(a, b) := (1, 2, 3)"
+        }
+      ]
+    },
+    "message": "`(a, b) := (1, 2, 3)` names 2 components of a 3-tuple; write 3 names, such as `(a, b, u)`",
+    "marks": "(1, 2, 3)"
+  },
+  {
+    "code": "names-mismatch",
+    "definition": {
+      "cells": [
+        {
+          "value": "(a, b) := 5"
+        }
+      ]
+    },
+    "message": "`(a, b) := 5`: `5` is a number, not a tuple",
+    "marks": "5"
+  },
+  {
+    "code": "names-mismatch",
+    "definition": {
+      "cells": [
+        {
+          "value": "(a, b) := [1, 2]"
+        }
+      ]
+    },
+    "message": "`(a, b)` reads a tuple, and `[1, 2]` is a list; write a tuple, `(1, 2)`",
+    "marks": "(a, b)",
+    "fixes": [
+      {
+        "title": "Write `(1, 2)`",
+        "after": {
+          "cells": [
+            {
+              "value": "(a, b) := (1, 2)"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "names-mismatch",
+    "definition": {
+      "cells": [
+        {
+          "value": "f((a, b)) := a - b"
+        },
+        {
+          "value": "c := f((1, 2, 3))"
+        }
+      ]
+    },
+    "message": "`(a, b)` names 2 components, and f's argument is a 3-tuple",
+    "marks": "f((1, 2, 3))"
+  },
+  {
+    "code": "names-mismatch",
+    "definition": {
+      "cells": [
+        {
+          "value": "{ (u, v) : (u, v) in 1..3 }"
+        }
+      ]
+    },
+    "message": "`(u, v) in 1..3` names 2 components, and the members of `1..3` are numbers; write one name, `k in 1..3`, or a range for each",
+    "marks": "(u, v) in 1..3"
+  },
+  {
+    "code": "names-mismatch",
+    "definition": {
+      "cells": [
+        {
+          "value": "{ (u, v) : (u, v) in [(1, 2, 3)] }"
+        }
+      ]
+    },
+    "message": "`(u, v) in [(1, 2, 3)]` names 2 components, and each member is a 3-tuple; write 3 names, such as `(u, v, w)`",
+    "marks": "(u, v) in [(1, 2, 3)]"
+  },
+  {
+    "code": "member-index",
+    "definition": {
+      "cells": [
+        {
+          "value": "L := [1, 4, 9]"
+        },
+        {
+          "value": "a := L[3]"
+        }
+      ]
+    },
+    "message": "`L[3]`: `L` has 3 members, so its indexes are 0 to 2",
+    "marks": "L[3]"
+  },
+  {
+    "code": "member-index",
+    "definition": {
+      "cells": [
+        {
+          "value": "p := (1, 2)"
+        },
+        {
+          "value": "a := p[2]"
+        }
+      ]
+    },
+    "message": "`p[2]`: `p` is a 2-tuple, so its indexes are 0 to 1",
+    "marks": "p[2]"
+  },
+  {
+    "code": "member-index",
+    "definition": {
+      "cells": [
+        {
+          "value": "L := [1, 4, 9]"
+        },
+        {
+          "value": "a := L[-1]"
+        }
+      ]
+    },
+    "message": "`L[-1]`: an index counts from 0, so it is never negative; a list's last member is `last(L)`",
+    "marks": "L[-1]"
+  },
+  {
+    "code": "member-index",
+    "definition": {
+      "cells": [
+        {
+          "value": "L := [1, 4, 9]"
+        },
+        {
+          "value": "a := L[0.5]"
+        }
+      ]
+    },
+    "message": "`L[0.5]`: an index is a whole number from 0",
+    "marks": "L[0.5]"
+  },
+  {
+    "code": "empty-list",
+    "definition": {
+      "cells": [
+        {
+          "value": "a := max([])"
+        }
+      ]
+    },
+    "message": "`max([])`: an empty collection has no max",
+    "marks": "max([])"
+  },
+  {
+    "code": "empty-list",
+    "definition": {
+      "cells": [
+        {
+          "value": "a := first([])"
+        }
+      ]
+    },
+    "message": "`first([])`: the list is empty",
+    "marks": "first([])"
+  },
+  {
+    "code": "lengths-differ",
+    "definition": {
+      "cells": [
+        {
+          "value": "L := [1, 2, 3]"
+        },
+        {
+          "value": "M := [1, 2]"
+        },
+        {
+          "value": "N := L + M"
+        }
+      ]
+    },
+    "message": "`L + M` pairs lists of different lengths (`L` has 3, `M` has 2); for every pair write `[ … : p in L, q in M ]`",
+    "marks": "L + M"
+  },
+  {
+    "code": "no-order",
+    "definition": {
+      "cells": [
+        {
+          "value": "S := {1, 2, 3}"
+        },
+        {
+          "value": "a := S[0]"
+        }
+      ]
+    },
+    "message": "`S[0]`: `S` is a set of 3 numbers, and a set has no order; write it as a list, `[…]`",
+    "marks": "S[0]"
+  },
+  {
+    "code": "no-order",
+    "definition": {
+      "cells": [
+        {
+          "value": "S := {1, 2, 3}"
+        },
+        {
+          "value": "a := last(S)"
+        }
+      ]
+    },
+    "message": "`last(S)`: `S` is a set of 3 numbers, and a set has no order; last takes lists",
+    "marks": "S",
+    "fixes": []
+  },
+  {
+    "code": "no-order",
+    "definition": {
+      "cells": [
+        {
+          "value": "L := [1, 4]"
+        },
+        {
+          "value": "S := {1, 2, 3}"
+        },
+        {
+          "value": "M := join(L, S)"
+        }
+      ]
+    },
+    "message": "`join(L, S)`: `S` is a set of 3 numbers, and a set has no order; join takes lists",
+    "marks": "S",
+    "fixes": []
+  },
+  {
+    "code": "no-order",
+    "definition": {
+      "cells": [
+        {
+          "value": "L := [ 2 * k : k in {1, 2} ]"
+        }
+      ]
+    },
+    "message": "`{ 1, 2 }` is a set of 2 numbers, and a list is built from lists only: a set has no order to give it; write a set, `{ 2 * k : k in { 1, 2 } }`",
+    "marks": "{1, 2}"
+  },
+  {
+    "code": "no-order",
+    "definition": {
+      "cells": [
+        {
+          "value": "polygon({ (0, 0), (1, 0), (0, 1) })"
+        }
+      ]
+    },
+    "message": "`polygon({ (0, 0), (1, 0), (0, 1) })`: `{ (0, 0), (1, 0), (0, 1) }` is a set of 3 points, and a set has no order to join its vertices in; write a list `[…]`",
+    "marks": "{ (0, 0), (1, 0), (0, 1) }",
+    "fixes": [
+      {
+        "title": "Write it as a list, `[…]`",
+        "after": {
+          "cells": [
+            {
+              "value": "polygon([ (0, 0), (1, 0), (0, 1) ])"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "no-order",
+    "definition": {
+      "cells": [
+        {
+          "value": "a := fold(max, 0, {1, 2})"
+        }
+      ]
+    },
+    "message": "`fold` runs along a list in order, and `{ 1, 2 }` is a set, which has no order; write a list, `[…]`",
+    "marks": "{1, 2}",
+    "fixes": [
+      {
+        "title": "Write it as a list, `[…]`",
+        "after": {
+          "cells": [
+            {
+              "value": "a := fold(max, 0, [1, 2])"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "mixed-members",
+    "definition": {
+      "cells": [
+        {
+          "value": "L := [2, 1 > 0]"
+        }
+      ]
+    },
+    "message": "`[2, 1 > 0]` has members of different types (a number and true or false); a collection's members have one type",
+    "marks": "[2, 1 > 0]"
+  },
+  {
+    "code": "mixed-members",
+    "definition": {
+      "cells": [
+        {
+          "value": "L := [(1, 2), (1, 2, 3)]"
+        }
+      ]
+    },
+    "message": "`[(1, 2), (1, 2, 3)]` has members of different types (a 2-tuple and a 3-tuple); a collection's members have one type",
+    "marks": "[(1, 2), (1, 2, 3)]"
+  },
+  {
+    "code": "mixed-members",
+    "definition": {
+      "cells": [
+        {
+          "value": "[(1, 2, 3), circle((0, 0), 1)]"
+        }
+      ]
+    },
+    "message": "`[(1, 2, 3), circle((0, 0), 1)]` has members of different types (a 3-tuple and a drawing); a collection's members have one type",
+    "marks": "[(1, 2, 3), circle((0, 0), 1)]"
+  },
+  {
+    "code": "step-needed",
+    "definition": {
+      "cells": [
+        {
+          "value": "path := [ (t, t^2) : 0 <= t <= 1 ]"
+        },
+        {
+          "value": "a := length(path)"
+        }
+      ]
+    },
+    "message": "`length` needs a finite collection, and `path` is a path over an interval; step it, `t in 0..1..0.01`",
+    "marks": "length(path)",
+    "fixes": []
+  },
+  {
+    "code": "step-needed",
+    "definition": {
+      "cells": [
+        {
+          "value": "a := length([ t : 0 <= t <= 2 * pi ])"
+        }
+      ]
+    },
+    "message": "`length` needs a finite collection, and `[ t : 0 <= t <= 2 * pi ]` is a list of numbers over an interval; step it, `t in 0..2 * pi..0.1`",
+    "marks": "length([ t : 0 <= t <= 2 * pi ])",
+    "fixes": [
+      {
+        "title": "Write `t in 0..2 * pi..0.1`",
+        "after": {
+          "cells": [
+            {
+              "value": "a := length([ t : t in 0..2 * pi..0.1 ])"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "step-needed",
+    "definition": {
+      "cells": [
+        {
+          "value": "polygon([ (cos(t), sin(t)) : 0 <= t <= 2 * pi ])"
+        }
+      ]
+    },
+    "message": "polygon takes a finite list of points, and `[ (cos(t), sin(t)) : 0 <= t <= 2 * pi ]` is a path over an interval; step it, `t in 0..2 * pi..0.1`",
+    "marks": "[ (cos(t), sin(t)) : 0 <= t <= 2 * pi ]",
+    "fixes": [
+      {
+        "title": "Write `t in 0..2 * pi..0.1`",
+        "after": {
+          "cells": [
+            {
+              "value": "polygon([ (cos(t), sin(t)) : t in 0..2 * pi..0.1 ])"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "step-needed",
+    "definition": {
+      "cells": [
+        {
+          "value": "C := { (cos(t), sin(t)) : 0 <= t <= 1 }"
+        },
+        {
+          "value": "D := C + (1, 0)"
+        }
+      ]
+    },
+    "message": "`C` is a curve, and only separate members are read one by one; change the points inside its own brackets, or, for separate points, step it, `t in 0..1..0.01`",
+    "marks": "C",
+    "fixes": []
+  },
+  {
+    "code": "step-needed",
+    "definition": {
+      "cells": [
+        {
+          "value": "a := last([ (t, t) : 0 <= t < 1 ])"
+        }
+      ]
+    },
+    "message": "`last([ (t, t) : 0 <= t < 1 ])`: the path's interval is open at its end (`<`), so it has no last member; write `<=`",
+    "marks": "last([ (t, t) : 0 <= t < 1 ])"
+  },
+  {
+    "code": "step-needed",
+    "definition": {
+      "cells": [
+        {
+          "value": "C := { (t, t) : 0 <= t <= 1 }"
+        },
+        {
+          "value": "{ p : p in C }"
+        }
+      ]
+    },
+    "message": "`p in …` takes a finite collection, and `C` is a curve over an interval; step it, `t in 0..1..0.01`",
+    "marks": "C",
+    "fixes": []
+  },
+  {
+    "code": "zero-step",
+    "definition": {
+      "cells": [
+        {
+          "value": "a := sum(k, k in 0..9..0)"
+        }
+      ]
+    },
+    "message": "a range's step is 0, so it never reaches its end; write a step other than 0",
+    "marks": "0"
+  },
+  {
+    "code": "zero-step",
+    "definition": {
+      "cells": [
+        {
+          "value": "{ (k, 0) : k in 1..3..0 }"
+        }
+      ]
+    },
+    "message": "a range's step is 0, so it never reaches its end; write a step other than 0",
+    "marks": "0"
+  },
+  {
+    "code": "clause-cycle",
+    "definition": {
+      "cells": [
+        {
+          "value": "{ (k, a) : k in 1..3, a := a + 1 }"
+        }
+      ]
+    },
+    "message": "the clauses define a from itself (a → a); a clause can't read the name it defines",
+    "marks": "a := a + 1"
+  },
+  {
+    "code": "clause-cycle",
+    "definition": {
+      "cells": [
+        {
+          "value": "{ (k, 0) : k in 1..3, a := b, b := a }"
+        }
+      ]
+    },
+    "message": "the clauses define these names from each other (a → b → a); a clause can't read the name it defines",
+    "marks": "a := b"
+  },
+  {
+    "code": "clause-cycle",
+    "definition": {
+      "cells": [
+        {
+          "value": "{ (k, 0) : k in 1..k }"
+        }
+      ]
+    },
+    "message": "the range of `k` reads `k` itself; give it ends that do not read `k`",
+    "marks": "1..k"
+  },
+  {
+    "code": "string-arithmetic",
+    "definition": {
+      "cells": [
+        {
+          "value": "s := 'a' + 1"
+        }
+      ]
+    },
+    "message": "`\"a\" + 1` adds a string and a number; a number is not converted to a string: write 'a${1}'",
+    "marks": "'a' + 1"
+  },
+  {
+    "code": "string-arithmetic",
+    "definition": {
+      "cells": [
+        {
+          "value": "a := if('a' < 'b', 1, 2)"
+        }
+      ]
+    },
+    "message": "`\"a\" < \"b\"`: strings have no order; they compare with == and != only",
+    "marks": "'a' < 'b'"
+  },
+  {
+    "code": "placeholder-value",
+    "definition": {
+      "cells": [
+        {
+          "value": "text('${circle((0, 0), 1)}', (0, 0))"
+        }
+      ]
+    },
+    "message": "a placeholder `${…}` is a real or complex number, or a tuple of them",
+    "marks": "circle((0, 0), 1)"
+  },
+  {
+    "code": "drawing-arithmetic",
+    "definition": {
+      "cells": [
+        {
+          "value": "circle((0, 0), 1) + 1"
+        }
+      ]
+    },
+    "message": "`circle(…) + 1` adds to a drawing, and a drawing has no arithmetic; change the numbers in its call",
+    "marks": "circle((0, 0), 1) + 1"
+  },
+  {
+    "code": "drawing-arithmetic",
+    "definition": {
+      "cells": [
+        {
+          "value": "a := sin(circle((0, 0), 1))"
+        }
+      ]
+    },
+    "message": "`circle((0, 0), 1)` is a circle, and a drawing has no arithmetic",
+    "marks": "circle((0, 0), 1)"
+  },
+  {
+    "code": "color-argument",
+    "definition": {
+      "cells": [
+        {
+          "value": "c := interpolateOklab((1, 2), color('red'), 0.5)"
+        }
+      ]
+    },
+    "message": "`interpolateOklab((1, 2), color('red'), 0.5)`: its first argument is a color, and `(1, 2)` is a 2-tuple; write a color such as `'tomato'`, `rgb(r, g, b)` or `colormap(t)`",
+    "marks": "interpolateOklab((1, 2), color('red'), 0.5)"
+  },
+  {
+    "code": "color-argument",
+    "definition": {
+      "cells": [
+        {
+          "value": "c := colormap(color('red'), 'viridis')"
+        }
+      ]
+    },
+    "message": "`colormap(color('red'), 'viridis')`: its first argument is a number, and `color('red')` is a color",
+    "marks": "colormap(color('red'), 'viridis')"
+  },
+  {
+    "code": "color-argument",
+    "definition": {
+      "cells": [
+        {
+          "value": "c := color(1)"
+        }
+      ]
+    },
+    "message": "`color(1)`: color takes a string holding a CSS color, such as `color('tomato')` or `color('#f80')`; for channels write `rgb(r, g, b)`",
+    "marks": "color(1)"
+  },
+  {
+    "code": "color-argument",
+    "definition": {
+      "cells": [
+        {
+          "value": "c := color('#ff00zz')"
+        }
+      ]
+    },
+    "message": "`#ff00zz` is not a hex color: `z` is not a hex digit",
+    "marks": "'#ff00zz'"
+  },
+  {
+    "code": "color-argument",
+    "definition": {
+      "cells": [
+        {
+          "value": "c := gradient('hsl', 0.5, color('red'), color('blue'))"
+        }
+      ]
+    },
+    "message": "`gradient('hsl', 0.5, color('red'), color('blue'))`: gradient's first argument is its space, 'oklab', 'srgb' or 'linear', and `'hsl'` is not one of them",
+    "marks": "'hsl'"
+  },
+  {
+    "code": "color-argument",
+    "definition": {
+      "cells": [
+        {
+          "value": "c := colormap(0.5, 2)"
+        }
+      ]
+    },
+    "message": "`colormap(0.5, 2)`: colormap's second argument is a map's name, such as 'viridis' or @diverging, and `2` is not a string",
+    "marks": "2"
+  },
+  {
+    "code": "unknown-color-map",
+    "definition": {
+      "cells": [
+        {
+          "value": "c := colormap(0.5, 'virdis')"
+        }
+      ]
+    },
+    "message": "`colormap(0.5, 'virdis')`: 'virdis' is not a color map; did you mean 'viridis'?",
+    "marks": "'virdis'"
+  },
+  {
+    "code": "wrong-argument-count",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = x",
+          "display": {
+            "line-color": "colormap(normalize(y, 0), 'viridis')"
+          }
+        }
+      ]
+    },
+    "message": "`normalize(y, 0)`: normalize takes a value, or a value and both ends: `normalize(v)` or `normalize(v, lo, hi)`; to measure one end write `@min(v)` or `@max(v)` for it",
+    "marks": "normalize(y, 0)"
+  },
+  {
+    "code": "measured-range",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = x",
+          "display": {
+            "line-color": "colormap(normalize(y, 'max', 1), 'viridis')"
+          }
+        }
+      ]
+    },
+    "message": "`normalize(y, 'max', 1)`: an end is a number, such as `@min(v)`, and `'max'` is a string",
+    "marks": "normalize(y, 'max', 1)"
+  },
+  {
+    "code": "measured-range",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = x",
+          "display": {
+            "line-color": "colormap(y / @max, 'viridis')"
+          }
+        }
+      ]
+    },
+    "message": "@max takes one expression and measures it over the drawing: `@max(v)`",
+    "marks": "@max"
+  },
+  {
+    "code": "iterate-step",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = iterate(3, x, 2)"
+        }
+      ]
+    },
+    "message": "the step of `iterate` is a function, written by its name, and `3` is a number",
+    "marks": "3"
+  },
+  {
+    "code": "iterate-step",
+    "definition": {
+      "cells": [
+        {
+          "value": "g(u, v) := u"
+        },
+        {
+          "value": "y = iterate(g, x, 2)"
+        }
+      ]
+    },
+    "message": "the step of `iterate`, g, takes 2 arguments; it is given one, the value so far",
+    "marks": "g"
+  },
+  {
+    "code": "iterate-step",
+    "definition": {
+      "cells": [
+        {
+          "value": "g(u) := (u, u)"
+        },
+        {
+          "value": "y = iterate(g, x, 2)"
+        }
+      ]
+    },
+    "message": "the step of `iterate`, g, returns a 2-tuple, and the start is a number; a step returns the same kind of value it is given",
+    "marks": "g"
+  },
+  {
+    "code": "iterate-step",
+    "definition": {
+      "cells": [
+        {
+          "value": "g(u) := u"
+        },
+        {
+          "value": "y = iterate(g, x, (1, 2))"
+        }
+      ]
+    },
+    "message": "the number of steps of `iterate` is one real number, and `(1, 2)` is a 2-tuple",
+    "marks": "(1, 2)"
+  },
+  {
+    "code": "iterate-step",
+    "definition": {
+      "cells": [
+        {
+          "value": "g(u) := u"
+        },
+        {
+          "value": "d(u) := u + 1"
+        },
+        {
+          "value": "y = iterate(g, x, 3, d)"
+        }
+      ]
+    },
+    "message": "the stopping condition of `iterate` gives true or false, not a number (in d)",
+    "marks": "d"
+  },
+  {
+    "code": "iterate-step",
+    "definition": {
+      "cells": [
+        {
+          "value": "g(u) := u"
+        },
+        {
+          "value": "y = iterate(g, x, 2i)"
+        }
+      ]
+    },
+    "message": "the number of steps of `iterate` is a real number, not complex",
+    "marks": "2i"
+  },
+  {
+    "code": "wrong-argument",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = fold(max, x, 3)"
+        }
+      ]
+    },
+    "message": "`fold` runs along a list, and `3` is a number",
+    "marks": "3"
+  },
+  {
+    "code": "derivative-of",
+    "definition": {
+      "cells": [
+        {
+          "value": "g := diff(3)"
+        }
+      ]
+    },
+    "message": "`diff` takes a function, written by its name, and `3` is not one",
+    "marks": "3"
+  },
+  {
+    "code": "derivative-of",
+    "definition": {
+      "cells": [
+        {
+          "value": "V(p, q) := p * q"
+        },
+        {
+          "value": "g := diff(V)"
+        }
+      ]
+    },
+    "message": "`diff` takes a function of one variable, and V has 2; `grad(V)` returns its 2 partial derivatives",
+    "marks": "V"
+  },
+  {
+    "code": "derivative-of",
+    "definition": {
+      "cells": [
+        {
+          "value": "f(t) := t^2"
+        },
+        {
+          "value": "g := grad(f)"
+        }
+      ]
+    },
+    "message": "`grad` takes a function of two variables or more, and f has one; write `diff(f)`",
+    "marks": "f"
+  },
+  {
+    "code": "derivative-of",
+    "definition": {
+      "cells": [
+        {
+          "value": "f(t) := t > 0"
+        },
+        {
+          "value": "g := diff(f)"
+        }
+      ]
+    },
+    "message": "f gives true or false, which has no derivative",
+    "marks": "diff(f)"
+  },
+  {
+    "code": "complex-value",
+    "definition": {
+      "cells": [
+        {
+          "value": "f(w) := abs(w)^2"
+        },
+        {
+          "value": "g := diff(f)"
+        },
+        {
+          "value": "g(z)"
+        }
+      ]
+    },
+    "message": "f has no derivative at a complex number, as it reads `abs`, and `z` is complex; call it with a real number",
+    "marks": "z"
+  },
+  {
+    "code": "not-a-function",
+    "definition": {
+      "cells": [
+        {
+          "value": "a := 3"
+        },
+        {
+          "value": "y = a(x + 1)"
+        }
+      ]
+    },
+    "message": "`a` is a number, not a function; to multiply write `a * (x + 1)`",
+    "marks": "a(x + 1)",
+    "fixes": [
+      {
+        "title": "Write `a * (x + 1)`",
+        "after": {
+          "cells": [
+            {
+              "value": "a := 3"
+            },
+            {
+              "value": "y = a * (x + 1)"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "not-a-function",
+    "definition": {
+      "cells": [
+        {
+          "value": "L := [4, 5]"
+        },
+        {
+          "value": "y = L(0) * x"
+        }
+      ]
+    },
+    "message": "`L` is a list of 2 numbers, not a function; to read a member write `L[0]`",
+    "marks": "L(0)",
+    "fixes": [
+      {
+        "title": "Write `L[0]`",
+        "after": {
+          "cells": [
+            {
+              "value": "L := [4, 5]"
+            },
+            {
+              "value": "y = L[0] * x"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "code": "not-a-function",
+    "definition": {
+      "cells": [
+        {
+          "value": "twice(g, t) := g(g(t))"
+        },
+        {
+          "value": "y = twice(2, x)"
+        }
+      ]
+    },
+    "message": "`g` is called as a function, and it is a number here; to multiply write `g * (g(t))` (in twice)",
+    "marks": "twice(2, x)"
+  },
+  {
+    "code": "function-without-arguments",
+    "definition": {
+      "cells": [
+        {
+          "value": "scale(a, t) := a * t"
+        },
+        {
+          "value": "y = scale(sin, x)"
+        }
+      ]
+    },
+    "message": "`a` is read as a value, and it is the function `sin` here (in scale)",
+    "marks": "scale(sin, x)"
+  },
+  {
+    "code": "wrong-argument-count",
+    "definition": {
+      "cells": [
+        {
+          "value": "at(g, p) := g(p, 1)"
+        },
+        {
+          "value": "y = at(sin, x)"
+        }
+      ]
+    },
+    "message": "`g` is `sin` here, which takes 1 argument, not 2 (in at)",
+    "marks": "at(sin, x)"
+  },
+  {
+    "code": "function-without-arguments",
+    "definition": {
+      "cells": [
+        {
+          "value": "y = circle"
+        }
+      ]
+    },
+    "message": "`circle` is a function that returns a drawing; call it with its values, `circle(c, r)`, in a cell of its own",
+    "marks": "circle"
+  },
+  {
+    "code": "function-without-arguments",
+    "definition": {
+      "cells": [
+        {
+          "value": "p := view"
+        }
+      ]
+    },
+    "message": "`view` is a function that returns a point; write `view(u, v)`",
+    "marks": "view"
+  },
+  {
+    "code": "function-without-arguments",
+    "definition": {
+      "cells": [
+        {
+          "value": "f(t) := t^2"
+        },
+        {
+          "value": "y = diff(f)"
+        }
+      ]
+    },
+    "message": "`diff(f)` is a function; name it, `g := diff(f)`, and call it with arguments, `g(x)`",
+    "marks": "diff(f)"
+  },
+  {
+    "code": "flow-field",
+    "definition": {
+      "cells": [
+        {
+          "value": "F(p) := (p[1], 2i)"
+        },
+        {
+          "value": "{ flow(F, (1, 0), t) : 0 <= t <= 1 }"
+        }
+      ]
+    },
+    "message": "the start of `flow` has 2 components, and F takes 1 argument; give it 2, one for each component, `F(u, v) := …`",
+    "marks": "flow(F, (1, 0), t)"
+  },
+  {
+    "code": "wrong-argument",
+    "definition": {
+      "cells": [
+        {
+          "value": "F(p) := (p[1], -p[0])"
+        },
+        {
+          "value": "{ flow(F, (1, 0), (t, 1)) : 0 <= t <= 1 }"
+        }
+      ]
+    },
+    "message": "the time of `flow` must be one real number, and `(t, 1)` is a 2-tuple",
+    "marks": "(t, 1)"
+  },
+  {
+    "code": "flow-field",
+    "definition": {
+      "cells": [
+        {
+          "value": "F(p) := p[0]"
+        },
+        {
+          "value": "{ flow(F, (1, 0), t) : 0 <= t <= 1 }"
+        }
+      ]
+    },
+    "message": "the start of `flow` has 2 components, and F takes 1 argument; give it 2, one for each component, `F(u, v) := …`",
+    "marks": "flow(F, (1, 0), t)"
+  }
+]
